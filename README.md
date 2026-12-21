@@ -10,8 +10,10 @@ Standing rules for contributors and agents are in [`CLAUDE.md`](CLAUDE.md) (also
 [`docs/config-schema.md`](docs/config-schema.md) (also opened by Settings → About → **Open the guide**).
 
 This is the **Microsoft Store edition**. It has no phone companion and no Syncfusion: every library in it is free and open
-source, so no license key is needed. The Store will install and update it; the listing is not live yet, so for now build it
-from source (below).
+source, so no license key is needed.
+
+**[Get HaloDesk from the Microsoft Store](https://apps.microsoft.com/detail/9NRG8K9P5328)**: free, for Windows 10 and 11, and
+the Store keeps it up to date. You can also build it yourself, see below.
 
 ![A ring of window tools at the mouse pointer](docs/store/screenshots/1-ring.png)
 

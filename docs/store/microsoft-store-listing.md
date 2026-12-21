@@ -9,9 +9,9 @@ A radial menu that opens at your mouse pointer. Convert files, reuse what you co
 
 ## Description
 
-Converting Word, Excel and PowerPoint files to PDF or images needs Microsoft Office or LibreOffice (free) on your PC. Video conversion needs ffmpeg. Everything else works by itself.
-
 HaloDesk puts your everyday tools in a ring around the mouse pointer. Press Alt+1, pick a slice with the mouse or a number key, or start typing to search every action. The ring changes with the app in front and the files you have selected.
+
+Converting Word, Excel and PowerPoint files to PDF or images needs Microsoft Office or LibreOffice (free) on your PC. Video conversion needs ffmpeg. Everything else works by itself.
 
 FILES
 Select files in Explorer and open the ring. Convert images, including HEIC photos, to PNG, JPG, WebP, AVIF and more, resize them, or remove camera data and location. Merge, split, rotate and number PDF pages, or save their text. Turn Word documents into text, Markdown or HTML, and Excel sheets into CSV. Results are saved next to the original, which is never overwritten.
