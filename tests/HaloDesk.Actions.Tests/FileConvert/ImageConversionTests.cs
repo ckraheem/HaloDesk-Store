@@ -125,7 +125,7 @@ public sealed class ImageConversionTests : ConversionTestBase
         }).ToArray();
         var before = sources.ToDictionary(s => s, Sha);
 
-        var result = await new ImageConvertAction(Toast, Config).ExecuteAsync(Selection(sources), Args(("format", "png")), TestContext.Current.CancellationToken);
+        var result = await WithDirectProgress(() => new ImageConvertAction(Toast, Config).ExecuteAsync(Selection(sources), Args(("format", "png")), TestContext.Current.CancellationToken));
 
         result.Success.Should().BeTrue(result.Message);
         result.Message.Should().Contain("20 files");
@@ -172,7 +172,7 @@ public sealed class ImageConversionTests : ConversionTestBase
         var sources = Enumerable.Range(0, 12).Select(i => CreateImage($"c{i}.png", 200, 200)).ToArray();
         Progress.When(p => p.Report(Arg.Any<int>(), Arg.Any<int>())).Do(_ => cts.Cancel());
 
-        var result = await new ImageConvertAction(Toast, Config).ExecuteAsync(Selection(sources), Args(("format", "jpg")), TestContext.Current.CancellationToken);
+        var result = await WithDirectProgress(() => new ImageConvertAction(Toast, Config).ExecuteAsync(Selection(sources), Args(("format", "jpg")), TestContext.Current.CancellationToken));
 
         result.Message.Should().Contain("cancelled");
         Directory.GetFiles(Dir, "*(converted).jpg").Length.Should().BeLessThan(12);

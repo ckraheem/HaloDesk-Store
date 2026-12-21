@@ -36,6 +36,32 @@ public abstract class ConversionTestBase : IDisposable
         GC.SuppressFinalize(this);
     }
 
+    /// <summary>
+    /// Starts <paramref name="action"/> with progress delivered at once. <see cref="Progress{T}"/> otherwise reports through the
+    /// thread pool, and on a machine with few cores the batch ends before the first report arrives.
+    /// </summary>
+    protected static async Task<ActionResult> WithDirectProgress(Func<Task<ActionResult>> action)
+    {
+        var previous = SynchronizationContext.Current;
+        SynchronizationContext.SetSynchronizationContext(new DirectContext());
+        Task<ActionResult> running;
+        try
+        {
+            running = action();
+        }
+        finally
+        {
+            SynchronizationContext.SetSynchronizationContext(previous);
+        }
+
+        return await running;
+    }
+
+    private sealed class DirectContext : SynchronizationContext
+    {
+        public override void Post(SendOrPostCallback d, object? state) => d(state);
+    }
+
     protected static ActionContext Selection(params string[] files) => ActionContext.Empty with { SelectedFiles = files };
 
     protected static Dictionary<string, string> Args(params (string Key, string Value)[] pairs) => pairs.ToDictionary(p => p.Key, p => p.Value);
