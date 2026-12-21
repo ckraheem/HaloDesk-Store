@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\HaloDesk.Core\HaloDesk.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.Sqlite" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Queries\*.sql" LogicalName="HaloDesk.Actions.Clipboard.Queries.%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

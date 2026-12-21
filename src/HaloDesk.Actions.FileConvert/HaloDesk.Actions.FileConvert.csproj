@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\HaloDesk.Core\HaloDesk.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Magick.NET-Q8-AnyCPU" />
+    <PackageReference Include="PDFsharp" />
+    <PackageReference Include="System.Security.Cryptography.Pkcs" />
+    <PackageReference Include="PdfPig" />
+    <PackageReference Include="DocumentFormat.OpenXml" />
+    <PackageReference Include="ExcelDataReader" />
+    <PackageReference Include="ExcelNumberFormat" />
+    <PackageReference Include="FFMpegCore" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="HaloDesk.Actions.Tests" />
+  </ItemGroup>
+</Project>

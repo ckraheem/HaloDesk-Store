@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <!-- Windows 10 2004+ target: text recognition uses the OCR built into Windows (Windows.Media.Ocr). -->
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>true</UseWPF>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AssemblyName>HaloDesk</AssemblyName>
+    <RootNamespace>HaloDesk.App</RootNamespace>
+    <!-- A tray app: no background GC thread; idle memory matters more than GC pause time. -->
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
+    <StartupObject>HaloDesk.App.Program</StartupObject>
+    <ApplicationIcon>Assets\HaloDesk.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\HaloDesk.Core\HaloDesk.Core.csproj" />
+    <ProjectReference Include="..\HaloDesk.UI\HaloDesk.UI.csproj" />
+    <ProjectReference Include="..\HaloDesk.Platform.Windows\HaloDesk.Platform.Windows.csproj" />
+    <ProjectReference Include="..\HaloDesk.Actions.Builtin\HaloDesk.Actions.Builtin.csproj" />
+    <ProjectReference Include="..\HaloDesk.Actions.Clipboard\HaloDesk.Actions.Clipboard.csproj" />
+    <ProjectReference Include="..\HaloDesk.Actions.FileConvert\HaloDesk.Actions.FileConvert.csproj" />
+    <ProjectReference Include="..\HaloDesk.Actions.Capture\HaloDesk.Actions.Capture.csproj" />
+    <ProjectReference Include="..\HaloDesk.Actions.Windowing\HaloDesk.Actions.Windowing.csproj" />
+    <ProjectReference Include="..\HaloDesk.Actions.Focus\HaloDesk.Actions.Focus.csproj" />
+    <ProjectReference Include="..\HaloDesk.Actions.Viewer\HaloDesk.Actions.Viewer.csproj" />
+    <ProjectReference Include="..\HaloDesk.Actions.Ai\HaloDesk.Actions.Ai.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Hosting" />
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+    <PackageReference Include="Serilog.Extensions.Hosting" />
+    <PackageReference Include="Serilog.Sinks.File" />
+    <PackageReference Include="H.NotifyIcon.Wpf" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Drawn by build/make-icon.ps1. The exe icon (windows use it too) and the tray icon. -->
+    <Resource Include="Assets\HaloDesk.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- The guide opened from Settings â†’ About. -->
+    <None Include="..\..\docs\config-schema.md" Link="docs\HaloDesk guide.md" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\THIRD-PARTY-NOTICES.md" Link="THIRD-PARTY-NOTICES.md" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\licenses\*" LinkBase="licenses" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

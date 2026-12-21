@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Pure .NET: no WPF, no Win32. Only abstraction packages. -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="HaloDesk.Core.Tests" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Commented default config files written to %AppData%\HaloDesk on first run. -->
+    <EmbeddedResource Include="Config\Defaults\*.json" LogicalName="HaloDesk.Core.Config.Defaults.%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

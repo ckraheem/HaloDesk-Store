@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <!-- Windows 10 2004+ target: text recognition uses the OCR built into Windows (Windows.Media.Ocr). -->
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <!-- The capture editor tests render WPF bitmaps. -->
+    <UseWPF>true</UseWPF>
+    <!-- Test methods do not need XML docs. -->
+    <NoWarn>$(NoWarn);CS1591;CA1707</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" />
+    <PackageReference Include="AwesomeAssertions" />
+    <PackageReference Include="NSubstitute" />
+    <PackageReference Include="Microsoft.Extensions.TimeProvider.Testing" />
+  </ItemGroup>
+  <ItemGroup>
+    <Using Include="System.IO" />
+    <Using Include="Xunit" />
+    <Using Include="AwesomeAssertions" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\HaloDesk.Core\HaloDesk.Core.csproj" />
+    <ProjectReference Include="..\..\src\HaloDesk.Actions.Builtin\HaloDesk.Actions.Builtin.csproj" />
+    <ProjectReference Include="..\..\src\HaloDesk.Actions.Clipboard\HaloDesk.Actions.Clipboard.csproj" />
+    <ProjectReference Include="..\..\src\HaloDesk.Actions.FileConvert\HaloDesk.Actions.FileConvert.csproj" />
+    <ProjectReference Include="..\..\src\HaloDesk.Actions.Capture\HaloDesk.Actions.Capture.csproj" />
+    <ProjectReference Include="..\..\src\HaloDesk.Actions.Windowing\HaloDesk.Actions.Windowing.csproj" />
+    <ProjectReference Include="..\..\src\HaloDesk.Actions.Focus\HaloDesk.Actions.Focus.csproj" />
+    <ProjectReference Include="..\..\src\HaloDesk.Actions.Viewer\HaloDesk.Actions.Viewer.csproj" />
+    <ProjectReference Include="..\..\src\HaloDesk.Actions.Ai\HaloDesk.Actions.Ai.csproj" />
+    <!-- Integration tests of the process launcher against real Windows tools. -->
+    <ProjectReference Include="..\..\src\HaloDesk.Platform.Windows\HaloDesk.Platform.Windows.csproj" />
+  </ItemGroup>
+</Project>

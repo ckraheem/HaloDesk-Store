@@ -1,0 +1,13 @@
+bin/
+obj/
+.vs/
+*.user
+*.suo
+TestResults/
+*.DotSettings.user
+.idea/
+artifacts/
+
+# Store submission working notes, not part of the source
+docs/store/partner-center-prompt.txt
+KICKOFF_PROMPT.md

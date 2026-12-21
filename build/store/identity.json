@@ -1,0 +1,8 @@
+{
+  "_note": "Copy IdentityName, Publisher and PublisherDisplayName from Partner Center > Product management > Product identity, letter for letter. Raise Version for each upload; its last part stays 0.",
+  "IdentityName": "CKRAHEEM.HaloDesk",
+  "Publisher": "CN=F35E206D-E5F2-418E-9B1C-91C0E17B2152",
+  "PublisherDisplayName": "CKRAHEEM",
+  "DisplayName": "HaloDesk",
+  "Version": "1.0.0.0"
+}

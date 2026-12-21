@@ -1,0 +1,73 @@
+// HaloDesk settings. Save this file and the change applies immediately; no restart needed.
+// Reference: docs/config-schema.md in the HaloDesk repository.
+{
+  // Global hotkey for the ring: one or more of Ctrl, Alt, Shift, Win plus one key (A-Z, 0-9, F1-F24, Space, Enter, Tab, ...).
+  "hotkey": "Alt+1",
+
+  // Opens the Clipboard ring (recent items + transforms). "" turns it off.
+  "clipboardHotkey": "Alt+2",
+
+  // Starts a region screenshot (drag a rectangle, then annotate). "" turns it off.
+  "captureHotkey": "Alt+3",
+
+  // Where Save puts screenshots. "" means Pictures\HaloDesk. Environment variables work, backslashes doubled:
+  // "%USERPROFILE%\\OneDrive\\Pictures\\Screenshots"
+  "captureFolder": "",
+
+  // Focus Dial (Pomodoro): session and break length in minutes. "breakMinutes": 0 skips the break.
+  "focusMinutes": 25,
+  "breakMinutes": 5,
+
+  // true appends each completed focus session (start, end, minutes) to %LocalAppData%\HaloDesk\focus-log.csv.
+  "focusLog": false,
+
+  // The Dev ring's commands (dotnet build, git pull, ...) run in the project of the window you open the ring over:
+  // "{project}" in a cmd.run slice. Visual Studio is asked for its open solution. For VS Code and Rider the folder or
+  // solution name in the window title is looked up under "projectRoots" (and %USERPROFILE%\source\repos, %USERPROFILE%\source).
+  // Tip for VS Code: "window.title": "${activeEditorShort}${separator}${rootPath}" puts the full folder path in the title.
+  "projectRoots": [],
+
+  // Fallback when the window's project cannot be found (terminals, other apps). Example:
+  // "%USERPROFILE%\\source\\repos\\MyApp" (backslashes doubled). Its parent folder is searched as a project root too.
+  "projectFolder": "",
+
+  // "Middle": hold the middle mouse button to open the ring (a quick middle click still reaches the app). "Off" by default.
+  "mouseTrigger": "Off",
+
+  // Alt+Right-click opens the ring instead of the context menu: "Explorer" (files in Explorer and on the Desktop: the ring
+  // for the file under the pointer), "Everywhere", or "Off" (default). Plain right-clicks are never touched.
+  "altRightClick": "Off",
+
+  // true: hold the hotkey (or middle button), move toward a slice and release to run it. Releasing near the center keeps the ring open.
+  "gestureMode": false,
+
+  // true starts HaloDesk when you sign in to Windows.
+  "runAtLogin": false,
+
+  // Apps (process names, without .exe) whose clipboard content is never recorded, e.g. [ "KeePass", "1Password" ].
+  "clipboardExcludedApps": [],
+
+  // true turns off the ring's animations (open, slices appearing, submenu zoom, highlight glide).
+  "reduceMotion": false,
+
+  // "System" follows the Windows app theme; "Light" or "Dark" force one.
+  "theme": "System",
+
+  // Clipboard history stays on this PC only. Items that password managers mark as private are never recorded.
+  "clipboardHistory": true,
+  "clipboardHistoryLimit": 200,
+  "clipboardHistoryDays": 30,
+
+  // Quality (1-100) for JPG, WEBP and AVIF conversions.
+  "jpegQuality": 90,
+
+  // Path to ffmpeg.exe (or its folder) for the video conversions; empty disables them.
+  // Example: "C:\\Tools\\ffmpeg\\bin\\ffmpeg.exe" (backslashes doubled).
+  "ffmpegPath": "",
+
+  // Ask AI (Explain / Review / Optimize SQL on selected code): an OpenAI-compatible endpoint such as
+  // "https://api.example.com/v1" and its model name. The API key is set in Settings → Integrations and kept with
+  // Windows DPAPI, never in this file. Empty turns Ask AI off. The first request to a new endpoint asks first.
+  "aiEndpoint": "",
+  "aiModel": ""
+}

@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Ask AI about selected code: an OpenAI-compatible chat endpoint over HttpClient. No packages beyond Core. -->
+  <ItemGroup>
+    <ProjectReference Include="..\HaloDesk.Core\HaloDesk.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="HaloDesk.Actions.Tests" />
+  </ItemGroup>
+</Project>

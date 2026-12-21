@@ -1,0 +1,25 @@
+<Window x:Class="HaloDesk.App.Notifications.ToastWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:ClassModifier="internal"
+        Title="HaloDesk notification"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Topmost="True"
+        ShowInTaskbar="False"
+        ShowActivated="False"
+        ResizeMode="NoResize"
+        Focusable="False"
+        IsHitTestVisible="False"
+        SizeToContent="Manual">
+  <Border x:Name="Card" CornerRadius="8" BorderThickness="1" Padding="14,10" Margin="8" MaxWidth="420">
+    <Border.Effect>
+      <DropShadowEffect BlurRadius="12" ShadowDepth="2" Opacity="0.25" />
+    </Border.Effect>
+    <StackPanel Orientation="Horizontal">
+      <TextBlock x:Name="Glyph" FontFamily="{StaticResource IconFont}" FontSize="16" VerticalAlignment="Center" Margin="0,0,10,0" />
+      <TextBlock x:Name="Message" FontSize="13" TextWrapping="Wrap" MaxWidth="360" VerticalAlignment="Center" />
+    </StackPanel>
+  </Border>
+</Window>

@@ -1,0 +1,31 @@
+<Window x:Class="HaloDesk.App.Overlay.OverlayWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:rings="clr-namespace:HaloDesk.UI.Rings;assembly=HaloDesk.UI"
+        x:ClassModifier="internal"
+        Title="HaloDesk"
+        Width="404"
+        Height="404"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Topmost="True"
+        ShowInTaskbar="False"
+        ResizeMode="NoResize"
+        UseLayoutRounding="True"
+        FocusVisualStyle="{x:Null}">
+  <Grid x:Name="Root" RenderTransformOrigin="0.5,0.5">
+    <Grid.RenderTransform>
+      <ScaleTransform x:Name="RootScale" ScaleX="1" ScaleY="1" />
+    </Grid.RenderTransform>
+    <!-- HaloDesk's own ring (HaloRing): slices, pointer orbit, center label, focus and progress arcs. -->
+    <rings:HaloRing x:Name="Ring" RenderTransformOrigin="0.5,0.5">
+      <rings:HaloRing.Effect>
+        <DropShadowEffect BlurRadius="26" ShadowDepth="7" Direction="270" Opacity="0.34" RenderingBias="Performance" />
+      </rings:HaloRing.Effect>
+      <rings:HaloRing.RenderTransform>
+        <ScaleTransform x:Name="LevelScale" ScaleX="1" ScaleY="1" />
+      </rings:HaloRing.RenderTransform>
+    </rings:HaloRing>
+  </Grid>
+</Window>

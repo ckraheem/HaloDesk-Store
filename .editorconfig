@@ -1,0 +1,15 @@
+root = true
+
+[*]
+indent_style = space
+indent_size = 4
+end_of_line = crlf
+insert_final_newline = true
+
+[*.{xml,xaml,csproj,props,targets,json,manifest}]
+indent_size = 2
+
+[*.cs]
+csharp_style_namespace_declarations = file_scoped:warning
+# Platform-specific code is isolated in HaloDesk.Platform.Windows; Windows-only TFM everywhere.
+dotnet_diagnostic.CA1416.severity = warning

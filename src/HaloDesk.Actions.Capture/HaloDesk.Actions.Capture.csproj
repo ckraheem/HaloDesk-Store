@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Snap & Mark: region selection and the annotation editor are WPF windows; all Win32 access goes through Core interfaces. -->
+  <PropertyGroup>
+    <!-- Windows 10 2004+ target: text recognition uses the OCR built into Windows (Windows.Media.Ocr). -->
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\HaloDesk.Core\HaloDesk.Core.csproj" />
+    <ProjectReference Include="..\HaloDesk.UI\HaloDesk.UI.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="HaloDesk.Actions.Tests" />
+  </ItemGroup>
+</Project>

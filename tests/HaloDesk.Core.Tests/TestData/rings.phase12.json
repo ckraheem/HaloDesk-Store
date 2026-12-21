@@ -1,0 +1,378 @@
+// HaloDesk rings. Save this file and the change applies immediately; no restart needed.
+// If the file has an error, HaloDesk keeps using the last good version and shows the error line in a toast.
+// Reference: docs/config-schema.md in the HaloDesk repository.
+//
+// Which ring opens when you press the hotkey:
+//   1. Files are selected in Explorer or on the Desktop -> a ring whose "extensions" match the selection.
+//   2. Otherwise -> a ring whose "processes" match the app you are in (process name without .exe, e.g. "chrome").
+//   3. Otherwise -> the ring named "default" (required).
+//   When several rings match, the one with the highest "priority" wins (ties: the first in this file).
+//
+// Slices: at most 8 per ring, placed clockwise from 12 o'clock. Keys 1-8 follow the same order.
+// Each slice either runs an action ("actionId" + optional "args") or opens a nested ring ("items").
+// "icon" is a Segoe Fluent Icons code point such as "\uE8C8"; omit it to use the action's own icon.
+{
+  "version": 1,
+  "rings": [
+    {
+      // Shown when nothing else matches.
+      "name": "default",
+      "items": [
+        // launch.app passes extra arguments as "arg1", "arg2", ... (each one is a separate argument, never a shell string).
+        { "title": "Notepad", "icon": "\uE70B", "actionId": "launch.app", "args": { "path": "notepad" } },
+        { "title": "Documents", "icon": "\uE8B7", "actionId": "launch.path", "args": { "path": "%USERPROFILE%\\Documents" } },
+        {
+          // Window Commander: acts on the window you were in when you opened the ring.
+          "title": "Window",
+          "icon": "\uE737",
+          "items": [
+            { "title": "Left half", "icon": "\uE76B", "actionId": "window.snap", "args": { "position": "left" } },
+            { "title": "Right half", "icon": "\uE76C", "actionId": "window.snap", "args": { "position": "right" } },
+            { "title": "Center 70%", "icon": "\uE740", "actionId": "window.snap", "args": { "position": "center" } },
+            { "title": "Next monitor", "icon": "\uE7F4", "actionId": "window.nextMonitor" },
+            { "title": "On top", "actionId": "window.topmost" },
+            { "title": "Maximize", "actionId": "window.maximize" },
+            { "title": "Minimize others", "actionId": "window.minimizeOthers" },
+            {
+              "title": "Top / bottom",
+              "icon": "\uE74A",
+              "items": [
+                { "title": "Top half", "icon": "\uE70E", "actionId": "window.snap", "args": { "position": "top" } },
+                { "title": "Bottom half", "icon": "\uE70D", "actionId": "window.snap", "args": { "position": "bottom" } }
+              ]
+            }
+          ]
+        },
+        { "title": "Paste greeting", "icon": "\uE77F", "actionId": "snippet.paste", "args": { "text": "Hello from HaloDesk!" } },
+        {
+          // Focus Dial: while a session runs, the ring's center shows the time left. Lengths: "focusMinutes"/"breakMinutes"
+          // in settings.json, or "minutes" on a slice. Pause and Stop are greyed out when nothing is running.
+          "title": "Focus",
+          "icon": "\uE916",
+          "items": [
+            { "actionId": "focus.start" },
+            // No title or icon: the slice shows "Pause" or "Resume" as appropriate.
+            { "actionId": "focus.pause" },
+            { "actionId": "focus.stop" },
+            { "title": "Focus 50 min", "actionId": "focus.start", "args": { "minutes": "50", "break": "10" } }
+          ]
+        },
+        {
+          // A nested ring: pick it, then pick one of its slices. Backspace goes back.
+          "title": "Snippets",
+          "icon": "\uE8A4",
+          "items": [
+            { "title": "Thanks!", "icon": "\uE8E1", "actionId": "snippet.paste", "args": { "text": "Thanks!" } },
+            { "title": "On it", "icon": "\uE916", "actionId": "snippet.paste", "args": { "text": "On it, I will update you shortly." } },
+            { "title": "LGTM", "icon": "\uE73E", "actionId": "snippet.paste", "args": { "text": "LGTM, approved." } },
+            { "title": "Copy signature", "icon": "\uE8C8", "actionId": "snippet.copy", "args": { "text": "Best regards,\r\n" } }
+          ]
+        },
+        { "title": "Downloads", "icon": "\uE896", "actionId": "launch.path", "args": { "path": "%USERPROFILE%\\Downloads" } },
+        {
+          // Screenshots open in the annotation editor (right-click there for its tool ring).
+          // "captureHotkey" in settings.json (default Ctrl+Alt+PrintScreen) starts a region screenshot directly.
+          "title": "Snap",
+          "icon": "\uE722",
+          "items": [
+            { "title": "Region", "actionId": "capture.region" },
+            { "title": "Window", "actionId": "capture.window" },
+            { "title": "Screen", "actionId": "capture.screen" },
+            // "scope": "monitor" (default) captures the monitor under the cursor; "all" captures every monitor.
+            { "title": "All screens", "icon": "\uE7F4", "actionId": "capture.screen", "args": { "scope": "all" } }
+          ]
+        }
+      ]
+    },
+    {
+      // Shown when only image files are selected in Explorer or on the Desktop.
+      // Conversions never overwrite the originals: photo.webp -> "photo (converted).png" next to it.
+      "name": "Images",
+      "priority": 10,
+      "match": {
+        "extensions": [ ".png", ".jpg", ".jpeg", ".jfif", ".gif", ".bmp", ".webp", ".tif", ".tiff", ".ico", ".heic", ".heif", ".avif" ],
+        // false: every selected file must be an image. true: one image in the selection is enough.
+        "allowMixedSelection": false
+      },
+      "items": [
+        {
+          "title": "Convert to",
+          "icon": "\uE8AB",
+          "items": [
+            { "title": "PNG", "icon": "\uEB9F", "actionId": "image.convert", "args": { "format": "png" } },
+            { "title": "JPG", "icon": "\uEB9F", "actionId": "image.convert", "args": { "format": "jpg" } },
+            { "title": "WEBP", "icon": "\uEB9F", "actionId": "image.convert", "args": { "format": "webp" } },
+            { "title": "AVIF", "icon": "\uEB9F", "actionId": "image.convert", "args": { "format": "avif" } },
+            { "title": "ICO", "icon": "\uEB9F", "actionId": "image.convert", "args": { "format": "ico" } },
+            { "title": "BMP", "icon": "\uEB9F", "actionId": "image.convert", "args": { "format": "bmp" } },
+            { "title": "TIFF", "icon": "\uEB9F", "actionId": "image.convert", "args": { "format": "tiff" } },
+            { "title": "PDF", "icon": "\uEA90", "actionId": "image.convert", "args": { "format": "pdf" } }
+          ]
+        },
+        { "title": "Half size", "subtitle": "50%", "icon": "\uE73F", "actionId": "image.resize", "args": { "percent": "50" } },
+        { "title": "Grayscale", "icon": "\uE790", "actionId": "image.grayscale" },
+        { "title": "Strip metadata", "icon": "\uE72E", "actionId": "image.stripMetadata" },
+        { "title": "One PDF", "subtitle": "combine all", "icon": "\uEA90", "actionId": "images.toPdf" },
+        { "title": "Open", "icon": "\uE8E5", "actionId": "files.open" },
+        { "title": "Copy path", "icon": "\uE8C8", "actionId": "files.copyPaths" },
+        { "title": "Zip", "icon": "\uF012", "actionId": "files.zip" }
+      ]
+    },
+    {
+      // Word documents. Outputs go next to the source as "name (converted).ext"; the original is never changed.
+      "name": "Word",
+      "priority": 10,
+      "match": { "extensions": [ ".docx", ".doc", ".rtf", ".odt", ".dotx", ".docm" ] },
+      "items": [
+        { "title": "PDF", "icon": "", "actionId": "office.toPdf" },
+        { "title": "DOCX", "icon": "", "actionId": "word.convert", "args": { "format": "docx" } },
+        { "title": "Text", "subtitle": ".txt", "icon": "", "actionId": "word.convert", "args": { "format": "txt" } },
+        { "title": "Markdown", "subtitle": ".md", "icon": "", "actionId": "word.convert", "args": { "format": "md" } },
+        { "title": "HTML", "icon": "", "actionId": "word.convert", "args": { "format": "html" } },
+        {
+          "title": "More",
+          "icon": "",
+          "items": [
+            { "title": "RTF", "icon": "", "actionId": "word.convert", "args": { "format": "rtf" } },
+            { "title": "ODT", "subtitle": "OpenDocument", "icon": "", "actionId": "word.convert", "args": { "format": "odt" } },
+            { "title": "DOC", "subtitle": "Word 97", "icon": "", "actionId": "word.convert", "args": { "format": "doc" } },
+            { "title": "Open", "icon": "", "actionId": "files.open" }
+          ]
+        },
+        { "title": "Copy path", "icon": "", "actionId": "files.copyPaths" },
+        { "title": "Zip", "icon": "", "actionId": "files.zip" }
+      ]
+    },
+    {
+      // Excel workbooks. CSV and Markdown write one file per sheet: "report (Sales).csv".
+      "name": "Excel",
+      "priority": 10,
+      "match": { "extensions": [ ".xlsx", ".xls", ".xlsm" ] },
+      "items": [
+        { "title": "PDF", "icon": "", "actionId": "office.toPdf" },
+        { "title": "CSV", "subtitle": "per sheet", "icon": "", "actionId": "excel.convert", "args": { "format": "csv" } },
+        { "title": "Markdown", "subtitle": "tables", "icon": "", "actionId": "excel.convert", "args": { "format": "md" } },
+        { "title": "XLSX", "subtitle": "from .xls", "icon": "", "actionId": "excel.convert", "args": { "format": "xlsx" } },
+        { "title": "Open", "icon": "", "actionId": "files.open" },
+        { "title": "Copy path", "icon": "", "actionId": "files.copyPaths" },
+        { "title": "Zip", "icon": "", "actionId": "files.zip" }
+      ]
+    },
+    {
+      // PowerPoint presentations.
+      "name": "PowerPoint",
+      "priority": 10,
+      "match": { "extensions": [ ".pptx" ] },
+      "items": [
+        { "title": "PDF", "icon": "", "actionId": "office.toPdf" },
+        { "title": "Images", "subtitle": "PNG per slide", "icon": "", "actionId": "slides.toImages" },
+        { "title": "Open", "icon": "", "actionId": "files.open" },
+        { "title": "Copy path", "icon": "", "actionId": "files.copyPaths" },
+        { "title": "Zip", "icon": "", "actionId": "files.zip" }
+      ]
+    },
+    {
+      // PDF files. Merge needs two or more; the others work on each selected PDF.
+      "name": "PDF",
+      "priority": 10,
+      "match": { "extensions": [ ".pdf" ] },
+      "items": [
+        { "title": "Merge", "icon": "", "actionId": "pdf.merge" },
+        { "title": "Split", "subtitle": "per page", "icon": "", "actionId": "pdf.split" },
+        {
+          "title": "Rotate",
+          "icon": "",
+          "items": [
+            { "title": "90°", "subtitle": "clockwise", "icon": "", "actionId": "pdf.rotate", "args": { "degrees": "90" } },
+            { "title": "180°", "icon": "", "actionId": "pdf.rotate", "args": { "degrees": "180" } },
+            { "title": "90°", "subtitle": "counter-clockwise", "icon": "", "actionId": "pdf.rotate", "args": { "degrees": "270" } }
+          ]
+        },
+        { "title": "Page numbers", "icon": "", "actionId": "pdf.pageNumbers" },
+        { "title": "Extract text", "subtitle": ".txt", "icon": "", "actionId": "pdf.toText" },
+        { "title": "Open", "icon": "", "actionId": "files.open" },
+        { "title": "Copy path", "icon": "", "actionId": "files.copyPaths" },
+        { "title": "Zip", "icon": "", "actionId": "files.zip" }
+      ]
+    },
+    {
+      // Office files and PDFs selected together. Slices that do not fit the selection are greyed out.
+      "name": "Documents",
+      "priority": 5,
+      "match": {
+        "extensions": [ ".docx", ".doc", ".rtf", ".odt", ".dotx", ".xlsx", ".xls", ".xlsm", ".pptx", ".pdf" ]
+      },
+      "items": [
+        { "title": "To PDF", "icon": "", "actionId": "office.toPdf" },
+        { "title": "Merge PDFs", "icon": "", "actionId": "pdf.merge" },
+        { "title": "Open", "icon": "", "actionId": "files.open" },
+        { "title": "Copy path", "icon": "", "actionId": "files.copyPaths" },
+        { "title": "Zip", "icon": "", "actionId": "files.zip" }
+      ]
+    },
+    {
+      // Video files. The conversions need ffmpeg: set "ffmpegPath" in settings.json, otherwise they are greyed out.
+      "name": "Media",
+      "priority": 10,
+      "match": {
+        "extensions": [ ".mp4", ".mov", ".mkv", ".avi", ".webm", ".wmv", ".m4v", ".flv" ]
+      },
+      "items": [
+        { "title": "MP3", "subtitle": "audio only", "icon": "\uEC4F", "actionId": "media.convert", "args": { "preset": "mp3" } },
+        { "title": "MP4", "subtitle": "720p", "icon": "\uE714", "actionId": "media.convert", "args": { "preset": "720p" } },
+        { "title": "GIF", "subtitle": "animated", "icon": "\uEB9F", "actionId": "media.convert", "args": { "preset": "gif" } },
+        { "title": "Open", "icon": "\uE8E5", "actionId": "files.open" },
+        { "title": "Copy path", "icon": "\uE8C8", "actionId": "files.copyPaths" },
+        { "title": "Zip", "icon": "\uF012", "actionId": "files.zip" }
+      ]
+    },
+    {
+      // .NET and git, in the folder set in Settings -> Integrations -> Project folder ("{project}" below).
+      // Commands never go through a shell: "path" is the program and "arg1", "arg2", ... are its arguments.
+      // "mode": "background" runs without a window and a toast shows the result; "window" opens a console.
+      // Commands that change files ask first; "confirm": "false" on a slice skips the question.
+      "name": "Dev",
+      "priority": 5,
+      "match": { "processes": [ "devenv", "Code", "rider64", "WindowsTerminal", "pwsh", "powershell", "cmd" ] },
+      "items": [
+        { "title": "Build", "icon": "", "actionId": "cmd.run", "args": { "path": "dotnet", "arg1": "build", "workingDirectory": "{project}", "mode": "background", "timeout": "900", "confirm": "false" } },
+        { "title": "Run", "icon": "", "actionId": "cmd.run", "args": { "path": "dotnet", "arg1": "run", "workingDirectory": "{project}", "mode": "window", "confirm": "false" } },
+        { "title": "Test", "icon": "", "actionId": "cmd.run", "args": { "path": "dotnet", "arg1": "test", "workingDirectory": "{project}", "mode": "background", "timeout": "1800", "confirm": "false" } },
+        { "title": "Restore", "icon": "", "actionId": "cmd.run", "args": { "path": "dotnet", "arg1": "restore", "workingDirectory": "{project}", "mode": "background", "timeout": "600", "confirm": "false" } },
+        {
+          "title": "Git",
+          "icon": "",
+          "items": [
+            { "title": "Pull", "subtitle": "fast-forward", "icon": "", "actionId": "cmd.run", "args": { "path": "git", "arg1": "pull", "arg2": "--ff-only", "workingDirectory": "{project}", "mode": "background" } },
+            { "title": "Fetch", "subtitle": "all, prune", "icon": "", "actionId": "cmd.run", "args": { "path": "git", "arg1": "fetch", "arg2": "--all", "arg3": "--prune", "workingDirectory": "{project}", "mode": "background", "confirm": "false" } },
+            { "title": "Status", "icon": "", "actionId": "cmd.run", "args": { "path": "git", "arg1": "status", "arg2": "--short", "arg3": "--branch", "workingDirectory": "{project}", "mode": "background", "confirm": "false" } },
+            { "title": "Stash", "icon": "", "actionId": "cmd.run", "args": { "path": "git", "arg1": "stash", "arg2": "push", "workingDirectory": "{project}", "mode": "background" } },
+            { "title": "Stash pop", "icon": "", "actionId": "cmd.run", "args": { "path": "git", "arg1": "stash", "arg2": "pop", "workingDirectory": "{project}", "mode": "background" } }
+          ]
+        },
+        {
+          "title": "Release",
+          "icon": "",
+          "items": [
+            { "title": "Build", "subtitle": "Release", "icon": "", "actionId": "cmd.run", "args": { "path": "dotnet", "arg1": "build", "arg2": "-c", "arg3": "Release", "workingDirectory": "{project}", "mode": "background", "timeout": "900", "confirm": "false" } },
+            { "title": "Publish", "subtitle": "Release", "icon": "", "actionId": "cmd.run", "args": { "path": "dotnet", "arg1": "publish", "arg2": "-c", "arg3": "Release", "workingDirectory": "{project}", "mode": "background", "timeout": "1800" } },
+            { "title": "Pack", "subtitle": "NuGet", "icon": "", "actionId": "cmd.run", "args": { "path": "dotnet", "arg1": "pack", "arg2": "-c", "arg3": "Release", "workingDirectory": "{project}", "mode": "background", "timeout": "900" } },
+            { "title": "Clean", "icon": "", "actionId": "cmd.run", "args": { "path": "dotnet", "arg1": "clean", "workingDirectory": "{project}", "mode": "background", "timeout": "600" } }
+          ]
+        },
+        { "title": "Watch", "subtitle": "hot reload", "icon": "", "actionId": "cmd.run", "args": { "path": "dotnet", "arg1": "watch", "arg2": "run", "workingDirectory": "{project}", "mode": "window", "confirm": "false" } },
+        { "title": "Format", "subtitle": "dotnet format", "icon": "", "actionId": "cmd.run", "args": { "path": "dotnet", "arg1": "format", "workingDirectory": "{project}", "mode": "background", "timeout": "900" } }
+      ]
+    },
+    {
+      // SQL Server Management Studio (and Azure Data Studio). Format, IN list, Comment and UPPER work on the selected text and
+      // replace it. Templates, Health and Find paste a ready query at the cursor; the Health queries only read.
+      "name": "SQL",
+      "priority": 6,
+      "match": { "processes": [ "Ssms", "azuredatastudio" ] },
+      "items": [
+        { "title": "Format", "subtitle": "selection", "icon": "", "actionId": "clipboard.formatSql", "args": { "source": "selection" } },
+        { "title": "IN list", "subtitle": "values → IN (…)", "icon": "", "actionId": "clipboard.sqlInList", "args": { "source": "selection" } },
+        { "title": "Comment", "subtitle": "toggle --", "icon": "", "actionId": "clipboard.sqlComment", "args": { "source": "selection" } },
+        {
+          "title": "Templates",
+          "icon": "",
+          "items": [
+            { "title": "SELECT TOP", "icon": "", "actionId": "snippet.paste", "args": { "text": "SELECT TOP (100) *\r\nFROM dbo.TableName\r\nORDER BY 1 DESC;" } },
+            { "title": "Transaction", "subtitle": "rolls back", "icon": "", "actionId": "snippet.paste", "args": { "text": "BEGIN TRANSACTION;\r\n\r\n-- changes here\r\n\r\n-- COMMIT TRANSACTION;\r\nROLLBACK TRANSACTION;" } },
+            { "title": "TRY / CATCH", "icon": "", "actionId": "snippet.paste", "args": { "text": "BEGIN TRY\r\n    BEGIN TRANSACTION;\r\n\r\n    -- changes here\r\n\r\n    COMMIT TRANSACTION;\r\nEND TRY\r\nBEGIN CATCH\r\n    IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;\r\n    THROW;\r\nEND CATCH;" } },
+            { "title": "CTE", "icon": "", "actionId": "snippet.paste", "args": { "text": ";WITH cte AS (\r\n    SELECT *\r\n    FROM dbo.TableName\r\n)\r\nSELECT *\r\nFROM cte;" } },
+            { "title": "Temp table", "icon": "", "actionId": "snippet.paste", "args": { "text": "DROP TABLE IF EXISTS #tmp;\r\n\r\nSELECT *\r\nINTO #tmp\r\nFROM dbo.TableName;\r\n\r\nSELECT * FROM #tmp;" } },
+            { "title": "Paging", "subtitle": "OFFSET / FETCH", "icon": "", "actionId": "snippet.paste", "args": { "text": "DECLARE @Page int = 1, @PageSize int = 50;\r\n\r\nSELECT *\r\nFROM dbo.TableName\r\nORDER BY Id\r\nOFFSET (@Page - 1) * @PageSize ROWS\r\nFETCH NEXT @PageSize ROWS ONLY;" } },
+            { "title": "Duplicates", "icon": "", "actionId": "snippet.paste", "args": { "text": "SELECT Column1, COUNT(*) AS Copies\r\nFROM dbo.TableName\r\nGROUP BY Column1\r\nHAVING COUNT(*) > 1\r\nORDER BY Copies DESC;" } },
+            { "title": "Batch delete", "subtitle": "5000 at a time", "icon": "", "actionId": "snippet.paste", "args": { "text": "WHILE 1 = 1\r\nBEGIN\r\n    DELETE TOP (5000) FROM dbo.TableName\r\n    WHERE CreatedAt < DATEADD(DAY, -90, SYSUTCDATETIME());\r\n\r\n    IF @@ROWCOUNT = 0 BREAK;\r\nEND;" } }
+          ]
+        },
+        {
+          "title": "Health",
+          "icon": "",
+          "items": [
+            { "title": "Running now", "icon": "", "actionId": "snippet.paste", "args": { "text": "SELECT r.session_id, r.status, r.command, r.wait_type, r.blocking_session_id,\r\n    r.total_elapsed_time / 1000 AS elapsed_s, DB_NAME(r.database_id) AS db, t.text\r\nFROM sys.dm_exec_requests AS r\r\nCROSS APPLY sys.dm_exec_sql_text(r.sql_handle) AS t\r\nWHERE r.session_id <> @@SPID\r\nORDER BY r.total_elapsed_time DESC;" } },
+            { "title": "Blocking", "icon": "", "actionId": "snippet.paste", "args": { "text": "SELECT r.session_id, r.blocking_session_id, r.wait_type, r.wait_time / 1000 AS wait_s, t.text\r\nFROM sys.dm_exec_requests AS r\r\nCROSS APPLY sys.dm_exec_sql_text(r.sql_handle) AS t\r\nWHERE r.blocking_session_id <> 0;" } },
+            { "title": "Top CPU", "subtitle": "cached queries", "icon": "", "actionId": "snippet.paste", "args": { "text": "SELECT TOP (20) qs.total_worker_time / qs.execution_count / 1000 AS avg_cpu_ms, qs.execution_count,\r\n    SUBSTRING(t.text, qs.statement_start_offset / 2 + 1,\r\n        (CASE qs.statement_end_offset WHEN -1 THEN DATALENGTH(t.text) ELSE qs.statement_end_offset END - qs.statement_start_offset) / 2 + 1) AS statement\r\nFROM sys.dm_exec_query_stats AS qs\r\nCROSS APPLY sys.dm_exec_sql_text(qs.sql_handle) AS t\r\nORDER BY qs.total_worker_time DESC;" } },
+            { "title": "Waits", "icon": "", "actionId": "snippet.paste", "args": { "text": "SELECT TOP (15) wait_type, wait_time_ms / 1000 AS wait_s, waiting_tasks_count\r\nFROM sys.dm_os_wait_stats\r\nWHERE wait_type NOT LIKE 'SLEEP%' AND wait_type NOT LIKE 'BROKER%' AND wait_type NOT LIKE 'XE%' AND wait_type NOT LIKE '%QUEUE%'\r\nORDER BY wait_time_ms DESC;" } },
+            { "title": "Table sizes", "icon": "", "actionId": "snippet.paste", "args": { "text": "SELECT OBJECT_SCHEMA_NAME(ps.object_id) + '.' + OBJECT_NAME(ps.object_id) AS [table],\r\n    SUM(CASE WHEN ps.index_id IN (0, 1) THEN ps.row_count END) AS [rows],\r\n    SUM(ps.reserved_page_count) * 8 / 1024 AS reserved_mb\r\nFROM sys.dm_db_partition_stats AS ps\r\nJOIN sys.tables AS t ON t.object_id = ps.object_id\r\nGROUP BY ps.object_id\r\nORDER BY reserved_mb DESC;" } },
+            { "title": "Fragmentation", "subtitle": "indexes", "icon": "", "actionId": "snippet.paste", "args": { "text": "SELECT OBJECT_NAME(ips.object_id) AS [table], i.name AS [index], ips.avg_fragmentation_in_percent, ips.page_count\r\nFROM sys.dm_db_index_physical_stats(DB_ID(), NULL, NULL, NULL, 'LIMITED') AS ips\r\nJOIN sys.indexes AS i ON i.object_id = ips.object_id AND i.index_id = ips.index_id\r\nWHERE ips.page_count > 1000 AND ips.avg_fragmentation_in_percent > 10\r\nORDER BY ips.avg_fragmentation_in_percent DESC;" } },
+            { "title": "Missing indexes", "icon": "", "actionId": "snippet.paste", "args": { "text": "SELECT TOP (20) d.statement AS [table], d.equality_columns, d.inequality_columns, d.included_columns,\r\n    s.user_seeks, CAST(s.avg_user_impact AS int) AS impact_pct\r\nFROM sys.dm_db_missing_index_details AS d\r\nJOIN sys.dm_db_missing_index_groups AS g ON g.index_handle = d.index_handle\r\nJOIN sys.dm_db_missing_index_group_stats AS s ON s.group_handle = g.index_group_handle\r\nWHERE d.database_id = DB_ID()\r\nORDER BY s.user_seeks * s.avg_user_impact DESC;" } },
+            { "title": "Backups", "subtitle": "last full / log", "icon": "", "actionId": "snippet.paste", "args": { "text": "SELECT d.name,\r\n    MAX(CASE WHEN b.type = 'D' THEN b.backup_finish_date END) AS last_full,\r\n    MAX(CASE WHEN b.type = 'L' THEN b.backup_finish_date END) AS last_log\r\nFROM sys.databases AS d\r\nLEFT JOIN msdb.dbo.backupset AS b ON b.database_name = d.name\r\nGROUP BY d.name\r\nORDER BY d.name;" } }
+          ]
+        },
+        {
+          "title": "Find",
+          "icon": "",
+          "items": [
+            { "title": "Column", "subtitle": "by name", "icon": "", "actionId": "snippet.paste", "args": { "text": "SELECT s.name AS [schema], t.name AS [table], c.name AS [column], ty.name AS [type]\r\nFROM sys.columns AS c\r\nJOIN sys.tables AS t ON t.object_id = c.object_id\r\nJOIN sys.schemas AS s ON s.schema_id = t.schema_id\r\nJOIN sys.types AS ty ON ty.user_type_id = c.user_type_id\r\nWHERE c.name LIKE '%Name%'\r\nORDER BY s.name, t.name;" } },
+            { "title": "Table", "subtitle": "by name", "icon": "", "actionId": "snippet.paste", "args": { "text": "SELECT s.name AS [schema], t.name AS [table], t.create_date, t.modify_date\r\nFROM sys.tables AS t\r\nJOIN sys.schemas AS s ON s.schema_id = t.schema_id\r\nWHERE t.name LIKE '%Name%'\r\nORDER BY t.name;" } },
+            { "title": "Text in code", "subtitle": "procs, views", "icon": "", "actionId": "snippet.paste", "args": { "text": "SELECT OBJECT_SCHEMA_NAME(m.object_id) + '.' + OBJECT_NAME(m.object_id) AS [object], o.type_desc\r\nFROM sys.sql_modules AS m\r\nJOIN sys.objects AS o ON o.object_id = m.object_id\r\nWHERE m.definition LIKE '%TextToFind%'\r\nORDER BY [object];" } },
+            { "title": "Used by", "subtitle": "dependencies", "icon": "", "actionId": "snippet.paste", "args": { "text": "SELECT OBJECT_SCHEMA_NAME(d.referencing_id) + '.' + OBJECT_NAME(d.referencing_id) AS used_by, o.type_desc\r\nFROM sys.sql_expression_dependencies AS d\r\nJOIN sys.objects AS o ON o.object_id = d.referencing_id\r\nWHERE d.referenced_entity_name = 'TableName';" } }
+          ]
+        },
+        { "title": "UPPER", "subtitle": "selection", "icon": "", "actionId": "clipboard.upper", "args": { "source": "selection" } },
+        { "title": "Saved queries", "icon": "", "actionId": "launch.path", "args": { "path": "%USERPROFILE%\\Documents\\SQL Server Management Studio" } }
+      ]
+    },
+    {
+      // Shown while a browser is the foreground app.
+      "name": "Browser",
+      "priority": 5,
+      "match": { "processes": [ "chrome", "msedge", "firefox", "brave", "opera", "vivaldi" ] },
+      "items": [
+        { "title": "Paste email", "icon": "\uE715", "actionId": "snippet.paste", "args": { "text": "you@example.com" } },
+        { "title": "GitHub", "icon": "\uE943", "actionId": "launch.url", "args": { "url": "https://github.com" } },
+        { "title": "Microsoft Learn", "icon": "\uE774", "actionId": "launch.url", "args": { "url": "https://learn.microsoft.com" } },
+        { "title": "Paste greeting", "icon": "\uE77F", "actionId": "snippet.paste", "args": { "text": "Hello from HaloDesk!" } }
+      ]
+    },
+    {
+      // Opened by "clipboardHotkey" in settings.json (default Ctrl+Alt+V); it needs no "match".
+      // Slots 1-7 show your most recent clipboard items; pick one to paste it. Shift+number pins or unpins an item.
+      // Slot 8 transforms the current clipboard text and pastes the result.
+      "name": "Clipboard",
+      "items": [
+        { "provider": "clipboard.history", "args": { "count": "7" } },
+        {
+          "title": "Transform",
+          "icon": "\uE8AC",
+          "items": [
+            {
+              "title": "JSON / SQL",
+              "icon": "\uE943",
+              "items": [
+                { "title": "Format JSON", "actionId": "clipboard.formatJson" },
+                { "title": "Minify JSON", "actionId": "clipboard.minifyJson" },
+                { "title": "Format SQL", "actionId": "clipboard.formatSql" }
+              ]
+            },
+            {
+              "title": "Encode",
+              "icon": "\uE8EC",
+              "items": [
+                { "title": "Base64 encode", "actionId": "clipboard.base64Encode" },
+                { "title": "Base64 decode", "actionId": "clipboard.base64Decode" },
+                { "title": "URL encode", "actionId": "clipboard.urlEncode" },
+                { "title": "URL decode", "actionId": "clipboard.urlDecode" }
+              ]
+            },
+            {
+              "title": "Case",
+              "icon": "\uE8D2",
+              "items": [
+                { "title": "UPPER", "actionId": "clipboard.upper" },
+                { "title": "lower", "actionId": "clipboard.lower" },
+                { "title": "Title Case", "actionId": "clipboard.titleCase" }
+              ]
+            },
+            { "title": "Trim spaces", "actionId": "clipboard.trimWhitespace" },
+            { "title": "Plain text", "actionId": "clipboard.plainText" },
+            { "title": "New GUID", "actionId": "clipboard.newGuid" }
+          ]
+        }
+      ]
+    }
+  ]
+}

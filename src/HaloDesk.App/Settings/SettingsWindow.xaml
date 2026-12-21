@@ -1,0 +1,428 @@
+<Window x:Class="HaloDesk.App.Settings.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:HaloDesk.App.Settings"
+        x:ClassModifier="internal"
+        Title="HaloDesk Settings"
+        Width="1180"
+        Height="820"
+        MinWidth="980"
+        MinHeight="680"
+        WindowStartupLocation="Manual"
+        UseLayoutRounding="True">
+  <Window.Resources>
+    <Style x:Key="Section" TargetType="TextBlock">
+      <Setter Property="FontSize" Value="15" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Margin" Value="0,18,0,8" />
+    </Style>
+    <Style x:Key="Note" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+      <Setter Property="Margin" Value="0,2,0,0" />
+    </Style>
+    <Style x:Key="Label" TargetType="TextBlock">
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="Margin" Value="0,0,12,0" />
+    </Style>
+    <!-- Chip list item: text plus a remove button that runs the command passed in Tag. -->
+    <DataTemplate x:Key="Chip">
+      <Border Background="{DynamicResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="12" Padding="10,2,4,2" Margin="0,0,6,6">
+        <StackPanel Orientation="Horizontal">
+          <TextBlock Text="{Binding}" VerticalAlignment="Center" />
+          <Button Content="&#xE711;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="9" Padding="4,2" MinHeight="0" Margin="4,0,0,0"
+                  Background="Transparent" BorderThickness="0" Cursor="Hand" ToolTip="Remove"
+                  Command="{Binding Tag, RelativeSource={RelativeSource AncestorType=ItemsControl}}" CommandParameter="{Binding}" />
+        </StackPanel>
+      </Border>
+    </DataTemplate>
+    <ItemsPanelTemplate x:Key="Wrap">
+      <WrapPanel />
+    </ItemsPanelTemplate>
+  </Window.Resources>
+  <DockPanel>
+    <Border DockPanel.Dock="Bottom" BorderBrush="{DynamicResource DividerStrokeColorDefaultBrush}" BorderThickness="0,1,0,0" Padding="16,8">
+      <DockPanel>
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+          <Button Content="Config folder" Margin="8,0,0,0" Command="{Binding OpenConfigFolderCommand}" />
+          <Button Content="Backups" Margin="8,0,0,0" Command="{Binding OpenBackupsFolderCommand}" />
+          <Button Content="Logs" Margin="8,0,0,0" Command="{Binding OpenLogsFolderCommand}" />
+        </StackPanel>
+        <TextBlock Text="{Binding HotkeyStatus}" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorSecondaryBrush}" TextTrimming="CharacterEllipsis" />
+      </DockPanel>
+    </Border>
+    <TabControl x:Name="Tabs" TabStripPlacement="Left" Padding="0" BorderThickness="1,0,0,0">
+
+      <TabItem Header="General">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+          <StackPanel Margin="28,8,28,24" MaxWidth="720" HorizontalAlignment="Left">
+            <TextBlock Style="{StaticResource Section}" Text="Hotkeys" />
+            <TextBlock Style="{StaticResource Note}" Text="Click a box and press the new combination. Backspace turns an optional hotkey off." />
+            <Grid Margin="0,10,0,0">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="200" />
+                <ColumnDefinition Width="260" />
+              </Grid.ColumnDefinitions>
+              <Grid.RowDefinitions>
+                <RowDefinition Height="36" />
+                <RowDefinition Height="36" />
+                <RowDefinition Height="36" />
+              </Grid.RowDefinitions>
+              <TextBlock Style="{StaticResource Label}" Text="Open the ring" />
+              <local:HotkeyBox Grid.Column="1" Margin="0,3" Text="{Binding Hotkey, UpdateSourceTrigger=PropertyChanged}" />
+              <TextBlock Grid.Row="1" Style="{StaticResource Label}" Text="Clipboard ring (optional)" />
+              <local:HotkeyBox Grid.Row="1" Grid.Column="1" Margin="0,3" AllowEmpty="True" Text="{Binding ClipboardHotkey, UpdateSourceTrigger=PropertyChanged}" />
+              <TextBlock Grid.Row="2" Style="{StaticResource Label}" Text="Region screenshot (optional)" />
+              <local:HotkeyBox Grid.Row="2" Grid.Column="1" Margin="0,3" AllowEmpty="True" Text="{Binding CaptureHotkey, UpdateSourceTrigger=PropertyChanged}" />
+            </Grid>
+            <TextBlock Style="{StaticResource Note}" Margin="200,4,0,0" Text="{Binding HotkeyFeedback}" Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" />
+
+            <TextBlock Style="{StaticResource Section}" Text="Mouse" />
+            <StackPanel Orientation="Horizontal">
+              <TextBlock Style="{StaticResource Label}" Text="Mouse trigger" Width="200" />
+              <ComboBox Width="260" ItemsSource="{Binding MouseTriggerChoices}" SelectedValuePath="Key" DisplayMemberPath="Value" SelectedValue="{Binding MouseTrigger}" />
+            </StackPanel>
+            <TextBlock Style="{StaticResource Note}" Text="Hold the middle button for a quarter of a second to open the ring. A quick middle click, or a middle drag, still reaches the app." />
+            <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+              <TextBlock Style="{StaticResource Label}" Text="Alt+Right-click" Width="200" />
+              <ComboBox Width="260" ItemsSource="{Binding AltRightClickChoices}" SelectedValuePath="Key" DisplayMemberPath="Value" SelectedValue="{Binding AltRightClick}" />
+            </StackPanel>
+            <TextBlock Style="{StaticResource Note}" Text="Hold Alt and right-click a file in Explorer or on the Desktop: the ring for that file opens instead of the context menu. Plain right-clicks are never touched." />
+            <CheckBox Margin="0,6,0,0" Content="Gesture mode: hold the hotkey or the middle button, move toward a slice, release to run it" IsChecked="{Binding GestureMode}" />
+            <TextBlock Style="{StaticResource Note}" Text="Releasing near the center leaves the ring open, so clicking still works." />
+
+            <TextBlock Style="{StaticResource Section}" Text="Appearance" />
+            <StackPanel Orientation="Horizontal">
+              <TextBlock Style="{StaticResource Label}" Text="Theme" Width="200" />
+              <ComboBox Width="260" ItemsSource="{Binding ThemeChoices}" SelectedValuePath="Key" DisplayMemberPath="Value" SelectedValue="{Binding Theme}" />
+            </StackPanel>
+            <CheckBox Margin="0,6,0,0" Content="Reduce motion (no ring animations)" IsChecked="{Binding ReduceMotion}" />
+
+            <TextBlock Style="{StaticResource Section}" Text="Startup" />
+            <CheckBox Margin="0,6,0,0" Content="Start HaloDesk when I sign in to Windows" IsChecked="{Binding RunAtLogin}" />
+
+            <TextBlock Style="{StaticResource Section}" Text="Screenshots, focus and logs" />
+            <Grid>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="200" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+              </Grid.ColumnDefinitions>
+              <Grid.RowDefinitions>
+                <RowDefinition Height="36" />
+                <RowDefinition Height="36" />
+                <RowDefinition Height="36" />
+              </Grid.RowDefinitions>
+              <TextBlock Style="{StaticResource Label}" Text="Screenshot folder" />
+              <TextBox Grid.Column="1" Margin="0,3" Text="{Binding CaptureFolder, UpdateSourceTrigger=PropertyChanged}" ToolTip="Empty: Pictures\HaloDesk. Environment variables such as %USERPROFILE% work." />
+              <Button Grid.Column="2" Margin="8,3,0,3" Content="Browse…" Click="OnBrowseCaptureFolder" />
+              <TextBlock Grid.Row="1" Style="{StaticResource Label}" Text="Focus / break (minutes)" />
+              <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal">
+                <TextBox Width="60" Margin="0,3" Text="{Binding FocusMinutes, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock Text="  /  " VerticalAlignment="Center" />
+                <TextBox Width="60" Margin="0,3" Text="{Binding BreakMinutes, UpdateSourceTrigger=PropertyChanged}" />
+              </StackPanel>
+              <CheckBox Margin="0,6,0,0" Grid.Row="2" Grid.Column="1" VerticalAlignment="Center" Content="Log completed focus sessions (focus-log.csv, on this PC only)" IsChecked="{Binding FocusLog}" />
+            </Grid>
+
+            <TextBlock Margin="0,18,0,0" Foreground="{DynamicResource SystemFillColorCriticalBrush}" TextWrapping="Wrap" FontWeight="SemiBold" Text="{Binding Error}">
+              <TextBlock.Style>
+                <Style TargetType="TextBlock">
+                  <Style.Triggers>
+                    <Trigger Property="Text" Value="">
+                      <Setter Property="Visibility" Value="Collapsed" />
+                    </Trigger>
+                    <Trigger Property="Text" Value="{x:Null}">
+                      <Setter Property="Visibility" Value="Collapsed" />
+                    </Trigger>
+                  </Style.Triggers>
+                </Style>
+              </TextBlock.Style>
+            </TextBlock>
+            <TextBlock Margin="0,8,0,0" Style="{StaticResource Note}" Text="{Binding SaveStatus}" />
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
+
+      <TabItem Header="Rings">
+        <local:RingEditorView x:Name="RingEditor" DataContext="{Binding Rings}" />
+      </TabItem>
+
+      <TabItem Header="Presets">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" DataContext="{Binding Presets}">
+          <StackPanel Margin="28,8,28,24" MaxWidth="820" HorizontalAlignment="Left">
+            <TextBlock Style="{StaticResource Section}" Text="Conversion presets" />
+            <TextBlock Style="{StaticResource Note}" Text="Named image settings. They appear on the Images ring under Presets ›, in this order, and watch folders use them. Originals are never changed; a taken name gets a number." />
+            <Grid Margin="0,12,0,0">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="230" />
+                <ColumnDefinition Width="24" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+              <DockPanel>
+                <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,8,0,0">
+                  <Button Content="Add" Command="{Binding AddCommand}" />
+                  <Button Margin="6,0,0,0" Content="Duplicate" Command="{Binding DuplicateCommand}" />
+                  <Button Margin="6,0,0,0" Content="&#xE74A;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" ToolTip="Move up" Command="{Binding MoveUpCommand}" />
+                  <Button Margin="6,0,0,0" Content="&#xE74B;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" ToolTip="Move down" Command="{Binding MoveDownCommand}" />
+                </StackPanel>
+                <ListBox Height="330" ItemsSource="{Binding Presets}" SelectedItem="{Binding Selected}">
+                  <ListBox.ItemTemplate>
+                    <DataTemplate>
+                      <StackPanel Margin="0,2">
+                        <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                        <TextBlock Text="{Binding Summary}" FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                      </StackPanel>
+                    </DataTemplate>
+                  </ListBox.ItemTemplate>
+                </ListBox>
+              </DockPanel>
+
+              <Grid Grid.Column="2" DataContext="{Binding Selected}">
+                <Grid.Style>
+                  <Style TargetType="Grid">
+                    <Style.Triggers>
+                      <DataTrigger Binding="{Binding}" Value="{x:Null}">
+                        <Setter Property="Visibility" Value="Hidden" />
+                      </DataTrigger>
+                    </Style.Triggers>
+                  </Style>
+                </Grid.Style>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="130" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="38" />
+                  <RowDefinition Height="38" />
+                  <RowDefinition Height="38" />
+                  <RowDefinition Height="38" />
+                  <RowDefinition Height="38" />
+                  <RowDefinition Height="38" />
+                  <RowDefinition Height="38" />
+                  <RowDefinition Height="38" />
+                  <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <TextBlock Style="{StaticResource Label}" Text="Name" />
+                <TextBox Grid.Column="1" Margin="0,3" Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" />
+
+                <TextBlock Grid.Row="1" Style="{StaticResource Label}" Text="Format" />
+                <ComboBox Grid.Row="1" Grid.Column="1" Width="120" HorizontalAlignment="Left" Margin="0,3"
+                          ItemsSource="{Binding DataContext.Formats, RelativeSource={RelativeSource AncestorType=ScrollViewer}}" SelectedItem="{Binding Format}" />
+
+                <TextBlock Grid.Row="2" Style="{StaticResource Label}" Text="Quality (1–100)" />
+                <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal">
+                  <TextBox Width="70" Margin="0,3" Text="{Binding Quality, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding UsesQuality}" />
+                  <TextBlock Style="{StaticResource Note}" Margin="10,0,0,0" VerticalAlignment="Center" Text="empty: the quality from Integrations" />
+                </StackPanel>
+
+                <TextBlock Grid.Row="3" Style="{StaticResource Label}" Text="Fit within (px)" />
+                <StackPanel Grid.Row="3" Grid.Column="1" Orientation="Horizontal">
+                  <TextBox Width="70" Margin="0,3" Text="{Binding MaxWidth, UpdateSourceTrigger=PropertyChanged}" ToolTip="Largest width; empty for no limit" />
+                  <TextBlock Margin="8,0" VerticalAlignment="Center" Text="×" />
+                  <TextBox Width="70" Margin="0,3" Text="{Binding MaxHeight, UpdateSourceTrigger=PropertyChanged}" ToolTip="Largest height; empty for no limit" />
+                  <TextBlock Style="{StaticResource Note}" Margin="10,0,0,0" VerticalAlignment="Center" Text="shrinks only, keeps the shape" />
+                </StackPanel>
+
+                <TextBlock Grid.Row="4" Style="{StaticResource Label}" Text="DPI" />
+                <TextBox Grid.Row="4" Grid.Column="1" Width="70" HorizontalAlignment="Left" Margin="0,3" Text="{Binding Dpi, UpdateSourceTrigger=PropertyChanged}" ToolTip="Resolution stored in the file, e.g. 300 for print; empty keeps it" />
+
+                <StackPanel Grid.Row="5" Grid.Column="1" Orientation="Horizontal">
+                  <CheckBox VerticalAlignment="Center" Content="Grayscale" IsChecked="{Binding Grayscale}" />
+                  <CheckBox Margin="16,0,0,0" VerticalAlignment="Center" Content="Remove camera data and location" IsChecked="{Binding StripMetadata}" />
+                </StackPanel>
+
+                <TextBlock Grid.Row="6" Style="{StaticResource Label}" Text="Background" />
+                <StackPanel Grid.Row="6" Grid.Column="1" Orientation="Horizontal">
+                  <TextBox Width="100" Margin="0,3" Text="{Binding Background, UpdateSourceTrigger=PropertyChanged}" />
+                  <TextBlock Style="{StaticResource Note}" Margin="10,0,0,0" VerticalAlignment="Center" Text="#RRGGBB fills transparent areas; empty keeps them" />
+                </StackPanel>
+
+                <TextBlock Grid.Row="7" Style="{StaticResource Label}" Text="Save to" />
+                <DockPanel Grid.Row="7" Grid.Column="1">
+                  <Button DockPanel.Dock="Right" Margin="8,3,0,3" Content="Browse…" Click="OnBrowsePresetFolder" />
+                  <TextBox Margin="0,3" Text="{Binding OutputFolder, UpdateSourceTrigger=PropertyChanged}" ToolTip="Empty: next to the original. A name like converted: a folder next to it. Or a full path." />
+                </DockPanel>
+
+                <TextBlock Grid.Row="8" Style="{StaticResource Label}" Text="File name" Margin="0,9,12,0" VerticalAlignment="Top" />
+                <StackPanel Grid.Row="8" Grid.Column="1">
+                  <TextBox Margin="0,3" Text="{Binding FileName, UpdateSourceTrigger=PropertyChanged}" />
+                  <TextBlock Style="{StaticResource Note}" Text="Empty: {name} ({preset}). Tokens: {name} {preset} {format} {date}. Save to empty means next to the original." />
+                </StackPanel>
+              </Grid>
+            </Grid>
+
+            <TextBlock Style="{StaticResource Section}" Text="Watch folders" />
+            <TextBlock Style="{StaticResource Note}" Text="Images that land directly in a folder are converted a moment later. Output goes to the preset's folder, or a converted subfolder when it has none. With Move originals, the original moves to that subfolder, and files that arrived while HaloDesk was off are converted at the next start." />
+            <ItemsControl Margin="0,10,0,0" ItemsSource="{Binding WatchFolders}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <Grid Margin="0,0,0,6">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="*" />
+                      <ColumnDefinition Width="Auto" />
+                      <ColumnDefinition Width="150" />
+                      <ColumnDefinition Width="120" />
+                      <ColumnDefinition Width="Auto" />
+                      <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBox Margin="0,0,6,0" Text="{Binding Folder, UpdateSourceTrigger=PropertyChanged}" ToolTip="The watched folder (full path)" />
+                    <Button Grid.Column="1" Margin="0,0,6,0" Content="Browse…" Click="OnBrowseWatchFolder" />
+                    <ComboBox Grid.Column="2" Margin="0,0,6,0" ToolTip="Preset"
+                              ItemsSource="{Binding DataContext.Presets, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                              DisplayMemberPath="Name" SelectedValuePath="Name" SelectedValue="{Binding Preset}" />
+                    <TextBox Grid.Column="3" Margin="0,0,6,0" Text="{Binding MoveOriginalsTo, UpdateSourceTrigger=PropertyChanged}" ToolTip="Move originals to this subfolder; empty leaves them" />
+                    <CheckBox Grid.Column="4" Margin="0,0,6,0" VerticalAlignment="Center" Content="Paused" IsChecked="{Binding Paused}" />
+                    <Button Grid.Column="5" Content="&#xE711;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" ToolTip="Remove"
+                            Command="{Binding DataContext.RemoveWatchFolderCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}" CommandParameter="{Binding}" />
+                  </Grid>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <StackPanel Orientation="Horizontal">
+              <Button Content="Add watch folder" Command="{Binding AddWatchFolderCommand}" />
+              <TextBlock Style="{StaticResource Note}" Margin="12,0,0,0" VerticalAlignment="Center" Text="Folder · preset · move originals to · paused" />
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Margin="0,18,0,0">
+              <TextBlock Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding SaveStatus}" />
+            </StackPanel>
+            <TextBlock Margin="0,6,0,0" Foreground="{DynamicResource SystemFillColorCriticalBrush}" TextWrapping="Wrap" FontWeight="SemiBold" Text="{Binding Error}" />
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
+
+      <TabItem Header="Clipboard">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+          <StackPanel Margin="28,8,28,24" MaxWidth="720" HorizontalAlignment="Left">
+            <TextBlock Style="{StaticResource Section}" Text="Clipboard history" />
+            <TextBlock Style="{StaticResource Note}" Text="Stays on this PC. Text that password managers mark as private is never recorded." />
+            <CheckBox Margin="0,6,0,0" Content="Record clipboard history" IsChecked="{Binding ClipboardHistory}" />
+            <Grid Margin="0,10,0,0">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="200" />
+                <ColumnDefinition Width="Auto" />
+              </Grid.ColumnDefinitions>
+              <Grid.RowDefinitions>
+                <RowDefinition Height="36" />
+                <RowDefinition Height="36" />
+              </Grid.RowDefinitions>
+              <TextBlock Style="{StaticResource Label}" Text="Keep at most (items)" />
+              <TextBox Grid.Column="1" Width="80" Margin="0,3" Text="{Binding ClipboardHistoryLimit, UpdateSourceTrigger=PropertyChanged}" />
+              <TextBlock Grid.Row="1" Style="{StaticResource Label}" Text="Keep for (days)" />
+              <TextBox Grid.Row="1" Grid.Column="1" Width="80" Margin="0,3" Text="{Binding ClipboardHistoryDays, UpdateSourceTrigger=PropertyChanged}" />
+            </Grid>
+
+            <TextBlock Style="{StaticResource Section}" Text="Never record from these apps" />
+            <TextBlock Style="{StaticResource Note}" Text="Process names, for example KeePass or 1Password (without .exe)." />
+            <ItemsControl Margin="0,10,0,0" ItemsSource="{Binding ExcludedApps}" ItemTemplate="{StaticResource Chip}" ItemsPanel="{StaticResource Wrap}" Tag="{Binding RemoveExcludedAppCommand}" />
+            <StackPanel Orientation="Horizontal">
+              <TextBox Width="220" Text="{Binding NewExcludedApp, UpdateSourceTrigger=PropertyChanged}">
+                <TextBox.InputBindings>
+                  <KeyBinding Key="Enter" Command="{Binding AddExcludedAppCommand}" />
+                </TextBox.InputBindings>
+              </TextBox>
+              <Button Margin="8,0,0,0" Content="Add" Command="{Binding AddExcludedAppCommand}" />
+            </StackPanel>
+
+            <TextBlock Style="{StaticResource Section}" Text="Clear" />
+            <Button HorizontalAlignment="Left" Content="Clear clipboard history…" Command="{Binding ClearClipboardCommand}" />
+            <TextBlock Margin="0,18,0,0" Foreground="{DynamicResource SystemFillColorCriticalBrush}" TextWrapping="Wrap" FontWeight="SemiBold" Text="{Binding Error}" />
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
+
+      <TabItem Header="Integrations">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+          <StackPanel Margin="28,8,28,24" MaxWidth="720" HorizontalAlignment="Left">
+            <TextBlock Style="{StaticResource Section}" Text="ffmpeg (video conversions)" />
+            <TextBlock Style="{StaticResource Note}" Text="ffmpeg is not bundled. Point HaloDesk at ffmpeg.exe or the folder that contains it." />
+            <DockPanel Margin="0,10,0,0">
+              <Button DockPanel.Dock="Right" Margin="8,0,0,0" Content="Browse…" Click="OnBrowseFfmpeg" />
+              <TextBox Text="{Binding FfmpegPath, UpdateSourceTrigger=PropertyChanged}" />
+            </DockPanel>
+            <TextBlock Style="{StaticResource Note}" Text="{Binding FfmpegStatus}" />
+
+            <TextBlock Style="{StaticResource Section}" Text="Dev ring projects" />
+            <TextBlock Style="{StaticResource Note}" Text="Build, Test, git and the other Dev ring commands run in the project of the window you open the ring over. Visual Studio is asked for its open solution. For VS Code and Rider, the folder name in the window title is looked up in the folders below (and in %USERPROFILE%\source\repos and %USERPROFILE%\source)." />
+            <TextBlock Style="{StaticResource Note}" Text="VS Code tip: set &quot;window.title&quot;: &quot;${activeEditorShort}${separator}${rootPath}&quot; in its settings to put the full folder path in the title." />
+            <Grid Margin="0,10,0,0">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="200" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+              </Grid.ColumnDefinitions>
+              <Grid.RowDefinitions>
+                <RowDefinition Height="36" />
+                <RowDefinition Height="36" />
+              </Grid.RowDefinitions>
+              <TextBlock Style="{StaticResource Label}" Text="Project roots" />
+              <TextBox Grid.Column="1" Margin="0,3" Text="{Binding ProjectRoots, UpdateSourceTrigger=PropertyChanged}" ToolTip="Folders that hold your repositories, separated by ; (for example F:\source; D:\work)." />
+              <Button Grid.Column="2" Margin="8,3,0,3" Content="Add…" Click="OnAddProjectRoot" />
+              <TextBlock Grid.Row="1" Style="{StaticResource Label}" Text="Fallback project folder" />
+              <TextBox Grid.Row="1" Grid.Column="1" Margin="0,3" Text="{Binding ProjectFolder, UpdateSourceTrigger=PropertyChanged}" ToolTip="Used when the window's project cannot be found (terminals, other apps)." />
+              <Button Grid.Row="1" Grid.Column="2" Margin="8,3,0,3" Content="Browse…" Click="OnBrowseProjectFolder" />
+            </Grid>
+
+            <TextBlock Style="{StaticResource Section}" Text="Ask AI (selected code)" />
+            <TextBlock Style="{StaticResource Note}" Text="An OpenAI-compatible endpoint for Explain, Review and Optimize SQL. The first request to an endpoint asks before sending any code. The key is encrypted for your Windows account and never written to settings.json." />
+            <Grid Margin="0,10,0,0">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="120" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+              </Grid.ColumnDefinitions>
+              <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+              </Grid.RowDefinitions>
+              <TextBlock Grid.Row="0" Style="{StaticResource Label}" Text="Endpoint" />
+              <TextBox Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="3" Margin="0,3" Text="{Binding AiEndpoint, UpdateSourceTrigger=PropertyChanged}" ToolTip="For example https://api.example.com/v1 (/chat/completions is added)." />
+              <TextBlock Grid.Row="1" Style="{StaticResource Label}" Text="Model" />
+              <TextBox Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="3" Margin="0,3" Text="{Binding AiModel, UpdateSourceTrigger=PropertyChanged}" />
+              <TextBlock Grid.Row="2" Style="{StaticResource Label}" Text="API key" />
+              <PasswordBox x:Name="AiKeyBox" Grid.Row="2" Grid.Column="1" Margin="0,3" />
+              <Button Grid.Row="2" Grid.Column="2" Margin="8,3,0,3" Content="Save key" Click="OnSaveAiKey" />
+              <Button Grid.Row="2" Grid.Column="3" Margin="8,3,0,3" Content="Remove" Click="OnRemoveAiKey" />
+            </Grid>
+            <TextBlock Style="{StaticResource Note}" Text="{Binding AiKeyStatus}" />
+
+            <TextBlock Style="{StaticResource Section}" Text="Image conversions" />
+            <StackPanel Orientation="Horizontal">
+              <TextBlock Style="{StaticResource Label}" Text="JPG / WEBP / AVIF quality" Width="200" />
+              <Slider Width="220" Minimum="1" Maximum="100" TickFrequency="1" IsSnapToTickEnabled="True" Value="{Binding JpegQuality}" VerticalAlignment="Center" />
+              <TextBlock Margin="10,0,0,0" VerticalAlignment="Center" Text="{Binding JpegQuality}" />
+            </StackPanel>
+
+            <TextBlock Margin="0,18,0,0" Foreground="{DynamicResource SystemFillColorCriticalBrush}" TextWrapping="Wrap" FontWeight="SemiBold" Text="{Binding Error}" />
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
+
+      <TabItem Header="About">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+          <StackPanel Margin="28,8,28,24" MaxWidth="720" HorizontalAlignment="Left">
+            <TextBlock Style="{StaticResource Section}" FontSize="22" Text="HaloDesk" />
+            <TextBlock Style="{StaticResource Note}">
+              <Run Text="Version" /> <Run Text="{Binding CurrentVersion, Mode=OneWay}" FontWeight="SemiBold" /><Run Text=" · " /><Run Text="{Binding InstallKind, Mode=OneWay}" />
+            </TextBlock>
+            <TextBlock Style="{StaticResource Note}" Text="A radial menu at your pointer: context rings, clipboard history, conversions, screenshots, windows and focus." />
+            <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+              <Button Content="Show the tour" Command="{Binding ShowTourCommand}" />
+              <Button Margin="8,0,0,0" Content="Open the guide" Command="{Binding OpenGuideCommand}" ToolTip="Every ring setting, action and argument" />
+            </StackPanel>
+
+            <TextBlock Style="{StaticResource Section}" Text="Your data" />
+            <TextBlock Style="{StaticResource Note}" Text="{Binding DataNote, Mode=OneWay}" />
+
+            <TextBlock Style="{StaticResource Section}" Text="Built with" />
+            <TextBlock Style="{StaticResource Note}" Text=".NET and WPF, PDFsharp, PdfPig, Open XML SDK, ExcelDataReader, ExcelNumberFormat, Magick.NET, FFMpegCore, CommunityToolkit.Mvvm, H.NotifyIcon, Microsoft.Data.Sqlite and Serilog. Word, Excel and PowerPoint files are converted to PDF by the Microsoft Office or LibreOffice on this PC. Licenses: THIRD-PARTY-NOTICES.md in the app folder." />
+            <TextBlock Margin="0,18,0,0" Foreground="{DynamicResource SystemFillColorCriticalBrush}" TextWrapping="Wrap" FontWeight="SemiBold" Text="{Binding Error}" />
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
+    </TabControl>
+  </DockPanel>
+</Window>

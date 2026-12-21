@@ -1,0 +1,125 @@
+<Window x:Class="HaloDesk.App.Tour.TourWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:settings="clr-namespace:HaloDesk.App.Settings"
+        x:ClassModifier="internal"
+        Title="Welcome to HaloDesk"
+        Width="640"
+        Height="520"
+        ResizeMode="NoResize"
+        WindowStartupLocation="Manual"
+        UseLayoutRounding="True">
+  <Window.Resources>
+    <Style x:Key="Heading" TargetType="TextBlock">
+      <Setter Property="FontSize" Value="24" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Margin" Value="0,0,0,10" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style x:Key="Body" TargetType="TextBlock">
+      <Setter Property="FontSize" Value="14" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+      <Setter Property="LineHeight" Value="21" />
+      <Setter Property="Margin" Value="0,0,0,8" />
+    </Style>
+    <Style x:Key="Muted" TargetType="TextBlock" BasedOn="{StaticResource Body}">
+      <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+    </Style>
+    <!-- A key cap: the hotkey drawn like a keyboard key. -->
+    <Style x:Key="KeyCap" TargetType="Border">
+      <Setter Property="Background" Value="{DynamicResource CardBackgroundFillColorDefaultBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource ControlStrokeColorDefaultBrush}" />
+      <Setter Property="BorderThickness" Value="1,1,1,3" />
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="Padding" Value="22,12" />
+      <Setter Property="HorizontalAlignment" Value="Left" />
+      <Setter Property="Margin" Value="0,10,0,16" />
+    </Style>
+  </Window.Resources>
+
+  <DockPanel Margin="32,28,32,20">
+    <DockPanel DockPanel.Dock="Bottom" Margin="0,16,0,0">
+      <TextBlock DockPanel.Dock="Left" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding PageText}" />
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+        <Button Content="Back" MinWidth="90" Command="{Binding BackCommand}" />
+        <Button Margin="8,0,0,0" MinWidth="90" Content="{Binding NextText}" Command="{Binding NextCommand}" Style="{DynamicResource AccentButtonStyle}" IsDefault="True" />
+      </StackPanel>
+    </DockPanel>
+
+    <Grid>
+      <!-- Page 1: the hotkey -->
+      <StackPanel>
+        <StackPanel.Style>
+          <Style TargetType="StackPanel">
+            <Setter Property="Visibility" Value="Collapsed" />
+            <Style.Triggers>
+              <DataTrigger Binding="{Binding Page}" Value="0">
+                <Setter Property="Visibility" Value="Visible" />
+              </DataTrigger>
+            </Style.Triggers>
+          </Style>
+        </StackPanel.Style>
+        <TextBlock Style="{StaticResource Heading}" Text="One hotkey, everything at the pointer" />
+        <TextBlock Style="{StaticResource Body}" Text="HaloDesk runs in the notification area. Press the hotkey anywhere and a ring of actions opens right where your mouse is." />
+        <Border Style="{StaticResource KeyCap}">
+          <TextBlock FontSize="22" FontWeight="SemiBold" Text="{Binding Hotkey}" />
+        </Border>
+        <TextBlock Style="{StaticResource Body}" Text="Click a slice, or press 1 to 8 (slice 1 is at 12 o'clock, then clockwise). Type any letter to search every action. Backspace goes back, Esc closes." />
+        <TextBlock Style="{StaticResource Muted}" Text="{Binding MouseNote}" />
+        <TextBlock Style="{StaticResource Muted}" Text="Try it now: press the hotkey, then come back to this window." />
+      </StackPanel>
+
+      <!-- Page 2: context rings -->
+      <Grid>
+        <Grid.Style>
+          <Style TargetType="Grid">
+            <Setter Property="Visibility" Value="Collapsed" />
+            <Style.Triggers>
+              <DataTrigger Binding="{Binding Page}" Value="1">
+                <Setter Property="Visibility" Value="Visible" />
+              </DataTrigger>
+            </Style.Triggers>
+          </Style>
+        </Grid.Style>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <StackPanel Margin="0,0,20,0">
+          <TextBlock Style="{StaticResource Heading}" Text="Rings follow what you are doing" />
+          <TextBlock Style="{StaticResource Body}" Text="The ring changes with the app in front and the files you selected:" />
+          <TextBlock Style="{StaticResource Body}" Text="• Images, Office files or videos selected in Explorer: convert, merge, shrink." />
+          <TextBlock Style="{StaticResource Body}" Text="• Visual Studio, VS Code or a terminal: the Dev ring." />
+          <TextBlock Style="{StaticResource Body}">
+            <Run Text="• " /><Run Text="{Binding ClipboardHotkey, Mode=OneWay, TargetNullValue='The Clipboard ring', StringFormat='{}{0}: your clipboard history and text transforms.'}" />
+          </TextBlock>
+          <TextBlock Style="{StaticResource Muted}" Text="Everywhere else you get the main ring shown here. Slices with › open a smaller ring." />
+        </StackPanel>
+        <settings:RingPreview Grid.Column="1" Width="250" Height="250" VerticalAlignment="Center" IsHitTestVisible="False" x:Name="Preview"
+                              Slices="{Binding DefaultSlices}" />
+      </Grid>
+
+      <!-- Page 3: settings -->
+      <StackPanel>
+        <StackPanel.Style>
+          <Style TargetType="StackPanel">
+            <Setter Property="Visibility" Value="Collapsed" />
+            <Style.Triggers>
+              <DataTrigger Binding="{Binding Page}" Value="2">
+                <Setter Property="Visibility" Value="Visible" />
+              </DataTrigger>
+            </Style.Triggers>
+          </Style>
+        </StackPanel.Style>
+        <TextBlock Style="{StaticResource Heading}" Text="Make it yours" />
+        <TextBlock Style="{StaticResource Body}" Text="Right-click the HaloDesk icon in the notification area and choose Open settings to:" />
+        <TextBlock Style="{StaticResource Body}" Text="• change the hotkeys, or open the ring by holding the middle mouse button" />
+        <TextBlock Style="{StaticResource Body}" Text="• turn on gesture mode: hold, move toward a slice, release" />
+        <TextBlock Style="{StaticResource Body}" Text="• edit rings: drag actions onto slices, reorder, nest, import and export" />
+        <TextBlock Style="{StaticResource Body}" Text="• pick a theme, start with Windows, and set clipboard limits" />
+        <TextBlock Style="{StaticResource Muted}" Text="Commands, scripts and anything run as administrator always ask first. You can see this tour again from the tray menu." />
+        <Button Margin="0,12,0,0" HorizontalAlignment="Left" Content="Open settings now" Command="{Binding OpenSettingsCommand}" />
+      </StackPanel>
+    </Grid>
+  </DockPanel>
+</Window>

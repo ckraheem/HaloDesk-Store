@@ -1,0 +1,70 @@
+// HaloDesk rings. Save this file and the change applies immediately; no restart needed.
+// If the file has an error, HaloDesk keeps using the last good version and shows the error line in a toast.
+// Reference: docs/config-schema.md in the HaloDesk repository.
+//
+// Which ring opens when you press the hotkey:
+//   1. Files are selected in Explorer or on the Desktop -> a ring whose "extensions" match the selection.
+//   2. Otherwise -> a ring whose "processes" match the app you are in (process name without .exe, e.g. "chrome").
+//   3. Otherwise -> the ring named "default" (required).
+//   When several rings match, the one with the highest "priority" wins (ties: the first in this file).
+//
+// Slices: at most 8 per ring, placed clockwise from 12 o'clock. Keys 1-8 follow the same order.
+// Each slice either runs an action ("actionId" + optional "args") or opens a nested ring ("items").
+// "icon" is a Segoe Fluent Icons code point such as "\uE8C8"; omit it to use the action's own icon.
+{
+  "version": 1,
+  "rings": [
+    {
+      // Shown when nothing else matches.
+      "name": "default",
+      "items": [
+        { "title": "Notepad", "icon": "\uE70B", "actionId": "launch.app", "args": { "path": "notepad" } },
+        { "title": "Documents", "icon": "\uE8B7", "actionId": "launch.path", "args": { "path": "%USERPROFILE%\\Documents" } },
+        { "title": "Microsoft Learn", "icon": "\uE774", "actionId": "launch.url", "args": { "url": "https://learn.microsoft.com" } },
+        { "title": "Paste greeting", "icon": "\uE77F", "actionId": "snippet.paste", "args": { "text": "Hello from HaloDesk!" } },
+        { "title": "Copy signature", "icon": "\uE8C8", "actionId": "snippet.copy", "args": { "text": "Best regards,\r\n" } },
+        {
+          // A nested ring: pick it, then pick one of its slices. Backspace goes back.
+          "title": "Snippets",
+          "icon": "\uE8A4",
+          "items": [
+            { "title": "Thanks!", "icon": "\uE8E1", "actionId": "snippet.paste", "args": { "text": "Thanks!" } },
+            { "title": "On it", "icon": "\uE916", "actionId": "snippet.paste", "args": { "text": "On it, I will update you shortly." } },
+            { "title": "LGTM", "icon": "\uE73E", "actionId": "snippet.paste", "args": { "text": "LGTM, approved." } }
+          ]
+        },
+        { "title": "Downloads", "icon": "\uE896", "actionId": "launch.path", "args": { "path": "%USERPROFILE%\\Downloads" } },
+        // launch.app passes extra arguments as "arg1", "arg2", ... (each one is a separate argument, never a shell string).
+        { "title": "Calculator", "icon": "\uE8EF", "actionId": "launch.app", "args": { "path": "calc" } }
+      ]
+    },
+    {
+      // Shown when only image files are selected in Explorer or on the Desktop.
+      // Conversion slices (PNG, JPG, WEBP, ...) arrive in Phase 4.
+      "name": "Images",
+      "priority": 10,
+      "match": {
+        "extensions": [ ".png", ".jpg", ".jpeg", ".gif", ".bmp", ".webp", ".tif", ".tiff", ".ico", ".heic", ".avif" ],
+        // false: every selected file must be an image. true: one image in the selection is enough.
+        "allowMixedSelection": false
+      },
+      "items": [
+        { "title": "Open", "icon": "\uE8E5", "actionId": "files.open" },
+        { "title": "Copy path", "icon": "\uE8C8", "actionId": "files.copyPaths" },
+        { "title": "Show in folder", "icon": "\uE838", "actionId": "files.showInFolder" }
+      ]
+    },
+    {
+      // Shown while a browser is the foreground app.
+      "name": "Browser",
+      "priority": 5,
+      "match": { "processes": [ "chrome", "msedge", "firefox", "brave", "opera", "vivaldi" ] },
+      "items": [
+        { "title": "Paste email", "icon": "\uE715", "actionId": "snippet.paste", "args": { "text": "you@example.com" } },
+        { "title": "GitHub", "icon": "\uE943", "actionId": "launch.url", "args": { "url": "https://github.com" } },
+        { "title": "Microsoft Learn", "icon": "\uE774", "actionId": "launch.url", "args": { "url": "https://learn.microsoft.com" } },
+        { "title": "Paste greeting", "icon": "\uE77F", "actionId": "snippet.paste", "args": { "text": "Hello from HaloDesk!" } }
+      ]
+    }
+  ]
+}

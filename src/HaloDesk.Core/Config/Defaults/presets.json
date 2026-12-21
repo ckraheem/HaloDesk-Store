@@ -1,0 +1,34 @@
+// HaloDesk conversion presets and watch folders. Save this file and the change applies immediately; no restart needed.
+// Settings → Presets edits this file too. Reference: docs/config-schema.md in the HaloDesk repository.
+{
+  // A preset is a named set of image conversion settings. Use one from the ring (Images → Presets ›), from a slice
+  // ({ "actionId": "image.convert", "args": { "preset": "Web JPG" } }) or from a watch folder.
+  //   name          shown on the ring slice; unique
+  //   format        png, jpg, webp, avif, jxl (JPEG XL), gif, bmp, tiff, ico or pdf
+  //   quality       1-100 for jpg, webp, avif and jxl (left out: "jpegQuality" from settings.json)
+  //   maxWidth/maxHeight  bigger images shrink to fit, keeping their shape; smaller ones are never enlarged
+  //   dpi           resolution stored in the file, e.g. 300 for print
+  //   grayscale     true for black and white
+  //   stripMetadata true removes camera data, GPS location and comments (the color profile stays)
+  //   background    "#RRGGBB" fills transparent areas (JPG always gets white)
+  //   outputFolder  left out: next to the original; "converted": a folder next to it; or a full path
+  //   fileName      output name without extension. Tokens: {name} {preset} {format} {date}. Default "{name} ({preset})".
+  // The original is never changed or overwritten: a taken name gets a number, "photo (Web JPG 2).jpg".
+  "presets": [
+    { "name": "Web JPG", "format": "jpg", "quality": 82, "maxWidth": 1920, "maxHeight": 1920, "stripMetadata": true },
+    { "name": "Email small", "format": "jpg", "quality": 72, "maxWidth": 1280, "maxHeight": 1280, "stripMetadata": true },
+    { "name": "WEBP 75%", "format": "webp", "quality": 75 },
+    { "name": "JPEG XL", "format": "jxl", "quality": 85 },
+    { "name": "PNG", "format": "png" },
+    { "name": "Thumbnail", "format": "jpg", "quality": 80, "maxWidth": 320, "maxHeight": 320, "stripMetadata": true, "outputFolder": "thumbnails", "fileName": "{name}" },
+    { "name": "Print 300 dpi", "format": "tiff", "dpi": 300 },
+    { "name": "Black & white", "format": "jpg", "quality": 90, "grayscale": true }
+  ],
+
+  // Watch folders: files that land directly in "folder" are converted with "preset" a moment later. Output goes to the
+  // preset's "outputFolder", or to a "converted" subfolder when it has none (never into the watched folder itself).
+  // "moveOriginalsTo": a subfolder the original moves to after a successful conversion; left out, it stays.
+  // "paused": true skips the folder for now. Example:
+  //   { "folder": "%USERPROFILE%\\Pictures\\Inbox", "preset": "Web JPG", "moveOriginalsTo": "originals" }
+  "watchFolders": []
+}
