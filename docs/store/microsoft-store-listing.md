@@ -75,7 +75,7 @@ CkRaheem
 | Field | Answer |
 |---|---|
 | Category | Productivity |
-| Privacy policy URL | https://ckraheem.github.io/halodesk-privacy/ |
+| Privacy policy URL | https://ckraheem.github.io/HaloDesk-Store/store/privacy-policy.html |
 | Accesses, collects or transmits personal information | Yes |
 | Live generative AI | Yes (Ask AI, off until the user sets it up) |
 | Device family | Windows Desktop, x64 |
