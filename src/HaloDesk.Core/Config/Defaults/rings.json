@@ -251,17 +251,6 @@
         { "title": "Run", "icon": "", "actionId": "cmd.run", "args": { "path": "dotnet", "arg1": "run", "workingDirectory": "{project}", "mode": "window", "confirm": "false" } },
         { "title": "Test", "icon": "", "actionId": "cmd.run", "args": { "path": "dotnet", "arg1": "test", "workingDirectory": "{project}", "mode": "background", "timeout": "1800", "confirm": "false" } },
         {
-          // Ask AI: sends the selected code to the endpoint set in Settings → Integrations and shows the answer in the viewer.
-          // The first request to an endpoint asks before anything is sent.
-          "title": "Ask AI",
-          "icon": "\uE99A",
-          "items": [
-            { "title": "Explain", "actionId": "ai.ask", "args": { "prompt": "explain" } },
-            { "title": "Review", "actionId": "ai.ask", "args": { "prompt": "review" } },
-            { "title": "Add comments", "actionId": "ai.ask", "args": { "prompt": "comment" } }
-          ]
-        },
-        {
           "title": "Git",
           "icon": "",
           "items": [
@@ -363,16 +352,6 @@
             // Opens the selected text (a JSON or XML column, an HTML body) in the viewer.
             { "title": "View", "subtitle": "JSON, XML, HTML", "actionId": "view.content", "args": { "source": "selection" } },
             { "title": "Saved queries", "icon": "", "actionId": "launch.path", "args": { "path": "%USERPROFILE%\\Documents\\SQL Server Management Studio" } }
-          ]
-        },
-        {
-          // Ask AI: see the Dev ring. Optimize SQL keeps the results the same and suggests indexes.
-          "title": "Ask AI",
-          "icon": "\uE99A",
-          "items": [
-            { "title": "Explain", "actionId": "ai.ask", "args": { "prompt": "explain" } },
-            { "title": "Optimize SQL", "actionId": "ai.ask", "args": { "prompt": "optimizeSql" } },
-            { "title": "Review", "actionId": "ai.ask", "args": { "prompt": "review" } }
           ]
         }
       ]

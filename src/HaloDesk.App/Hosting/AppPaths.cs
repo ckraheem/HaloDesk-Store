@@ -36,9 +36,6 @@ internal static class AppPaths
     /// <summary>Gets the folder for viewer pages too large to pass inline.</summary>
     public static string ViewerPages { get; } = Path.Combine(LocalDirectory, "viewer");
 
-    /// <summary>Gets the folder for secrets protected with DPAPI.</summary>
-    public static string SecretsDirectory { get; } = Path.Combine(LocalDirectory, "secrets");
-
     /// <summary>Gets the log folder.</summary>
     public static string LogsDirectory { get; } = Path.Combine(LocalDirectory, "logs");
 

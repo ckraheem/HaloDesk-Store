@@ -250,6 +250,8 @@ in a small panel next to the pointer.
 - Sending code to an external service is a side effect: a confirm bubble names the service the first time (AGENTS.md §7).
 - No new package: `HttpClient` and `System.Text.Json`.
 
+**Store edition:** removed on 2026-12-21 (age rating and Store policy 11.16); the full edition keeps it. The notes below describe that edition.
+
 **Status:** built (approved 2026-10-28). `ai.ask` in the new `HaloDesk.Actions.Ai` project; prompts Explain, Review, Optimize
 SQL and Add comments (or a custom `instruction`). The answer opens as Markdown in the Phase 15 viewer. Endpoint and model in
 Settings → Integrations; the key is encrypted with DPAPI in `%LocalAppData%\HaloDesk\secrets`. The confirm bubble shows once

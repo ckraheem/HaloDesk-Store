@@ -29,7 +29,6 @@ Design goals, in priority order:
 | Microsoft 365 | Dropped (Phase 9 cancelled: the Graph permissions are not available) |
 | Viewer | Microsoft.Web.WebView2 (scripts off), approved in Phase 15 |
 | OCR | Windows.Media.Ocr (built into Windows, no package) |
-| Ask AI | `HttpClient` to an OpenAI-compatible endpoint; key with DPAPI (Phase 14) |
 | Packaging/updates | MSIX for the Microsoft Store (`build/store/build-msix.ps1`) |
 | Tests | xUnit v3 + AwesomeAssertions (the FluentAssertions-compatible fork) + NSubstitute |
 
@@ -38,6 +37,7 @@ Design goals, in priority order:
 ### Store edition
 - No commercial packages and no license keys. Check a package's license before adding or updating it, then update `THIRD-PARTY-NOTICES.md`.
 - The Store installs and updates the app: no updater, no installer hooks. Data lives in the package folder (`AppPaths`).
+- No generative AI: Ask AI is only in the full edition. Unfiltered AI answers would raise the age rating and bring Store policy 11.16 with them.
 
 ## 3. Solution layout
 
@@ -56,7 +56,6 @@ src/
   HaloDesk.Actions.Windowing/    Window layout commands
   HaloDesk.Actions.Focus/        Focus timer
   HaloDesk.Actions.Viewer/       Content viewer (WebView2): HTML, JSON, XML, Markdown
-  HaloDesk.Actions.Ai/           Ask AI about selected code
 tests/
   HaloDesk.Core.Tests/
   HaloDesk.Actions.Tests/

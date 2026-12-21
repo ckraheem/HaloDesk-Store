@@ -39,14 +39,6 @@ them: rename `rings.json` (HaloDesk writes the new default), or add the slices i
 - [ ] Select `C-10001` (or any reference number) → **Customer**: all three queries are filled with `'C-10001'`.
 - [ ] Format SQL on `SELECT STRING_AGG(x, ',') WITHIN GROUP (ORDER BY x) FROM t` keeps `WITHIN GROUP` on one line.
 
-## Ask AI (`ai.ask`)
-- [ ] Without endpoint/model/key: the toast says to set it up in Settings → Integrations; nothing is sent.
-- [ ] Settings → Integrations: set endpoint and model, **Save key**; the status says a key is saved; `settings.json` has no key.
-- [ ] First **Explain** shows the confirm bubble naming the host; **No** sends nothing; **Yes** shows a progress toast, then the answer in the viewer.
-- [ ] The second request does not ask again; changing the endpoint asks again.
-- [ ] Cancel on the progress toast stops the request. A wrong key gives "refused the key".
-- [ ] The log (`%LocalAppData%\HaloDesk\logs`) shows only the status and duration: no code, key or answer.
-
 ## Ring editor palette
 - [ ] Settings → Rings: the Actions list has two groups, **Not in this ring yet** and **Already in this ring**, with counts.
 - [ ] An action in the ring shows where it is (e.g. "✓ In this ring: Transform › Encode ›"), and "2×" when it is used twice.

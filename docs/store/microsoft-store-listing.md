@@ -9,7 +9,7 @@ A radial menu that opens at your mouse pointer. Convert files, reuse what you co
 
 ## Description
 
-Converting Word, Excel and PowerPoint files to PDF or images needs Microsoft Office or LibreOffice (free) on your PC. Video conversion needs ffmpeg. The optional Ask AI feature shows live AI-generated answers and needs your own AI service account. Everything else works by itself.
+Converting Word, Excel and PowerPoint files to PDF or images needs Microsoft Office or LibreOffice (free) on your PC. Video conversion needs ffmpeg. Everything else works by itself.
 
 HaloDesk puts your everyday tools in a ring around the mouse pointer. Press Alt+1, pick a slice with the mouse or a number key, or start typing to search every action. The ring changes with the app in front and the files you have selected.
 
@@ -49,7 +49,6 @@ Snap, move and pin windows, also across monitors
 Focus timer with breaks
 .NET, Git and SQL tools for developers
 Ring editor with drag and drop, and light and dark themes
-Optional Ask AI with your own AI service: explains and reviews selected code with live AI-generated answers
 No account, no ads, no tracking
 
 ## Search terms (up to 7)
@@ -77,7 +76,7 @@ CkRaheem
 | Category | Productivity |
 | Privacy policy URL | https://ckraheem.github.io/HaloDesk-Store/store/privacy-policy.html |
 | Accesses, collects or transmits personal information | Yes |
-| Live generative AI | Yes (Ask AI, off until the user sets it up) |
+| Live generative AI | No |
 | Device family | Windows Desktop, x64 |
 
 ### Why the app needs runFullTrust
@@ -90,7 +89,7 @@ HaloDesk runs in the notification area (the halo icon near the clock, possibly u
 
 To try it: select an image or PDF in File Explorer and press Alt+1 for the file ring; press Alt+2 for the clipboard ring; press Alt+3 for a screenshot. No account is needed.
 
-Office to PDF needs Microsoft Office or LibreOffice; without them the app says so. Video conversion is greyed out until ffmpeg is set up. Ask AI is off until the user enters their own service address, model and key in Settings > Integrations. The first request to a service asks for confirmation. Start at sign-in is off until the user turns it on.
+Office to PDF needs Microsoft Office or LibreOffice; without them the app says so. Video conversion is greyed out until ffmpeg is set up. Start at sign-in is off until the user turns it on.
 
 ## Screenshots
 

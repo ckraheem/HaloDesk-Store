@@ -64,21 +64,6 @@ internal sealed partial class SettingsWindow : Window
         }
     }
 
-    private void OnSaveAiKey(object sender, RoutedEventArgs e)
-    {
-        if (AiKeyBox.Password.Length > 0)
-        {
-            _viewModel.SaveAiKey(AiKeyBox.Password);
-            AiKeyBox.Clear();
-        }
-    }
-
-    private void OnRemoveAiKey(object sender, RoutedEventArgs e)
-    {
-        _viewModel.SaveAiKey(string.Empty);
-        AiKeyBox.Clear();
-    }
-
     private void OnBrowseCaptureFolder(object sender, RoutedEventArgs e)
     {
         var dialog = new Microsoft.Win32.OpenFolderDialog { Title = "Screenshot folder" };

@@ -23,7 +23,6 @@
     <ProjectReference Include="..\HaloDesk.Actions.Windowing\HaloDesk.Actions.Windowing.csproj" />
     <ProjectReference Include="..\HaloDesk.Actions.Focus\HaloDesk.Actions.Focus.csproj" />
     <ProjectReference Include="..\HaloDesk.Actions.Viewer\HaloDesk.Actions.Viewer.csproj" />
-    <ProjectReference Include="..\HaloDesk.Actions.Ai\HaloDesk.Actions.Ai.csproj" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.Extensions.Hosting" />

@@ -22,8 +22,8 @@ The Microsoft Store updates HaloDesk.
 
 ## Where your data is
 
-Settings → About shows the folders. Clipboard history stays on your PC and can be cleared from the tray menu. Nothing is sent
-anywhere unless you set up **Ask AI** yourself, and it asks before the first request.
+Settings → About shows the folders. Clipboard history stays on your PC and can be cleared from the tray menu. HaloDesk
+sends none of it anywhere.
 
 ## Uninstall
 

@@ -301,29 +301,15 @@ public class ConfigParserTests
         var commands = slices.Where(i => i.ActionId == "cmd.run").ToList();
 
         // Commands are cmd.run only: a program plus separate arguments (never a command line), always in the project folder.
-        // The only other slices are Ask AI's, which ask before sending anything.
-        slices.Except(commands).Select(i => i.ActionId).Should().OnlyContain(id => id == "ai.ask").And.NotBeEmpty();
+        slices.Should().BeEquivalentTo(commands);
         commands.Should().OnlyContain(i => !i.Args!["path"].Contains(' ', StringComparison.Ordinal) && i.Args["workingDirectory"] == "{project}");
         commands.Select(i => string.Join(' ', i.Args!.Where(a => a.Key.StartsWith("arg", StringComparison.Ordinal)).Select(a => a.Value)))
             .Should().Contain(["build", "run", "test", "restore", "pull --ff-only", "fetch --all --prune"]);
 
-        // The SQL ring edits the selection, pastes or views queries, or asks AI (after confirming); nothing in it runs SQL.
+        // The SQL ring edits the selection, and pastes or views queries; nothing in it runs SQL.
         Flatten(sql.Items).Select(i => i.ActionId).Should().OnlyContain(id => id!.StartsWith("clipboard.", StringComparison.Ordinal)
-            || id == "snippet.paste" || id == "launch.path" || id == "sql.lookup" || id == "sql.editQuery" || id == "view.content" || id == "ai.ask");
+            || id == "snippet.paste" || id == "launch.path" || id == "sql.lookup" || id == "sql.editQuery" || id == "view.content");
         sql.Items.Should().HaveCountLessThanOrEqualTo(8);
-    }
-
-    [Fact]
-    public void Default_ai_settings_are_off_and_endpoints_must_be_https()
-    {
-        var settings = ConfigParser.ParseSettings(DefaultConfig.SettingsJson).Value!;
-        settings.AiEndpoint.Should().BeEmpty();
-        settings.AiModel.Should().BeEmpty();
-
-        ConfigParser.ParseSettings("""{ "aiEndpoint": "https://api.example.com/v1", "aiModel": "gpt" }""").IsSuccess.Should().BeTrue();
-        ConfigParser.ParseSettings("""{ "aiEndpoint": "http://localhost:11434/v1" }""").IsSuccess.Should().BeTrue();
-        ConfigParser.ParseSettings("""{ "aiEndpoint": "http://api.example.com/v1" }""").Errors.Should().Contain(e => e.Message.Contains("aiEndpoint"));
-        ConfigParser.ParseSettings("""{ "aiEndpoint": "api.example.com" }""").Errors.Should().Contain(e => e.Message.Contains("aiEndpoint"));
     }
 
     [Fact]

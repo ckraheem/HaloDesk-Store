@@ -132,11 +132,6 @@ UIA_CONTROLTYPE_ID
 CoCreateInstance
 CLSCTX
 
-// Secrets (Ask AI key), encrypted for the current user
-CryptProtectData
-CryptUnprotectData
-LocalFree
-
 // Visual Studio solution (Running Object Table -> DTE)
 GetRunningObjectTable
 CreateBindCtx

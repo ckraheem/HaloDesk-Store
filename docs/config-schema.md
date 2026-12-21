@@ -116,7 +116,6 @@ selected), is shown greyed out in its usual position so the other slices never m
 | `view.content` | `source`: `selection` (default: the clipboard), `kind`: `auto` (default), `html`, `json`, `xml`, `markdown`, `text`, `title` | Opens the text in the **viewer** (see [The viewer](#the-viewer)). When the plain text has no format of its own but the clipboard also holds HTML (copied from a browser, Outlook or Word), the HTML is shown rendered. |
 | `sql.lookup` | `query` or `queryFile`, `source` (`selection` default, or `clipboard`), `newQuery` (`false` pastes at the cursor), `pattern` | Copies the selected value (a customer number in a query window or a results cell), fills it into `query` and pastes the query into a new query window (Ctrl+N), ready for F5. **Nothing runs by itself.** Placeholders: `{value}` (a number stays bare, text is quoted), `{text}` (always quoted), `{values}` (every selected value as a list for `IN (...)`; NULLs, blanks, duplicates and a copied header are dropped). Quotes in values are doubled, so a value can never end its literal. `pattern` is a regular expression each value must match (e.g. `^\\d{8}$`). `queryFile` reads the SQL from a `.sql` file in `%AppData%\HaloDesk\queries` (or a full path) on every use, so edits apply at once; the built-in `customer.sql` and `customers.sql` are written there the first time they are used and never overwritten. |
 | `sql.editQuery` | `queryFile` (optional) | Opens the query file in its default editor (normally SSMS), writing the built-in sample first if it doesn't exist yet. Without `queryFile`, opens the queries folder. |
-| `ai.ask` | `prompt`: `explain` (default), `review`, `optimizeSql` or `comment`; or `instruction` (your own) with `title`; `source`: `clipboard` | **Ask AI** about the selected code (up to 30,000 characters): sends it to `aiEndpoint` and shows the answer as Markdown in the viewer (or on the clipboard). **The first request to an endpoint asks first**, naming the service; changing the endpoint asks again. Needs `aiEndpoint`, `aiModel` and a key saved in Settings → Integrations. The code, key and answer are never logged. |
 | `window.snap` | `position`: `left`, `right`, `top`, `bottom` or `center` | Moves the window you were in to that half of its monitor's work area, or centers it at 70 %. A maximized window is restored first. The visible frame lines up with the screen edges (the invisible resize border is accounted for). |
 | `window.nextMonitor` | — | Moves the window to the next monitor (left to right, wrapping), keeping its size and position proportional. A maximized window stays maximized. |
 | `window.topmost` | — | Toggles always-on-top. |
@@ -158,7 +157,7 @@ broken JSON) shows an error toast and leaves the clipboard unchanged.
 
 ### The viewer
 
-`view.content`, Decode JWT, Text from screen (`"output": "view"`) and Ask AI open a window centered on the pointer that shows
+`view.content`, Decode JWT and Text from screen (`"output": "view"`) open a window centered on the pointer that shows
 **Text**, **HTML**, **JSON** (a collapsible tree), **XML** (indented, collapsible) or **Markdown** (rendered). The format is
 detected and can be switched on the toolbar; **Source** shows the text itself with line numbers and **Copy** copies it. `Esc`
 closes the window. The viewer uses Microsoft Edge WebView2 (part of Windows 11) with **scripts, pop-ups, downloads and link
@@ -230,9 +229,7 @@ Remember that backslashes in JSON strings are written twice: `"E:\\source"`.
   "clipboardHistoryLimit": 200,
   "clipboardHistoryDays": 30,
   "jpegQuality": 90,
-  "ffmpegPath": "",
-  "aiEndpoint": "",
-  "aiModel": ""
+  "ffmpegPath": ""
 }
 ```
 
@@ -259,9 +256,6 @@ Remember that backslashes in JSON strings are written twice: `"E:\\source"`.
 | `clipboardHistoryDays` | number | `30` | Unpinned items older than this are removed (1–3650). |
 | `jpegQuality` | number | `90` | Quality (1–100) for JPG, WEBP and AVIF output. |
 | `ffmpegPath` | string | `""` | Path to `ffmpeg.exe` (or its folder) for the video conversions. ffmpeg is not bundled. Remember to double backslashes: `"C:\\Tools\\ffmpeg\\bin\\ffmpeg.exe"`. |
-| `aiEndpoint` | string | `""` | OpenAI-compatible chat endpoint for Ask AI, e.g. `"https://api.example.com/v1"` (`/chat/completions` is added when missing; a query such as `?api-version=` is kept). Must be `https://` (`http://` only for `localhost`). `""` turns Ask AI off. The API key is **not** stored here: Settings → Integrations saves it encrypted with Windows DPAPI in `%LocalAppData%\HaloDesk\secrets`. It is sent as `Authorization: Bearer`. |
-| `aiModel` | string | `""` | Model name sent with each Ask AI request. |
-| `aiAcceptedEndpoint` | string | — | Written by HaloDesk after you allow sending code to `aiEndpoint` in the confirm bubble; delete it to be asked again. |
 
 `hotkey`, `clipboardHotkey` and `captureHotkey` must all differ. A combination another app has already registered never reaches
 HaloDesk: Windows gives it to that app, so pressing it in a Settings hotkey box does nothing; pick another one. While a hotkey
@@ -351,8 +345,6 @@ Open it from the tray icon (or by starting HaloDesk a second time). It opens cen
 - **Presets** lists the presets (with the summary their slice shows, e.g. `JPG 82% ≤1920`) and edits the selected one;
   **Add**, **Duplicate** and the arrows change the list (the order is the order on the ring). Below it, **Watch folders**:
   folder, preset, "move originals to" and paused. Number fields can be left empty.
-- **Integrations → Ask AI** sets `aiEndpoint` and `aiModel`; **Save key** encrypts the API key for your Windows account
-  (it never appears in `settings.json` or the log), **Remove** deletes it.
 - **About** shows the version (the Microsoft Store keeps HaloDesk up to date) and where your data is.
   **Show the tour** replays the first-run tour and **Open the guide**
   opens this document.

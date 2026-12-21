@@ -205,11 +205,6 @@ public static class ConfigParser
             errors.Add(new ConfigError(SettingsFileName, "\"clipboardExcludedApps\" must be a list of process names, such as [\"KeePass\"]."));
         }
 
-        if (!string.IsNullOrWhiteSpace(settings.AiEndpoint) && Ai.AiChat.ChatUrl(settings.AiEndpoint) is null)
-        {
-            errors.Add(new ConfigError(SettingsFileName, $"\"aiEndpoint\": \"{settings.AiEndpoint}\" must be an https:// address, for example https://api.example.com/v1 (http:// only for localhost)."));
-        }
-
         return errors;
     }
 

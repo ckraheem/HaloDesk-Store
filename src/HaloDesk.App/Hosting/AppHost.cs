@@ -1,4 +1,3 @@
-using HaloDesk.Actions.Ai;
 using HaloDesk.Actions.Builtin;
 using HaloDesk.Actions.Capture;
 using HaloDesk.Actions.Clipboard;
@@ -20,7 +19,6 @@ using HaloDesk.Core.Rings;
 using HaloDesk.Core.Platform;
 using HaloDesk.Platform.Windows;
 using HaloDesk.Platform.Windows.Office;
-using HaloDesk.Platform.Windows.Security;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
@@ -65,8 +63,6 @@ internal static class AppHost
         builder.Services.AddWindowingActions();
         builder.Services.AddFocusActions(AppPaths.FocusLog);
         builder.Services.AddViewer(new ViewerFolders(AppPaths.WebViewData, AppPaths.ViewerPages));
-        builder.Services.AddSingleton<ISecretStore>(new DpapiSecretStore(AppPaths.SecretsDirectory));
-        builder.Services.AddAiActions();
 
         // Shell
         builder.Services.AddSingleton<ToastService>();

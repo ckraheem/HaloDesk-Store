@@ -30,7 +30,6 @@
     <ProjectReference Include="..\..\src\HaloDesk.Actions.Windowing\HaloDesk.Actions.Windowing.csproj" />
     <ProjectReference Include="..\..\src\HaloDesk.Actions.Focus\HaloDesk.Actions.Focus.csproj" />
     <ProjectReference Include="..\..\src\HaloDesk.Actions.Viewer\HaloDesk.Actions.Viewer.csproj" />
-    <ProjectReference Include="..\..\src\HaloDesk.Actions.Ai\HaloDesk.Actions.Ai.csproj" />
     <!-- Integration tests of the process launcher against real Windows tools. -->
     <ProjectReference Include="..\..\src\HaloDesk.Platform.Windows\HaloDesk.Platform.Windows.csproj" />
   </ItemGroup>

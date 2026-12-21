@@ -84,22 +84,6 @@ public sealed record AppSettings
     [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)]
     public string LogViewer { get; init; } = string.Empty;
 
-    /// <summary>
-    /// Gets the OpenAI-compatible chat endpoint for Ask AI, e.g. <c>https://api.example.com/v1</c> (<c>/chat/completions</c> is
-    /// added when missing). Empty turns Ask AI off. The API key is not stored here: it is kept with Windows DPAPI.
-    /// </summary>
-    public string AiEndpoint { get; init; } = string.Empty;
-
-    /// <summary>Gets the model name sent to <see cref="AiEndpoint"/>.</summary>
-    public string AiModel { get; init; } = string.Empty;
-
-    /// <summary>
-    /// Gets the endpoint the user agreed to send code to (in the confirm bubble). Ask AI asks again whenever
-    /// <see cref="AiEndpoint"/> changes.
-    /// </summary>
-    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)]
-    public string AiAcceptedEndpoint { get; init; } = string.Empty;
-
     /// <summary>Gets the built-in defaults.</summary>
     public static AppSettings Default { get; } = new();
 

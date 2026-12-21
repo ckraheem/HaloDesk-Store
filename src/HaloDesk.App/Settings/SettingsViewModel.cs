@@ -23,7 +23,6 @@ internal sealed partial class SettingsViewModel : ObservableObject
     private readonly IHotkeyService _hotkeys;
     private readonly IProcessLauncher _launcher;
     private readonly IConfigStore _config;
-    private readonly ISecretStore _secrets;
     private readonly DispatcherTimer _saveTimer;
     private bool _loading;
 
@@ -96,15 +95,6 @@ internal sealed partial class SettingsViewModel : ObservableObject
     private int _jpegQuality;
 
     [ObservableProperty]
-    private string _aiEndpoint = string.Empty;
-
-    [ObservableProperty]
-    private string _aiModel = string.Empty;
-
-    [ObservableProperty]
-    private string _aiKeyStatus = string.Empty;
-
-    [ObservableProperty]
     private string? _error;
 
     [ObservableProperty]
@@ -114,13 +104,11 @@ internal sealed partial class SettingsViewModel : ObservableObject
     [ObservableProperty]
     private string _hotkeyFeedback = string.Empty;
 
-    public SettingsViewModel(IHotkeyService hotkeys, IProcessLauncher launcher, IConfigStore config, ISecretStore secrets, RingEditorViewModel rings, PresetsViewModel presets)
+    public SettingsViewModel(IHotkeyService hotkeys, IProcessLauncher launcher, IConfigStore config, RingEditorViewModel rings, PresetsViewModel presets)
     {
         _hotkeys = hotkeys;
         _launcher = launcher;
         _config = config;
-        _secrets = secrets;
-        RefreshAiKeyStatus();
         Rings = rings;
         Presets = presets;
         _saveTimer = new DispatcherTimer { Interval = SaveDelay };
@@ -146,7 +134,7 @@ internal sealed partial class SettingsViewModel : ObservableObject
 
     /// <summary>Gets where the user's data is.</summary>
     public string DataNote { get; } =
-        $"Settings and rings: {AppPaths.ConfigDirectory}. Clipboard history, logs and the focus log: {AppPaths.LocalDirectory}. HaloDesk sends none of it anywhere unless you use Ask AI"
+        $"Settings and rings: {AppPaths.ConfigDirectory}. Clipboard history, logs and the focus log: {AppPaths.LocalDirectory}. HaloDesk sends none of it anywhere"
         + (StorePackage.IsPackaged ? ". Uninstalling HaloDesk deletes it." : ".");
 
     /// <summary>Gets the ring editor (Rings page).</summary>
@@ -241,7 +229,7 @@ internal sealed partial class SettingsViewModel : ObservableObject
     {
         ArgumentNullException.ThrowIfNull(e);
         base.OnPropertyChanged(e);
-        if (e.PropertyName is not (nameof(HotkeyStatus) or nameof(HotkeyFeedback) or nameof(Error) or nameof(SaveStatus) or nameof(NewExcludedApp) or nameof(FfmpegStatus) or nameof(AiKeyStatus)))
+        if (e.PropertyName is not (nameof(HotkeyStatus) or nameof(HotkeyFeedback) or nameof(Error) or nameof(SaveStatus) or nameof(NewExcludedApp) or nameof(FfmpegStatus)))
         {
             ScheduleSave();
         }
@@ -288,8 +276,6 @@ internal sealed partial class SettingsViewModel : ObservableObject
             ClipboardHistoryDays = s.ClipboardHistoryDays;
             FfmpegPath = s.FfmpegPath;
             JpegQuality = s.JpegQuality;
-            AiEndpoint = s.AiEndpoint;
-            AiModel = s.AiModel;
             if (!ExcludedApps.SequenceEqual(s.ClipboardExcludedApps))
             {
                 ExcludedApps.Clear();
@@ -332,8 +318,6 @@ internal sealed partial class SettingsViewModel : ObservableObject
         ClipboardExcludedApps = [.. ExcludedApps],
         FfmpegPath = FfmpegPath.Trim(),
         JpegQuality = JpegQuality,
-        AiEndpoint = AiEndpoint.Trim(),
-        AiModel = AiModel.Trim(),
     };
 
     private void Save()
@@ -351,28 +335,6 @@ internal sealed partial class SettingsViewModel : ObservableObject
             SaveStatus = "Not saved";
         }
     }
-
-    /// <summary>Stores the Ask AI key with DPAPI (never in settings.json), or removes it when empty.</summary>
-    /// <param name="key">The key as typed.</param>
-    public void SaveAiKey(string key)
-    {
-        try
-        {
-            _secrets.Write(Actions.Ai.AskAiAction.KeyName, key.Trim());
-        }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException)
-        {
-            AiKeyStatus = "Could not save the key.";
-            return;
-        }
-
-        RefreshAiKeyStatus();
-    }
-
-    private void RefreshAiKeyStatus() =>
-        AiKeyStatus = string.IsNullOrEmpty(_secrets.Read(Actions.Ai.AskAiAction.KeyName))
-            ? "No key saved."
-            : "A key is saved (encrypted for your Windows account).";
 
     private void RefreshHotkeyStatus()
     {

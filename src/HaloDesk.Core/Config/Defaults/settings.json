@@ -63,11 +63,5 @@
 
   // Path to ffmpeg.exe (or its folder) for the video conversions; empty disables them.
   // Example: "C:\\Tools\\ffmpeg\\bin\\ffmpeg.exe" (backslashes doubled).
-  "ffmpegPath": "",
-
-  // Ask AI (Explain / Review / Optimize SQL on selected code): an OpenAI-compatible endpoint such as
-  // "https://api.example.com/v1" and its model name. The API key is set in Settings → Integrations and kept with
-  // Windows DPAPI, never in this file. Empty turns Ask AI off. The first request to a new endpoint asks first.
-  "aiEndpoint": "",
-  "aiModel": ""
+  "ffmpegPath": ""
 }

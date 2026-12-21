@@ -364,31 +364,6 @@
               <Button Grid.Row="1" Grid.Column="2" Margin="8,3,0,3" Content="Browse…" Click="OnBrowseProjectFolder" />
             </Grid>
 
-            <TextBlock Style="{StaticResource Section}" Text="Ask AI (selected code)" />
-            <TextBlock Style="{StaticResource Note}" Text="An OpenAI-compatible endpoint for Explain, Review and Optimize SQL. The first request to an endpoint asks before sending any code. The key is encrypted for your Windows account and never written to settings.json." />
-            <Grid Margin="0,10,0,0">
-              <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="120" />
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="Auto" />
-                <ColumnDefinition Width="Auto" />
-              </Grid.ColumnDefinitions>
-              <Grid.RowDefinitions>
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
-              </Grid.RowDefinitions>
-              <TextBlock Grid.Row="0" Style="{StaticResource Label}" Text="Endpoint" />
-              <TextBox Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="3" Margin="0,3" Text="{Binding AiEndpoint, UpdateSourceTrigger=PropertyChanged}" ToolTip="For example https://api.example.com/v1 (/chat/completions is added)." />
-              <TextBlock Grid.Row="1" Style="{StaticResource Label}" Text="Model" />
-              <TextBox Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="3" Margin="0,3" Text="{Binding AiModel, UpdateSourceTrigger=PropertyChanged}" />
-              <TextBlock Grid.Row="2" Style="{StaticResource Label}" Text="API key" />
-              <PasswordBox x:Name="AiKeyBox" Grid.Row="2" Grid.Column="1" Margin="0,3" />
-              <Button Grid.Row="2" Grid.Column="2" Margin="8,3,0,3" Content="Save key" Click="OnSaveAiKey" />
-              <Button Grid.Row="2" Grid.Column="3" Margin="8,3,0,3" Content="Remove" Click="OnRemoveAiKey" />
-            </Grid>
-            <TextBlock Style="{StaticResource Note}" Text="{Binding AiKeyStatus}" />
-
             <TextBlock Style="{StaticResource Section}" Text="Image conversions" />
             <StackPanel Orientation="Horizontal">
               <TextBlock Style="{StaticResource Label}" Text="JPG / WEBP / AVIF quality" Width="200" />
