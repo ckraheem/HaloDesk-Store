@@ -18,6 +18,7 @@ public sealed class RingDraft : EditableBase
         Processes = Track<string>([]);
         Extensions = Track<string>([]);
         Slices = Track<SliceDraft>([]);
+        Changed += (_, _) => OnPropertyChanged(nameof(Opens));
     }
 
     /// <summary>Gets or sets the name.</summary>
@@ -54,6 +55,9 @@ public sealed class RingDraft : EditableBase
     /// cannot be renamed or deleted and need no match rule.
     /// </summary>
     public bool IsBuiltIn => IsBuiltInName(Name);
+
+    /// <summary>Gets when the ring opens, in a few words.</summary>
+    public string Opens => RingWords.Opens(this);
 
     /// <summary>Gets the problem with the name, or <see langword="null"/>.</summary>
     public string? NameError => string.IsNullOrWhiteSpace(Name) ? "The ring needs a name." : null;
@@ -126,6 +130,9 @@ public sealed class RingDraft : EditableBase
                 AllowMixedSelection);
         return new RingDefinition(Name, [.. Slices.Select(s => s.ToItem())], match, Priority);
     }
+
+    /// <inheritdoc />
+    public override string ToString() => $"{RingWords.Ring(Name)}, {Opens}"; // screen readers read list rows this way
 
     /// <summary>Makes a deep copy with another name.</summary>
     /// <param name="name">The copy's name.</param>

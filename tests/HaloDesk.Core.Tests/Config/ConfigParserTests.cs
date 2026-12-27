@@ -275,7 +275,7 @@ public class ConfigParserTests
     public void Default_ring_has_window_and_focus_submenus()
     {
         var items = DefaultConfig.Rings.Default.Items;
-        var window = items.Single(i => i.Title == "Window");
+        var window = items.Single(i => i.Title == "Windows");
         var focus = items.Single(i => i.Title == "Focus");
 
         static IEnumerable<string?> Ids(RingItem item) => (item.Items ?? []).SelectMany(i => i.Items is null ? [i.ActionId] : Ids(i));
@@ -325,11 +325,12 @@ public class ConfigParserTests
     }
 
     [Fact]
-    public void Default_ring_has_a_snap_submenu_with_every_capture_mode()
+    public void Default_ring_has_every_capture_mode()
     {
-        var snap = DefaultConfig.Rings.Default.Items.Single(i => i.Title == "Snap");
+        var items = DefaultConfig.Rings.Default.Items;
 
-        snap.Items!.Select(i => i.ActionId).Should().Contain(["capture.region", "capture.window", "capture.screen", "capture.text", "capture.color"]);
+        items[0].ActionId.Should().Be("capture.text");
+        items.Single(i => i.Title == "Screenshot").Items!.Select(i => i.ActionId).Should().Contain(["capture.region", "capture.window", "capture.screen", "capture.color"]);
         DefaultConfig.Rings.Default.Items.Should().HaveCountLessThanOrEqualTo(8);
     }
 

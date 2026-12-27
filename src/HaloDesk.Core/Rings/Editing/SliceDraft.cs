@@ -57,6 +57,7 @@ public sealed class SliceDraft : EditableBase
         _title = _icon = _description = _subtitle = _actionId = _provider = string.Empty;
         Args = Track<ArgDraft>([]);
         Children = Track<SliceDraft>([]);
+        Changed += (_, _) => OnPropertyChanged(nameof(Problem));
     }
 
     /// <summary>Gets or sets what the slice does.</summary>
@@ -89,6 +90,30 @@ public sealed class SliceDraft : EditableBase
     /// <summary>Gets how many ring slots this entry fills (a provider fills its <c>count</c>).</summary>
     public int Slots => Kind == SliceKind.Provider ? ConfigParser.ProviderSlots(ToItem()) : 1;
 
+    /// <summary>Gets what still has to be filled in before this slice can work, or <see langword="null"/>.</summary>
+    public string? Problem => Kind == SliceKind.Action ? ActionCatalog.Problem(ActionId, ArgMap()) : null;
+
+    /// <summary>Gets the arguments by name.</summary>
+    /// <returns>A new dictionary; with a name used twice, the last one counts, as when saving.</returns>
+    public IReadOnlyDictionary<string, string> ArgMap()
+    {
+        var map = new Dictionary<string, string>(StringComparer.Ordinal);
+        foreach (var arg in Args)
+        {
+            map[arg.Key] = arg.Value;
+        }
+
+        return map;
+    }
+
+    /// <summary>Gets arguments of a hand-edited file that the editor has no question for.</summary>
+    /// <returns>The arguments, kept as they are.</returns>
+    public IReadOnlyList<ArgDraft> OtherArgs()
+    {
+        var fields = Kind == SliceKind.Provider ? ActionCatalog.ProviderFields : ActionCatalog.Find(ActionId).Fields;
+        return Kind == SliceKind.Submenu ? [] : [.. Args.Where(a => !fields.Any(f => f.Key == a.Key || (f.Kind == FieldKind.Lines && a.Key.StartsWith(f.Key, StringComparison.Ordinal))))];
+    }
+
     /// <summary>Creates a draft from a ring item.</summary>
     /// <param name="item">The item.</param>
     /// <returns>The draft.</returns>
@@ -119,10 +144,30 @@ public sealed class SliceDraft : EditableBase
         return draft;
     }
 
-    /// <summary>Creates an action slice.</summary>
+    /// <summary>Creates an action slice with the settings a new one starts with.</summary>
     /// <param name="actionId">Action id.</param>
     /// <returns>The draft.</returns>
-    public static SliceDraft ForAction(string actionId) => new(SliceKind.Action) { ActionId = actionId };
+    public static SliceDraft ForAction(string actionId)
+    {
+        var slice = new SliceDraft(SliceKind.Action);
+        slice.UseAction(actionId);
+        return slice;
+    }
+
+    /// <summary>Makes this slice run another action, with that action's starting settings and its own title and icon.</summary>
+    /// <param name="actionId">Action id.</param>
+    public void UseAction(string actionId)
+    {
+        Kind = SliceKind.Action;
+        ActionId = actionId;
+        Children.Clear();
+        Args.Clear();
+        Title = Icon = Subtitle = Description = string.Empty;
+        foreach (var field in ActionCatalog.Find(actionId).Fields.Where(f => f.Start is not null))
+        {
+            new FieldDraft(this, field).Value = field.Start!;
+        }
+    }
 
     /// <summary>Converts back to a ring item. Empty texts become "not set"; only the fields of the slice's kind are kept.</summary>
     /// <returns>The item.</returns>
@@ -141,6 +186,9 @@ public sealed class SliceDraft : EditableBase
             NullIfEmpty(Description),
             NullIfEmpty(Subtitle));
     }
+
+    /// <inheritdoc />
+    public override string ToString() => Title.Length > 0 ? Title : ActionCatalog.Find(ActionId).Name ?? (ActionId.Length > 0 ? ActionId : Provider); // screen readers read list rows this way
 
     /// <summary>Makes a deep copy.</summary>
     /// <returns>The copy.</returns>

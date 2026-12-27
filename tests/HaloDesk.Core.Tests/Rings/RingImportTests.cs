@@ -69,7 +69,7 @@ public class RingImportTests
         var json = ConfigParser.SerializeRings(DefaultConfig.Rings);
 
         json.Should().NotContain("isSubmenu").And.NotContain("isProvider").And.NotContain("hasProcesses").And.NotContain("\"default\": {");
-        json.Should().Contain("\\uE70B"); // icons stay readable code points
+        json.Should().Contain("\\uE8B7"); // icons stay readable code points
         json.Should().NotContain("\"priority\": 0");
     }
 

@@ -33,6 +33,7 @@ public static class DefaultConfig
         "3a8f6bdfd120e08b3614387487787cf3f3dfd8d3bbb6072339162d3fc2f12a13", // Phases 7-10
         "61885f4f8718f7cf5a52692f3578a45c88a6c7f2a6ced773a2c7d7d41bb80aec", // Phase 11
         "c9b46093605aa9f91daa4b6ce3946c943081506180233f3235f51ffe2c38751f", // Phase 12
+        "a053e05da099dd9719df66dfa763572e0c0ed1dcc1104fe9a02cd0823918109b", // Store version 1.0.0
     ];
 
     /// <summary>Hashes config text the way <see cref="PreviousRingsSha256"/> was computed.</summary>

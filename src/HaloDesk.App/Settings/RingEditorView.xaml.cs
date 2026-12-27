@@ -2,17 +2,19 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
+using HaloDesk.Core.Rings.Editing;
 
 namespace HaloDesk.App.Settings;
 
 /// <summary>
 /// The Rings page. Code-behind handles view concerns only: drag-and-drop between the palette, the preview and the slice
-/// list, and the import/export file pickers. Everything else is bound to <see cref="RingEditorViewModel"/>.
+/// list, the add lists and file pickers, and the icon chooser. Everything else is bound to <see cref="RingEditorViewModel"/>.
 /// </summary>
 internal sealed partial class RingEditorView : UserControl
 {
     private const string FileFilter = "HaloDesk rings (*.json)|*.json";
     private Point? _paletteDragStart;
+    private SliceDraft? _shownSlice;
 
     public RingEditorView() => InitializeComponent();
 
@@ -86,6 +88,77 @@ internal sealed partial class RingEditorView : UserControl
         int? index = FindAncestor<ListBoxItem>(e.OriginalSource as DependencyObject) is { } item ? SliceList.ItemContainerGenerator.IndexFromContainer(item) : null;
         ViewModel.DropAction(actionId, index);
         e.Handled = true;
+    }
+
+    /// <summary>Another slice was chosen: its settings must not stay hidden below the ring.</summary>
+    private void OnSliceDetailsSizeChanged(object sender, SizeChangedEventArgs e)
+    {
+        if (ViewModel.SelectedSlice is { } slice && !ReferenceEquals(slice, _shownSlice))
+        {
+            _shownSlice = slice;
+            SliceDetails.BringIntoView();
+        }
+    }
+
+    private static FieldDraft Field(object sender) => (FieldDraft)((FrameworkElement)sender).DataContext;
+
+    private void OnRingAppsOpened(object? sender, EventArgs e) => ViewModel.ListRingApps(); // apps may have been opened or closed since
+
+    private void OnRingAppChosen(object? sender, EventArgs e)
+    {
+        if (Take((ComboBox)sender!) is FieldChoice app)
+        {
+            ViewModel.AddProcess(app.Value);
+        }
+    }
+
+    private void OnFileKindChosen(object? sender, EventArgs e)
+    {
+        var box = (ComboBox)sender!;
+        var index = box.SelectedIndex;
+        if (Take(box) is not null)
+        {
+            ViewModel.AddExtensions(RingWords.FileChoices[index].Extensions);
+        }
+    }
+
+    /// <summary>These lists add what is chosen and are then empty again.</summary>
+    private static object? Take(ComboBox box)
+    {
+        var chosen = box.SelectedItem;
+        box.SelectedIndex = -1;
+        return chosen;
+    }
+
+    private void OnBrowseApp(object sender, RoutedEventArgs e) => BrowseFile(Field(sender), "Choose a program", "Programs (*.exe)|*.exe|All files (*.*)|*.*");
+
+    private void OnBrowseFile(object sender, RoutedEventArgs e) => BrowseFile(Field(sender), "Choose a file", "All files (*.*)|*.*");
+
+    private void BrowseFile(FieldDraft field, string title, string filter)
+    {
+        var dialog = new Microsoft.Win32.OpenFileDialog { Title = title, Filter = filter };
+        if (dialog.ShowDialog(Window.GetWindow(this)) == true)
+        {
+            field.Value = dialog.FileName;
+        }
+    }
+
+    private void OnBrowseFolder(object sender, RoutedEventArgs e)
+    {
+        var field = Field(sender);
+        var dialog = new Microsoft.Win32.OpenFolderDialog { Title = "Choose a folder" };
+        if (dialog.ShowDialog(Window.GetWindow(this)) == true)
+        {
+            field.Value = dialog.FolderName;
+        }
+    }
+
+    private void OnPickIcon(object sender, RoutedEventArgs e)
+    {
+        if (ViewModel.SelectedSlice is { } slice)
+        {
+            new IconPicker((UIElement)sender, slice).IsOpen = true;
+        }
     }
 
     private void OnImport(object sender, RoutedEventArgs e)

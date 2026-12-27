@@ -83,7 +83,7 @@ public sealed class ConfigStoreTests : IDisposable
         _store.Initialize();
 
         File.ReadAllText(path).Should().Be(DefaultConfig.RingsJson);
-        _store.Rings.Default.Items.Should().Contain(i => i.Title == "Snap" && i.Items!.Any(c => c.ActionId == "capture.region"));
+        _store.Rings.Default.Items.Should().Contain(i => i.Title == "Screenshot" && i.Items!.Any(c => c.ActionId == "capture.region"));
     }
 
     [Fact]
@@ -96,7 +96,7 @@ public sealed class ConfigStoreTests : IDisposable
         _store.Initialize();
 
         File.ReadAllText(path).Should().Be(DefaultConfig.RingsJson);
-        _store.Rings.Default.Items.Select(i => i.Title).Should().Contain(["Window", "Focus"]);
+        _store.Rings.Default.Items.Select(i => i.Title).Should().Contain(["Windows", "Focus"]);
     }
 
     [Fact]
@@ -152,6 +152,32 @@ public sealed class ConfigStoreTests : IDisposable
 
         File.ReadAllText(path).Should().Be(DefaultConfig.RingsJson);
         _store.Rings.Find("Images")!.Items.Should().Contain(i => i.Title == "Presets");
+    }
+
+    [Fact]
+    public void Unedited_1_0_0_default_is_upgraded_to_the_productive_ring()
+    {
+        Directory.CreateDirectory(_dir);
+        var path = Path.Combine(_dir, "rings.json");
+        File.WriteAllText(path, File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "TestData", "rings.1.0.0.json")));
+
+        _store.Initialize();
+
+        File.ReadAllText(path).Should().Be(DefaultConfig.RingsJson);
+        _store.Rings.Default.Items.Select(i => i.Title).Should().Contain(["Copy text", "Replies", "Clean paste"]);
+    }
+
+    [Fact]
+    public void Edited_1_0_0_rings_are_left_alone()
+    {
+        Directory.CreateDirectory(_dir);
+        var path = Path.Combine(_dir, "rings.json");
+        var mine = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "TestData", "rings.1.0.0.json")).Replace("Hello from HaloDesk!", "Hello from me!", StringComparison.Ordinal);
+        File.WriteAllText(path, mine);
+
+        _store.Initialize();
+
+        File.ReadAllText(path).Should().Be(mine);
     }
 
     [Fact]

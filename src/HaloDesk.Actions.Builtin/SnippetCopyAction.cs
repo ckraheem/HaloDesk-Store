@@ -16,7 +16,7 @@ public sealed class SnippetCopyAction : IRadialAction
     public string Id => "snippet.copy";
 
     /// <inheritdoc />
-    public string Title => "Copy snippet";
+    public string Title => "Copy my text";
 
     /// <inheritdoc />
     public string Icon => "\uE8C8";

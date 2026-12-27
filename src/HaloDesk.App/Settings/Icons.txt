@@ -1,0 +1,1533 @@
+E700 Global nav button
+E701 Wifi
+E702 Bluetooth
+E703 Connect
+E704 Internet sharing
+E705 Vpn
+E706 Brightness
+E707 Map pin
+E708 Quiet hours
+E709 Airplane
+E70A Tablet
+E70B Quick note
+E70C Remembered device
+E70D Chevron down
+E70E Chevron up
+E70F Edit
+E710 Add
+E711 Cancel
+E712 More
+E713 Settings
+E714 Video
+E715 Mail
+E716 People
+E717 Phone
+E718 Pin
+E719 Shop
+E71A Stop
+E71B Link
+E71C Filter
+E71D All apps
+E71E Zoom
+E71F Zoom out
+E720 Microphone
+E721 Search
+E722 Camera
+E723 Attach
+E724 Send
+E725 Send fill
+E726 Walk solid
+E727 In private
+E728 Favorite list
+E729 Page solid
+E72A Forward
+E72B Back
+E72C Refresh
+E72D Share
+E72E Lock
+E730 Report hacked
+E731 Emi
+E733 Blocked
+E734 Favorite star
+E735 Favorite star fill
+E736 Reading mode
+E737 Favicon
+E738 Remove
+E739 Checkbox
+E73A Checkbox composite
+E73B Checkbox fill
+E73C Checkbox indeterminate
+E73D Checkbox composite reversed
+E73E Check mark
+E73F Back to window
+E740 Full screen
+E741 Resize touch larger
+E742 Resize touch smaller
+E743 Resize mouse small
+E744 Resize mouse medium
+E745 Resize mouse wide
+E746 Resize mouse tall
+E747 Resize mouse large
+E748 Switch user
+E749 Print
+E74A Up
+E74B Down
+E74C Oem
+E74D Delete
+E74E Save
+E74F Mute
+E750 Back space qwerty
+E751 Return key
+E752 Up arrow shift key
+E753 Cloud
+E754 Flashlight
+E755 Rotation lock
+E756 Command prompt
+E759 Sip move
+E75A Sip undock
+E75B Sip redock
+E75C Erase tool
+E75D Underscore space
+E75E Gripper tool
+E75F Dialpad
+E760 Page left
+E761 Page right
+E762 Multi select
+E763 Keyboard left handed
+E764 Keyboard right handed
+E765 Keyboard classic
+E766 Keyboard split
+E767 Volume
+E768 Play
+E769 Pause
+E76B Chevron left
+E76C Chevron right
+E76D Inking tool
+E76E Emoji 2
+E76F Gripper bar horizontal
+E770 System
+E771 Personalize
+E772 Devices
+E773 Search and apps
+E774 Globe
+E775 Time language
+E776 Ease of access
+E777 Update restore
+E778 Hang up
+E779 Contact info
+E77A Unpin
+E77B Contact
+E77C Memo
+E77E Incoming call
+E77F Paste
+E780 Phone book
+E781 Led light
+E783 Error
+E784 Gripper bar vertical
+E785 Unlock
+E786 Slideshow
+E787 Calendar
+E788 Gripper resize
+E789 Megaphone
+E78A Trim
+E78B New window
+E78C Save local
+E790 Color
+E791 Data sense
+E792 Save as
+E793 Light
+E794 Effects
+E799 Aspect ratio
+E7A1 Contrast
+E7A5 Data sense bar
+E7A6 Redo
+E7A7 Undo
+E7A8 Crop
+E7AA Photo collection
+E7AC Open with
+E7AD Rotate
+E7B3 Red eye
+E7B5 Setlock screen
+E7B7 Map pin 2
+E7B8 Package
+E7BA Warning
+E7BC Reading list
+E7BE Education
+E7BF Shopping cart
+E7C0 Train
+E7C1 Flag
+E7C2 Move
+E7C3 Page
+E7C4 Task view
+E7C5 Browse photos
+E7C6 Half star left
+E7C7 Half star right
+E7C8 Record
+E7C9 Touch pointer
+E7DE Lang jpn
+E7E3 Ferry
+E7E6 Highlight
+E7E7 Action center notification
+E7E8 Power button
+E7EA Resize touch narrower
+E7EB Resize touch shorter
+E7EC Driving mode
+E7ED Ringer silent
+E7EE Other user
+E7EF Admin
+E7F0 Cc
+E7F1 Sd card
+E7F2 Call forwarding
+E7F3 Settings display sound
+E7F4 Tv monitor
+E7F5 Speakers
+E7F6 Headphone
+E7F7 Device laptop pic
+E7F8 Device laptop no pic
+E7F9 Device monitor right pic
+E7FA Device monitor left pic
+E7FB Device monitor no pic
+E7FC Game
+E7FD Horizontal tab key
+E800 Nav 2 d map view
+E802 Streetside split minimize
+E803 Streetside split expand
+E804 Car
+E805 Walk
+E806 Bus
+E809 Tilt up
+E80A Tilt down
+E80B Call control
+E80C Rotate map right
+E80D Rotate map left
+E80F Home
+E811 Parking location
+E812 Map compass top
+E813 Map compass bottom
+E814 Incident triangle
+E815 Touch
+E816 Map directions
+E819 Start point
+E81A Stop point
+E81B End point
+E81C History
+E81D Location
+E81E Map layers
+E81F Accident
+E821 Work
+E822 Construction
+E823 Recent
+E825 Bank
+E826 Download map
+E829 Inking tool fill 2
+E82A Highlight fill 2
+E82B Erase tool fill
+E82C Erase tool fill 2
+E82D Dictionary
+E82E Dictionary add
+E82F Tool tip
+E830 Chrome back
+E835 Provisioning package
+E836 Add remote device
+E838 Folder open
+E839 Ethernet
+E83A Share broadband
+E83B Direct access
+E83C Dial up
+E83D Defender app
+E83E Battery charging 9
+E83F Battery 10
+E840 Pinned
+E841 Pin fill
+E842 Pinned fill
+E843 Period key
+E844 Punc key
+E845 Rev toggle key
+E846 Right arrow key time 1
+E847 Right arrow key time 2
+E848 Left quote
+E849 Right quote
+E84A Down shift key
+E84B Up shift key
+E84C Punc key 0
+E84D Punc key left bottom
+E84E Right arrow key time 3
+E84F Right arrow key time 4
+E850 Battery 0
+E851 Battery 1
+E852 Battery 2
+E853 Battery 3
+E854 Battery 4
+E855 Battery 5
+E856 Battery 6
+E857 Battery 7
+E858 Battery 8
+E859 Battery 9
+E85A Battery charging 0
+E85B Battery charging 1
+E85C Battery charging 2
+E85D Battery charging 3
+E85E Battery charging 4
+E85F Battery charging 5
+E860 Battery charging 6
+E861 Battery charging 7
+E862 Battery charging 8
+E863 Battery saver 0
+E864 Battery saver 1
+E865 Battery saver 2
+E866 Battery saver 3
+E867 Battery saver 4
+E868 Battery saver 5
+E869 Battery saver 6
+E86A Battery saver 7
+E86B Battery saver 8
+E86C Signal bars 1
+E86D Signal bars 2
+E86E Signal bars 3
+E86F Signal bars 4
+E870 Signal bars 5
+E871 Signal not connected
+E872 Wifi 1
+E873 Wifi 2
+E874 Wifi 3
+E875 Mob sim lock
+E876 Mob sim missing
+E877 Vibrate
+E878 Roaming international
+E879 Roaming domestic
+E87A Call forward international
+E87B Call forward roaming
+E87C Jpn romanji
+E87D Jpn romanji lock
+E87E Jpn romanji shift
+E87F Jpn romanji shift lock
+E880 Status data transfer
+E881 Status data transfer vpn
+E882 Status dual sim 2
+E883 Status dual sim 2 vpn
+E884 Status dual sim 1
+E885 Status dual sim 1 vpn
+E886 Status sglte
+E887 Status sglte cell
+E888 Status sglte data vpn
+E889 Status vpn
+E88A Wifi hotspot
+E88B Language kor
+E88C Language cht
+E88D Language chs
+E88E Usb
+E88F Inking tool fill
+E890 View
+E891 Highlight fill
+E892 Previous
+E893 Next
+E894 Clear
+E895 Sync
+E896 Download
+E897 Help
+E898 Upload
+E899 Emoji
+E89A Two page
+E89B Leave chat
+E89C Mail forward
+E89E Rotate camera
+E89F Close pane
+E8A0 Open pane
+E8A1 Preview link
+E8A2 Attach camera
+E8A3 Zoom in
+E8A4 Bookmarks
+E8A5 Document
+E8A6 Protected document
+E8A7 Open in new window
+E8A8 Mail fill
+E8A9 View all
+E8AA Video chat
+E8AB Switch
+E8AC Rename
+E8AD Go
+E8AE Surface hub
+E8AF Remote
+E8B0 Click
+E8B1 Shuffle
+E8B2 Movies
+E8B3 Select all
+E8B4 Orientation
+E8B5 Import
+E8B6 Import all
+E8B7 Folder
+E8B8 Webcam
+E8B9 Picture
+E8BA Caption
+E8BB Chrome close
+E8BC Show results
+E8BD Message
+E8BE Leaf
+E8BF Calendar day
+E8C0 Calendar week
+E8C1 Characters
+E8C2 Mail reply all
+E8C3 Read
+E8C4 Show bcc
+E8C5 Hide bcc
+E8C6 Cut
+E8C7 Payment card
+E8C8 Copy
+E8C9 Important
+E8CA Mail reply
+E8CB Sort
+E8CC Mobile tablet
+E8CD Disconnect drive
+E8CE Map drive
+E8CF Contact presence
+E8D0 Priority
+E8D1 Goto today
+E8D2 Font
+E8D3 Font color
+E8D4 Contact 2
+E8D5 Folder fill
+E8D6 Audio
+E8D7 Permissions
+E8D8 Disable updates
+E8D9 Unfavorite
+E8DA Open local
+E8DB Italic
+E8DC Underline
+E8DD Bold
+E8DE Move to folder
+E8DF Like dislike
+E8E0 Dislike
+E8E1 Like
+E8E2 Align right
+E8E3 Align center
+E8E4 Align left
+E8E5 Open file
+E8E6 Clear selection
+E8E7 Font decrease
+E8E8 Font increase
+E8E9 Font size
+E8EA Cell phone
+E8EB Reshare
+E8EC Tag
+E8ED Repeat one
+E8EE Repeat all
+E8EF Calculator
+E8F0 Directions
+E8F1 Library
+E8F2 Chat bubbles
+E8F3 Post update
+E8F4 New folder
+E8F5 Calendar reply
+E8F6 Unsync folder
+E8F7 Sync folder
+E8F8 Block contact
+E8F9 Switch apps
+E8FA Add friend
+E8FB Accept
+E8FC Go to start
+E8FD Bulleted list
+E8FE Scan
+E8FF Preview
+E902 Group
+E904 Zero bars
+E905 One bar
+E906 Two bars
+E907 Three bars
+E908 Four bars
+E909 World
+E90A Comment
+E90B Music info
+E90C Dock left
+E90D Dock right
+E90E Dock bottom
+E90F Repair
+E910 Accounts
+E911 Dull sound
+E912 Manage
+E913 Street
+E914 Printer 3 d
+E915 Radio bullet
+E916 Stopwatch
+E917 Clock
+E91B Photo
+E91C Action center
+E91F Full circle mask
+E921 Chrome minimize
+E922 Chrome maximize
+E923 Chrome restore
+E924 Annotation
+E925 Back space qwerty sm
+E926 Back space qwerty md
+E927 Swipe
+E928 Fingerprint
+E929 Handwriting
+E92C Chrome back to window
+E92D Chrome full screen
+E92E Keyboard standard
+E92F Keyboard dismiss
+E930 Completed
+E931 Chrome annotate
+E932 Label
+E933 I beam
+E934 I beam outline
+E935 Flick down
+E936 Flick up
+E937 Flick left
+E938 Flick right
+E939 Feedback app
+E93A Mini expand
+E93C Music album
+E93E Streaming
+E943 Code
+E944 Return to window
+E945 Lightning bolt
+E946 Info
+E947 Calculator multiply
+E948 Calculator addition
+E949 Calculator subtract
+E94A Calculator divide
+E94B Calculator squareroot
+E94C Calculator percentage
+E94D Calculator negate
+E94E Calculator equal to
+E94F Calculator backspace
+E950 Component
+E951 Dmc
+E952 Dock
+E953 Multimedia dms
+E954 Multimedia dvr
+E955 Multimedia pmp
+E956 Printfax printer file
+E957 Sensor
+E958 Storage optical
+E95A Communications
+E95B Headset
+E95D Projector
+E95E Health
+E95F Wire
+E960 Webcam 2
+E961 Input
+E962 Mouse
+E963 Smartcard
+E964 Smartcard virtual
+E965 Media storage tower
+E966 Return key sm
+E967 Game console
+E968 Network
+E969 Storage network wireless
+E96A Storage tape
+E96D Chevron up small
+E96E Chevron down small
+E96F Chevron left small
+E970 Chevron right small
+E971 Chevron up med
+E972 Chevron down med
+E973 Chevron left med
+E974 Chevron right med
+E975 Devices 2
+E976 Expand tile
+E977 Pc 1
+E978 Presence chicklet
+E979 Presence chicklet video
+E97A Reply
+E97B Set tile
+E97C Type
+E97D Korean
+E97E Half alpha
+E97F Full alpha
+E980 Key 12 on
+E981 Chinese changjie
+E982 Qwerty on
+E983 Qwerty off
+E984 Chinese quick
+E985 Japanese
+E986 Full hiragana
+E987 Full katakana
+E988 Half katakana
+E989 Chinese bo po mo fo
+E98A Chinese pinyin
+E98F Construction cone
+E990 Xbox one console
+E992 Volume 0
+E993 Volume 1
+E994 Volume 2
+E995 Volume 3
+E996 Battery unknown
+E998 Wifi attention overlay
+E99A Robot
+E9A1 Tap and send
+E9A3 Text bullet list square sparkle
+E9A4 Text bullet list square
+E9A6 Fit page
+E9A8 Password key show
+E9A9 Password key hide
+E9AA Bidi ltr
+E9AB Bidi rtl
+E9AC Forward sm
+E9AD Comma key
+E9AE Dash key
+E9AF Dull sound key
+E9B0 Half dull sound
+E9B1 Right double quote
+E9B2 Left double quote
+E9B3 Punc key right bottom
+E9B4 Punc key 1
+E9B5 Punc key 2
+E9B6 Punc key 3
+E9B7 Punc key 4
+E9B8 Punc key 5
+E9B9 Punc key 6
+E9BA Punc key 9
+E9BB Punc key 7
+E9BC Punc key 8
+E9CA Frigid
+E9CE Unknown
+E9D2 Area chart
+E9D5 Check list
+E9D9 Diagnostic
+E9E9 Equalizer
+E9F3 Process
+E9F5 Processing
+E9F9 Report document
+EA0C Video solid
+EA0D Mixed media badge
+EA14 Disconnect display
+EA18 Shield
+EA1F Info 2
+EA21 Action center asterisk
+EA24 Beta
+EA35 Save copy
+EA37 List
+EA38 Asterisk
+EA39 Error badge
+EA3A Circle ring
+EA3B Circle fill
+EA3C Merge call
+EA3D Private call
+EA3F Record 2
+EA40 All apps mirrored
+EA41 Bookmarks mirrored
+EA42 Bulleted list mirrored
+EA43 Call forward international mirrored
+EA44 Call forward roaming mirrored
+EA47 Chrome back mirrored
+EA48 Clear selection mirrored
+EA49 Close pane mirrored
+EA4A Contact info mirrored
+EA4B Dock right mirrored
+EA4C Dock left mirrored
+EA4E Expand tile mirrored
+EA4F Go mirrored
+EA50 Gripper resize mirrored
+EA51 Help mirrored
+EA52 Import mirrored
+EA53 Import all mirrored
+EA54 Leave chat mirrored
+EA55 List mirrored
+EA56 Mail forward mirrored
+EA57 Mail reply mirrored
+EA58 Mail reply all mirrored
+EA5B Open pane mirrored
+EA5C Open with mirrored
+EA5E Parking location mirrored
+EA5F Resize mouse medium mirrored
+EA60 Resize mouse small mirrored
+EA61 Resize mouse tall mirrored
+EA62 Resize touch narrower mirrored
+EA63 Send mirrored
+EA64 Send fill mirrored
+EA65 Show results mirrored
+EA69 Media
+EA6A Sync error
+EA6C Devices 3
+EA79 Slow motion on
+EA80 Lightbulb
+EA81 Status circle
+EA82 Status triangle
+EA83 Status error
+EA84 Status warning
+EA85 Volume disabled
+EA86 Puzzle
+EA89 Calendar solid
+EA8A Home solid
+EA8B Parking location solid
+EA8C Contact solid
+EA8D Construction solid
+EA8E Accident solid
+EA8F Ringer
+EA90 Pdf
+EA91 Thought bubble
+EA92 Heart broken
+EA93 Battery charging 10
+EA94 Battery saver 9
+EA95 Battery saver 10
+EA97 Call forwarding mirrored
+EA98 Multi select mirrored
+EA99 Broom
+EAA1 Signal bars ani 1
+EAA2 Signal bars ani 2
+EAA3 Signal bars ani 3
+EAA4 Ethernet ani 1
+EAA5 Wifi ani 1
+EAA8 Wifi ani 2
+EAAA Emoji edit
+EAAE Surface typecover
+EAB7 Chat sparkle
+EABB Cell flow vertical
+EABC Windows studio effects
+EABE Portrait blur
+EAC2 Forward call
+EAC7 Desktop leaf two
+EAD4 Emojiplay
+EAD5 Emoji brush
+EAD6 Eye tracking
+EAD7 Eye tracking text
+EAD8 Live captions sparkle
+EADF Trackers
+EAFC Market
+EB05 Pie single
+EB0F Stock up
+EB11 Stock down
+EB17 Mob battery unknown charging
+EB19 Clickto do off
+EB1A Battery unknown charging
+EB1D Clickto do
+EB25 Glasses 2
+EB33 Status square outer
+EB34 Status square pause
+EB3B Generic app
+EB3C Design
+EB41 Website
+EB42 Drop
+EB44 Radar
+EB47 Bus solid
+EB48 Ferry solid
+EB49 Start point solid
+EB4A Stop point solid
+EB4B End point solid
+EB4C Airplane solid
+EB4D Train solid
+EB4E Work solid
+EB4F Reminder fill
+EB50 Reminder
+EB51 Heart
+EB52 Heart fill
+EB55 Ethernet error
+EB56 Ethernet warning
+EB57 Status connecting 1
+EB58 Status connecting 2
+EB59 Status unsecure
+EB5A Wifi error 0
+EB5B Wifi error 1
+EB5C Wifi error 2
+EB5D Wifi error 3
+EB5E Wifi error 4
+EB5F Wifi warning 0
+EB60 Wifi warning 1
+EB61 Wifi warning 2
+EB62 Wifi warning 3
+EB63 Wifi warning 4
+EB66 Devices 4
+EB67 Nui iris
+EB68 Nui face
+EB77 Gateway router
+EB78 Summarize sparkle
+EB7E Edit mirrored
+EB82 Nuifp start slide hand
+EB83 Nuifp start slide action
+EB84 Nuifp continue slide hand
+EB85 Nuifp continue slide action
+EB86 Nuifp roll right hand
+EB87 Nuifp roll right hand action
+EB88 Nuifp roll left hand
+EB89 Nuifp roll left action
+EB8A Nuifp press hand
+EB8B Nuifp press action
+EB8C Nuifp press repeat hand
+EB8D Nuifp press repeat action
+EB90 Status error full
+EB91 Task view expanded
+EB95 Certificate
+EB96 Back space qwerty lg
+EB97 Return key lg
+EB9D Fast forward
+EB9E Rewind
+EB9F Photo 2
+EBA0 Mob battery 0
+EBA1 Mob battery 1
+EBA2 Mob battery 2
+EBA3 Mob battery 3
+EBA4 Mob battery 4
+EBA5 Mob battery 5
+EBA6 Mob battery 6
+EBA7 Mob battery 7
+EBA8 Mob battery 8
+EBA9 Mob battery 9
+EBAA Mob battery 10
+EBAB Mob battery charging 0
+EBAC Mob battery charging 1
+EBAD Mob battery charging 2
+EBAE Mob battery charging 3
+EBAF Mob battery charging 4
+EBB0 Mob battery charging 5
+EBB1 Mob battery charging 6
+EBB2 Mob battery charging 7
+EBB3 Mob battery charging 8
+EBB4 Mob battery charging 9
+EBB5 Mob battery charging 10
+EBB6 Mob battery saver 0
+EBB7 Mob battery saver 1
+EBB8 Mob battery saver 2
+EBB9 Mob battery saver 3
+EBBA Mob battery saver 4
+EBBB Mob battery saver 5
+EBBC Mob battery saver 6
+EBBD Mob battery saver 7
+EBBE Mob battery saver 8
+EBBF Mob battery saver 9
+EBC0 Mob battery saver 10
+EBC3 Dictionary cloud
+EBC4 Reset drive
+EBC5 Volume bars
+EBC6 Project
+EBC8 System in private
+EBC9 System in private filled
+EBD2 Adjust hologram
+EBD3 Cloud download
+EBD4 Mob wifi call bars
+EBD5 Mob wifi call 0
+EBD6 Mob wifi call 1
+EBD7 Mob wifi call 2
+EBD8 Mob wifi call 3
+EBD9 Mob wifi call 4
+EBDA Family
+EBDB Lock feedback
+EBDE Device discovery
+EBE6 Wind direction
+EBE7 Right arrow key time 0
+EBE8 Bug
+EBFC Tablet mode
+EBFD Status circle left
+EBFE Status triangle left
+EBFF Status error left
+EC00 Status warning left
+EC02 Mob battery unknown
+EC05 Network tower
+EC06 City next
+EC07 City next 2
+EC08 Courthouse
+EC09 Groceries
+EC0A Sustainable
+EC0B Building energy
+EC11 Toggle filled
+EC12 Toggle border
+EC13 Slider thumb
+EC14 Toggle thumb
+EC15 Miracast logo small
+EC16 Miracast logo large
+EC19 Plap
+EC1B Badge
+EC1E Signal roaming
+EC20 Mobile locked
+EC24 Insider hub app
+EC25 Personal folder
+EC26 Home group
+EC27 My network
+EC31 Keyboard full
+EC32 Cafe
+EC34 Format text
+EC37 Mob signal 1
+EC38 Mob signal 2
+EC39 Mob signal 3
+EC3A Mob signal 4
+EC3B Mob signal 5
+EC3C Mob wifi 1
+EC3D Mob wifi 2
+EC3E Mob wifi 3
+EC3F Mob wifi 4
+EC40 Mob airplane
+EC41 Mob bluetooth
+EC42 Mob action center
+EC43 Mob location
+EC44 Mob wifi hotspot
+EC45 Language jpn
+EC46 Mob quiet hours
+EC47 Mob driving mode
+EC48 Speed off
+EC49 Speed medium
+EC4A Speed high
+EC4E This pc
+EC4F Music note
+EC50 File explorer
+EC51 File explorer app
+EC52 Left arrow key time 0
+EC54 Mic off
+EC55 Mic sleep
+EC56 Mic error
+EC57 Playback rate 1x
+EC58 Playback rate other
+EC59 Cash drawer
+EC5A Barcode scanner
+EC5B Receipt printer
+EC5C Mag stripe reader
+EC61 Completed solid
+EC64 Companion app
+EC6C Favicon 2
+EC6D Swipe reveal art
+EC71 Mic on
+EC72 Mic clipping
+EC74 Tablet selected
+EC75 Mobile selected
+EC76 Laptop selected
+EC77 Tv monitor selected
+EC7A Developer tools
+EC7E Mob call forwarding
+EC7F Mob call forwarding mirrored
+EC80 Body cam
+EC81 Police car
+EC83 Update status dot 2
+EC87 Draw
+EC88 Draw solid
+EC8A Lower brightness
+EC8F Scroll up down
+EC91 Uninstall
+EC92 Date time
+EC94 Holo lens
+EC9C Cloud not synced
+ECA5 Tiles
+ECA7 Party leader
+ECAA App icon default
+ECAD Calories
+ECAF Poi
+ECB9 Band battery 0
+ECBA Band battery 1
+ECBB Band battery 2
+ECBC Band battery 3
+ECBD Band battery 4
+ECBE Band battery 5
+ECBF Band battery 6
+ECC4 Add surface hub
+ECC5 Dev update
+ECC6 Unit
+ECC8 Add to
+ECC9 Remove from
+ECCA Radio btn off
+ECCB Radio btn on
+ECCC Radio bullet 2
+ECCD Explore content
+ECE4 Blocked 2
+ECE7 Scroll mode
+ECE8 Zoom mode
+ECE9 Pan mode
+ECF0 Wired usb
+ECF1 Wireless usb
+ECF3 Usb safe connect
+ED0C Action center notification mirrored
+ED0D Action center mirrored
+ED0E Subscription add
+ED10 Reset device
+ED11 Subscription add mirrored
+ED14 Qr code
+ED15 Feedback
+ED1A Hide
+ED1E Subtitles
+ED1F Subtitles audio
+ED21 Restart update 2
+ED25 Open folder horizontal
+ED28 Calendar mirrored
+ED2A Mobe sim
+ED2B Mobe sim no profile
+ED2C Mobe sim locked
+ED2D Mobe sim busy
+ED2E Signal error
+ED2F Streaming enterprise
+ED30 Headphone 0
+ED31 Headphone 1
+ED32 Headphone 2
+ED33 Headphone 3
+ED35 Apps
+ED37 Search sparkle
+ED39 Keyboard brightness
+ED3A Keyboard lower brightness
+ED3C Skip back 10
+ED3D Skip forward 30
+ED41 Tree folder folder
+ED42 Tree folder folder fill
+ED43 Tree folder folder open
+ED44 Tree folder folder open fill
+ED47 Multimedia dmp
+ED4C Keyboard one handed
+ED4D Narrator
+ED53 Emoji tab people
+ED54 Emoji tab smiles animals
+ED55 Emoji tab celebration objects
+ED56 Emoji tab food plants
+ED57 Emoji tab transit places
+ED58 Emoji tab symbols
+ED59 Emoji tab text smiles
+ED5A Emoji tab favorites
+ED5B Emoji swatch
+ED5C Connect app
+ED5D Companion device framework
+ED5E Ruler
+ED5F Finger inking
+ED60 Stroke erase
+ED61 Point erase
+ED62 Clear all ink
+ED63 Pencil
+ED64 Marker
+ED65 Inking caret
+ED66 Inking color outline
+ED67 Inking color fill
+EDA2 Hard drive
+EDA3 Network adapter
+EDA4 Touchscreen
+EDA5 Network printer
+EDA6 Cloud printer
+EDA7 Keyboard shortcut
+EDA8 Brush size
+EDA9 Narrator forward
+EDAA Narrator forward mirrored
+EDAB Sync badge 12
+EDAC Ringer badge 12
+EDAD Asterisk badge 12
+EDAE Error badge 12
+EDAF Circle ring badge 12
+EDB0 Circle fill badge 12
+EDB1 Important badge 12
+EDB3 Mail badge 12
+EDB4 Pause badge 12
+EDB5 Play badge 12
+EDC6 Pen workspace
+EDD5 Caret left 8
+EDD6 Caret right 8
+EDD7 Caret up 8
+EDD8 Caret down 8
+EDD9 Caret left solid 8
+EDDA Caret right solid 8
+EDDB Caret up solid 8
+EDDC Caret down solid 8
+EDE0 Strikethrough
+EDE1 Export
+EDE2 Export mirrored
+EDE3 Button menu
+EDE4 Cloud search
+EDE5 Pinyin ime logo
+EDFB Calligraphy pen
+EE35 Reply mirrored
+EE3F Lockscreen desktop
+EE40 Task view settings
+EE41 Full hiragana private mode
+EE42 Full katakana private mode
+EE43 Half alpha private mode
+EE44 Half katakana private mode
+EE45 Full alpha private mode
+EE47 Mini expand 2 mirrored
+EE49 Mini contract 2 mirrored
+EE4A Play 36
+EE56 Pen palette
+EE57 Guest user
+EE63 Settings battery
+EE64 Taskbar phone
+EE65 Lock screen glance
+EE6F Generic scan
+EE71 Image export
+EE77 Wifi ethernet
+EE79 Action center quiet
+EE7A Action center quiet notification
+EE7E Fido passkey
+EE92 Trackers mirrored
+EE93 Date time mirrored
+EE94 Wheel
+EE95 Stop solid
+EEA0 Ram
+EEA1 Cpu
+EEA3 Virtual machine group
+EECA Button view 2
+EF15 Pen workspace mirrored
+EF16 Pen palette mirrored
+EF17 Stroke erase mirrored
+EF18 Point erase mirrored
+EF19 Clear all ink mirrored
+EF1F Background toggle
+EF20 Marquee
+EF2C Chrome close contrast
+EF2D Chrome minimize contrast
+EF2E Chrome maximize contrast
+EF2F Chrome restore contrast
+EF31 Traffic light
+EF3B Replay
+EF3C Eyedropper
+EF3D Line display
+EF3E Pin pad
+EF3F Signature capture
+EF40 Chip card credit card reader
+EF42 Market down
+EF58 Player settings
+EF60 Text edit
+EF6B Landscape orientation
+EF90 Flow
+EF91 Pause duration voice
+EFA5 Touchpad
+EFA9 Speech
+EFDA App icon default add
+EFFF Crm schedule reports
+F000 Knowledge article
+F003 Relationship
+F012 Zip folder
+F034 Widget
+F035 Widget gear
+F036 Widget add
+F03D Paste sparkle
+F03E Advanced paste
+F06C Portrait light
+F080 Default apn
+F081 User apn
+F085 Double pinyin
+F08C Blue light
+F08D Caret solid left
+F08E Caret solid down
+F08F Caret solid right
+F090 Caret solid up
+F093 Button a
+F094 Button b
+F095 Button y
+F096 Button x
+F0AD Arrow up 8
+F0AE Arrow down 8
+F0AF Arrow right 8
+F0B0 Arrow left 8
+F0B2 Quarentined items
+F0B3 Quarentined items mirrored
+F0B4 Protractor
+F0B5 Checklist mirrored
+F0B6 Status circle 7
+F0B7 Status checkmark 7
+F0B8 Status error circle 7
+F0B9 Connected
+F0C6 Pencil fill
+F0C7 Calligraphy fill
+F0CA Quarter star left
+F0CB Quarter star right
+F0CC Three quarter star left
+F0CD Three quarter star right
+F0CE Quiet hours badge 12
+F0D2 Back mirrored
+F0D3 Forward mirrored
+F0D5 Chrome back contrast
+F0D6 Chrome back contrast mirrored
+F0D7 Chrome back to window contrast
+F0D8 Chrome full screen contrast
+F0E2 Grid view
+F0E3 Clipboard list
+F0E4 Clipboard list mirrored
+F0E5 Outline quarter star left
+F0E6 Outline quarter star right
+F0E7 Outline half star left
+F0E8 Outline half star right
+F0E9 Outline three quarter star left
+F0EA Outline three quarter star right
+F0EB Spatial volume 0
+F0EC Spatial volume 1
+F0ED Spatial volume 2
+F0EE Spatial volume 3
+F0EF Application guard
+F0F7 Outline star left half
+F0F8 Outline star right half
+F0F9 Chrome annotate contrast
+F0FB Defender badge 12
+F103 Detachable pc
+F108 Left stick
+F109 Right stick
+F10A Trigger left
+F10B Trigger right
+F10C Bumper left
+F10D Bumper right
+F10E Dpad
+F110 English punctuation
+F111 Chinese punctuation
+F112 Read out loud
+F117 Project to device
+F119 Hmd
+F11B Ctrl spatial right
+F120 Task manager app
+F126 Pagination dot outline 10
+F127 Pagination dot solid 10
+F128 Stroke erase 2
+F129 Small erase
+F12A Large erase
+F12B Folder horizontal
+F12E Microphone listening
+F12F Status exclamation circle 7
+F131 Video 360
+F133 Giftbox open
+F136 Status circle outer
+F137 Status circle inner
+F138 Status circle ring
+F139 Status triangle outer
+F13A Status triangle inner
+F13B Status triangle exclamation
+F13C Status circle exclamation
+F13D Status circle error x
+F13E Status circle checkmark
+F13F Status circle info
+F140 Status circle block
+F141 Status circle block 2
+F142 Status circle question mark
+F143 Status circle sync
+F146 Dial 1
+F147 Dial 2
+F148 Dial 3
+F149 Dial 4
+F14A Dial 5
+F14B Dial 6
+F14C Dial 7
+F14D Dial 8
+F14E Dial 9
+F14F Dial 10
+F150 Dial 11
+F151 Dial 12
+F152 Dial 13
+F153 Dial 14
+F154 Dial 15
+F155 Dial 16
+F156 Dial shape 1
+F157 Dial shape 2
+F158 Dial shape 3
+F159 Dial shape 4
+F15F Closed captions international
+F161 Toll solid
+F163 Traffic congestion solid
+F164 Explore content single
+F165 Collapse content
+F166 Collapse content single
+F167 Info solid
+F168 Group list
+F169 Caret bottom right solid center 8
+F16A Progress ring dots
+F16B Checkbox 14
+F16C Checkbox composite 14
+F16D Checkbox indeterminate combo 14
+F16E Checkbox indeterminate combo
+F175 Status pause 7
+F178 Status diamond outer
+F179 Status diamond inner
+F17F Character appearance
+F180 Lexicon
+F182 Screen time
+F191 Headless device
+F193 Network sharing
+F196 Beaker
+F19D Eye gaze
+F19E Toggle left
+F19F Toggle right
+F1AD Windows insider
+F1B1 Power button update 2
+F1B9 Lasso sparkle
+F1BA Square sparkle
+F1BB Text cursor 2
+F1BE Lasso
+F1CB Chrome switch
+F1CC Chrome switch contast
+F1D4 Translate sparkle
+F1D5 Refine sparkle
+F1D6 Reformat sparkle
+F1D8 Status checkmark
+F1D9 Status checkmark left
+F1E8 Leaf two
+F207 Gridview group
+F20C Keyboard left aligned
+F20D Keyboard right aligned
+F210 Keyboard settings
+F211 Network physical
+F22C Iot
+F22E Unknown mirrored
+F232 Grid view small
+F246 View dashboard
+F259 Exploit protection settings
+F260 Keyboard narrow
+F261 Keyboard 12 key
+F26B Keyboard dock
+F26C Keyboard undock
+F26D Keyboard left dock
+F26E Keyboard right dock
+F270 Ear
+F271 Pointer hand
+F272 Bullseye
+F277 Action framework
+F27C Earbudsingle
+F27F Hearing aid
+F285 Mob snooze
+F28B Document approval
+F2A3 Mob notification bell
+F2A5 Mob notification bell filled
+F2A8 Mob snooze filled
+F2B7 Locale language
+F2C7 Bulleted list 2
+F2C8 Bulleted list 2 mirrored
+F2D9 Circle pause
+F305 Restart 3
+F32A Passive authentication
+F353 Emoji 4
+F354 Color solid
+F384 Network offline
+F385 Network connected
+F386 Network connected checkmark
+F39B Nfc badge
+F3B1 Sign out
+F3BF Like solid
+F3C0 Dislike solid
+F3CC Status info
+F3CD Status info left
+F3E2 Nearby sharing
+F3E7 Ctrl spatial left
+F404 Interactive dashboard
+F405 Decline call
+F406 Clipping tool
+F407 Rectangular clipping
+F408 Free form clipping
+F413 Copy to
+F427 Id badge
+F42F Speed high 2
+F432 Battery saver
+F439 Dynamic lock
+F45E Pen tips
+F45F Pen tips mirrored
+F460 Hwp join
+F461 Hwp insert
+F462 Hwp strike through
+F463 Hwp scratch out
+F464 Hwp split
+F465 Hwp new line
+F466 Hwp overwrite
+F470 Phone resume alert
+F473 Mob wifi warning 1
+F474 Mob wifi warning 2
+F475 Mob wifi warning 3
+F476 Mob wifi warning 4
+F47F Mic location combo
+F49A Globe 2
+F4A5 Special effect size
+F4A9 Gif
+F4AA Sticker 2
+F4BD Snooze
+F4BE Surface hub selected
+F4BF Holo lens selected
+F4C0 Earbud
+F4C3 Mix volumes
+F540 Safe
+F552 Laptop secure
+F56D Print default
+F56E Page mirrored
+F56F Landscape orientation mirrored
+F570 Color off
+F571 Print all pages
+F572 Print custom range
+F573 Page margin portrait narrow
+F574 Page margin portrait normal
+F575 Page margin portrait moderate
+F576 Page margin portrait wide
+F577 Page margin landscape narrow
+F578 Page margin landscape normal
+F579 Page margin landscape moderate
+F57A Page margin landscape wide
+F57B Collate landscape
+F57C Collate portrait
+F57D Collate portrait separated
+F57E Duplex landscape one sided
+F57F Duplex landscape one sided mirrored
+F580 Duplex landscape two sided long edge
+F581 Duplex landscape two sided long edge mirrored
+F582 Duplex landscape two sided short edge
+F583 Duplex landscape two sided short edge mirrored
+F584 Duplex portrait one sided
+F585 Duplex portrait one sided mirrored
+F586 Duplex portrait two sided long edge
+F587 Duplex portrait two sided long edge mirrored
+F588 Duplex portrait two sided short edge
+F589 Duplex portrait two sided short edge mirrored
+F58A Pps one landscape
+F58B Pps two landscape
+F58C Pps two portrait
+F58D Pps four landscape
+F58E Pps four portrait
+F58F Hole punch off
+F590 Hole punch portrait left
+F591 Hole punch portrait right
+F592 Hole punch portrait top
+F593 Hole punch portrait bottom
+F594 Hole punch landscape left
+F595 Hole punch landscape right
+F596 Hole punch landscape top
+F597 Hole punch landscape bottom
+F598 Stapling off
+F599 Stapling portrait top left
+F59A Stapling portrait top right
+F59B Stapling portrait bottom right
+F59C Stapling portrait two left
+F59D Stapling portrait two right
+F59E Stapling portrait two top
+F59F Stapling portrait two bottom
+F5A0 Stapling portrait book binding
+F5A1 Stapling landscape top left
+F5A2 Stapling landscape top right
+F5A3 Stapling landscape bottom left
+F5A4 Stapling landscape bottom right
+F5A5 Stapling landscape two left
+F5A6 Stapling landscape two right
+F5A7 Stapling landscape two top
+F5A8 Stapling landscape two bottom
+F5A9 Stapling landscape book binding
+F5AA Status data transfer roaming
+F5AB Mob sim error
+F5AC Collate landscape separated
+F5AD Pps one portrait
+F5AE Stapling portrait bottom left
+F5B0 Play solid
+F5B4 Shield lock
+F5B5 Chess
+F5CA Poi location found
+F5E7 Repeat off
+F5ED Set
+F5EE Set solid
+F5EF Fuzzy reading
+F5F2 Vertical battery 0
+F5F3 Vertical battery 1
+F5F4 Vertical battery 2
+F5F5 Vertical battery 3
+F5F6 Vertical battery 4
+F5F7 Vertical battery 5
+F5F8 Vertical battery 6
+F5F9 Vertical battery 7
+F5FA Vertical battery 8
+F5FB Vertical battery 9
+F5FC Vertical battery 10
+F5FD Vertical battery charging 0
+F5FE Vertical battery charging 1
+F5FF Vertical battery charging 2
+F600 Vertical battery charging 3
+F601 Vertical battery charging 4
+F602 Vertical battery charging 5
+F603 Vertical battery charging 6
+F604 Vertical battery charging 7
+F605 Vertical battery charging 8
+F606 Vertical battery charging 9
+F607 Vertical battery charging 10
+F608 Vertical battery unknown
+F618 Sim error
+F619 Sim missing
+F61A Sim lock
+F61B E sim
+F61C E sim no profile
+F61D E sim locked
+F61E E sim busy
+F61F Noise cancelation
+F620 Noise cancelation off
+F623 Music sharing
+F624 Music sharing off
+F63C Circle shape solid
+F657 Wifi call bars
+F658 Wifi call 0
+F659 Wifi call 1
+F65A Wifi call 2
+F65B Wifi call 3
+F65C Wifi call 4
+F67B Pen
+F683 Text select
+F684 Text navigate
+F698 Pinyin ime logo 2
+F69B User remove
+F69E Cht language bar
+F6A9 Compose mode
+F6B8 Expressive input entry
+F6BA Emoji tab more symbols
+F6C4 Phone screen
+F6C5 Alert urgent
+F6C6 Phone desktop
+F6C7 Pen sparkle
+F6FA Web search
+F712 Kiosk
+F714 Rtt logo
+F715 Voice call
+F716 Go to message
+F71A Return to call
+F71C Start presenting
+F71D Stop presenting
+F71E Productivity mode
+F736 Warning solid
+F738 Set history status
+F739 Set history status 2
+F73D Keyboardsettings 20
+F73E One handed right 20
+F73F One handed left 20
+F740 Split 20
+F741 Full 20
+F742 Handwriting 20
+F743 Chevron left 20
+F744 Chevron left 32
+F745 Chevron right 20
+F746 Chevron right 32
+F760 Shield task
+F763 Event 12
+F781 Mic off 2
+F785 Delivery optimization
+F78A Cancel medium
+F78B Search medium
+F78C Accept medium
+F78D Reveal password medium
+F7AD Delete word
+F7AE Delete word fill
+F7AF Delete lines
+F7B0 Delete lines fill
+F7B1 Instert words
+F7B2 Instert words fill
+F7B3 Join words
+F7B4 Join words fill
+F7B5 Overwrite words
+F7B6 Overwrite words fill
+F7B7 Add new line
+F7B8 Add new line fill
+F7B9 Overwrite words korean
+F7BA Overwrite words fill korean
+F7BB Education icon
+F7DB Learning tools
+F7EC Task
+F7ED Window snipping
+F7EE Video capture
+F809 Status secured
+F83B Narrator app
+F83D Power button update
+F83E Restart update
+F83F Update status dot
+F847 Eject
+F87B Spelling
+F87C Spelling korean
+F87D Spelling serbian
+F87E Spelling chinese
+F89A Folder select
+F8A5 Smart screen
+F8A6 Exploit protection
+F8AA Add bold
+F8AB Subtract bold
+F8AC Back solid bold
+F8AD Forward solid bold
+F8AE Pause bold
+F8AF Click solid
+F8B0 Settings solid
+F8B1 Microphone solid bold
+F8B2 Speech solid bold
+F8B3 Clicked out loud solid bold
+F8B4 Copilot voice
+F8C0 Vpn overlay
+F8C1 Vpn roaming overly
+F8C2 Wifi vpn 3
+F8C3 Wifi vpn 4
+F8C4 Wifi vpn 5
+F8C5 Signal bars vpn 2
+F8C6 Signal bars vpn 3
+F8C7 Signal bars vpn 4
+F8C8 Signal bars vpn 5
+F8C9 Signal bars vpn roaming 3
+F8CA Signal bars vpn roaming 4
+F8CB Signal bars vpn roaming 5
+F8CC Ethernet vpn

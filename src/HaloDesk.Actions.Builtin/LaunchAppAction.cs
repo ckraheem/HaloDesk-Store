@@ -19,7 +19,7 @@ public sealed class LaunchAppAction : IRadialAction
     public string Id => "launch.app";
 
     /// <inheritdoc />
-    public string Title => "Launch app";
+    public string Title => "Open app";
 
     /// <inheritdoc />
     public string Icon => "\uECAA";

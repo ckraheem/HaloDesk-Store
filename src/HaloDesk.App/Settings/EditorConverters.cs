@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Data;
 using HaloDesk.Core.Rings.Editing;
 
@@ -24,15 +25,50 @@ internal sealed class KindVisibilityConverter : IValueConverter
     public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) => throw new NotSupportedException();
 }
 
-/// <summary>Shows an icon glyph as its code point, e.g. <c></c>, the way rings.json writes it.</summary>
-internal sealed class GlyphCodeConverter : IValueConverter
+/// <summary>Shows a ring or app under the name people know it by.</summary>
+internal sealed class RingWordConverter : IValueConverter
 {
-    public static GlyphCodeConverter Instance { get; } = new();
+    /// <summary>Gets or sets what is named: <c>Ring</c> or <c>App</c>.</summary>
+    public string Kind { get; set; } = "Ring";
 
     public object Convert(object value, Type targetType, object parameter, CultureInfo culture) =>
-        value is string { Length: > 0 } text
-            ? string.Concat(text.Select(c => c < 0x80 ? c.ToString() : string.Create(CultureInfo.InvariantCulture, $"\\u{(int)c:X4}")))
-            : "(action's icon)";
+        value is not string text ? string.Empty : Kind == "App" ? RingWords.App(text) : RingWords.Ring(text);
 
     public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) => throw new NotSupportedException();
+}
+
+/// <summary>Visible when there is text.</summary>
+internal sealed class HasTextConverter : IValueConverter
+{
+    public object Convert(object value, Type targetType, object parameter, CultureInfo culture) =>
+        value is string { Length: > 0 } ? Visibility.Visible : Visibility.Collapsed;
+
+    public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) => throw new NotSupportedException();
+}
+
+/// <summary>Picks the input that suits a setting.</summary>
+internal sealed class FieldTemplateSelector : DataTemplateSelector
+{
+    public DataTemplate? Leave { get; set; }
+
+    public DataTemplate? LongText { get; set; }
+
+    public DataTemplate? Lines { get; set; }
+
+    public DataTemplate? Choice { get; set; }
+
+    public DataTemplate? App { get; set; }
+
+    public DataTemplate? Path { get; set; }
+
+    public override DataTemplate? SelectTemplate(object item, DependencyObject container) => (item as FieldDraft)?.Field.Kind switch
+    {
+        FieldKind.LongText => LongText,
+        FieldKind.Choice or FieldKind.Number => Choice,
+        FieldKind.App => App,
+        FieldKind.FileOrFolder => Path,
+        FieldKind.Website => Leave,
+        FieldKind.Lines => Lines,
+        _ => base.SelectTemplate(item, container),
+    };
 }

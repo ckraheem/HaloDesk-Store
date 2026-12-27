@@ -1,7 +1,7 @@
 # HaloDesk: Microsoft Store listing (English)
 
 Paste each block into the matching field in Partner Center > Store listings > English.
-Checked against the code of version 1.0.0 and Microsoft Store Policies 7.20 on 2026-12-21.
+Checked against the code of version 1.0.1 on 2026-12-27 (Microsoft Store Policies 7.20 were read for version 1.0.0 on 2026-12-21).
 
 ## Short description
 
@@ -29,7 +29,12 @@ FOR DEVELOPERS
 In Visual Studio, VS Code, Rider and terminals, the ring runs common .NET and Git commands in your project. In SQL Server Management Studio it formats queries, builds IN lists and pastes templates. These need the tools you already use.
 
 MAKE IT YOURS
-Edit the rings by dragging actions onto slices, change the hotkeys, and choose a light or dark theme.
+Build your own rings without any technical knowledge:
+1. Open Settings, then Rings, and pick a ring or press New.
+2. Press + next to what you want: paste a text, open a website, start a program and much more.
+3. Fill in what is asked. Programs, folders and formats are simple lists.
+4. Choose an icon from more than 1,500, and press Save.
+Every slice explains when it helps and how to use it, with an example. You can also change the hotkeys and choose a light or dark theme.
 
 PRIVATE
 No account, no ads and no tracking. Your clipboard history stays on your PC, and you can clear it or turn it off at any time.
@@ -48,7 +53,7 @@ Read text from the screen, and pick colors
 Snap, move and pin windows, also across monitors
 Focus timer with breaks
 .NET, Git and SQL tools for developers
-Ring editor with drag and drop, and light and dark themes
+Easy ring editor: press +, pick from lists, choose an icon
 No account, no ads, no tracking
 
 ## Search terms (up to 7)
@@ -68,6 +73,14 @@ launcher
 ## Developed by
 
 CkRaheem
+
+## What's new in this version (1.0.1)
+
+A much easier ring editor: press + to add something to a ring, then choose from lists and buttons instead of typing settings.
+Every slice now explains when it helps and how to use it, step by step, with an example.
+Pick programs from your installed apps, and choose from more than 1,500 icons with a search.
+A new main ring with everyday tools: copy text from the screen, screenshots, window layout, focus timer, ready replies and more.
+If you changed your rings, they stay exactly as they are.
 
 ## Submission answers
 
@@ -101,4 +114,5 @@ Upload from `docs/store/screenshots`, in this order. All data in them is made up
 | `2-file-ring.png` | Select files in Explorer and convert them in one step |
 | `3-clipboard-ring.png` | Paste what you copied earlier, and pin what you use often |
 | `4-screenshot-editor.png` | Mark up a screenshot, then copy or save it |
-| `5-ring-editor.png` | Build your own rings by dragging actions onto slices |
+| `5-ring-editor.png` | Build your own ring: press +, and every slice explains itself |
+| `6-icon-chooser.png` | Choose from every Windows icon, with a search |

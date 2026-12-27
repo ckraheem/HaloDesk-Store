@@ -52,12 +52,28 @@ PowerPoint files into PDF or pictures, and writing DOC, RTF, ODT or XLSX, is don
     comments, and pastes templates (transaction, TRY/CATCH, CTE, paging, batch delete…), health checks (running queries,
     blocking, top CPU, waits, table sizes, fragmentation, missing indexes, backups) and find queries (column, table, text in
     procedures, dependencies).
-  - Everything else gets the main ring with Snap, Window, Focus, Snippets and more.
+  - Everything else gets the main ring: copy text from the screen, screenshots, window layout, focus timer, ready replies, paste without formatting, folders and data tools.
 - **Safety:** commands that change files and clearing history show a confirm bubble first. HaloDesk never runs anything
   as administrator.
 - **Privacy:** clipboard history stays on this PC (in the app's own data folder), is capped (200 items, 30 days by
   default), skips content password managers mark as private, and skips apps you exclude. Logs never contain clipboard text,
   window titles or command arguments.
+
+## Make your own ring
+
+![Adding a slice: press +, type the text, choose an icon](docs/store/make-a-ring.gif)
+
+Start HaloDesk a second time (or right-click its tray icon and pick **Open settings**), then go to **Rings**.
+
+1. **Pick a ring**, or press **New**. For a new ring, choose the apps or the kinds of files it should open for.
+2. **Press +** next to what you want, for example *Paste a text*, *Open a website* or *Start a program*. A ring has room for
+   eight; *Add submenu* makes room for more.
+3. **Fill in what is asked.** You only type the text or address itself; programs, folders, formats and times are lists. A yellow
+   note says what is still missing.
+4. **Choose a name and an icon.** The name fills itself in, and the icon list has every Windows icon with a search.
+5. **Press Save.** The ring works at once.
+
+Click any slice to see when it helps, how to use it step by step, and an example. The editor looks like this from version 1.0.1.
 
 Right-click the tray icon for **Open settings**, **Pause HaloDesk**, **Clear clipboard history**, **Show the tour**
 and **Exit**.
@@ -68,8 +84,9 @@ Settings (tray → Open settings) follow the light or dark theme and save as you
 
 - **General:** hotkeys (click a box and press the keys; if nothing happens, another app owns that combination), mouse trigger, gesture mode, theme, reduce motion (turns off the
   ring's animations), start with Windows, screenshot folder, focus and break lengths.
-- **Rings:** a ring editor with a live preview: drag actions from the palette onto slices, reorder, nest submenus, edit
-  arguments and match rules, import and export. **Save** writes `rings.json` and keeps the previous file in `backups\`.
+- **Rings:** a ring editor with a live preview. Press **+** on something a slice can do, then pick from lists, choose files and
+  apps with a button, and choose an icon: no argument names to learn. Reorder, nest submenus, say when a ring opens, import
+  and export. **Save** writes `rings.json` and keeps the previous file in `backups\`.
 - **Presets:** named image settings (format, quality, fit-within size, DPI, grayscale, metadata, background, folder and file
   name) shown on the Images ring under Presets ›, and **watch folders** that convert images as they land in a folder.
 - **Clipboard:** history on or off, limits, apps never recorded, clear.

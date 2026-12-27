@@ -18,37 +18,47 @@
       // Shown when nothing else matches.
       "name": "default",
       "items": [
-        // launch.app passes extra arguments as "arg1", "arg2", ... (each one is a separate argument, never a shell string).
-        { "title": "Notepad", "icon": "\uE70B", "actionId": "launch.app", "args": { "path": "notepad" } },
-        { "title": "Documents", "icon": "\uE8B7", "actionId": "launch.path", "args": { "path": "%USERPROFILE%\\Documents" } },
+        // Drag over text (a picture, a video, an error message) and it is copied, read by the OCR built into Windows.
+        // "language": "ar" or "en-US" picks the OCR language (it must be installed in Windows); "output": "view" also shows it.
+        { "title": "Copy text", "subtitle": "from screen", "description": "Read text from any picture or video", "actionId": "capture.text" },
         {
-          // Window Commander: acts on the window you were in when you opened the ring.
-          "title": "Window",
+          // Screenshots open in the annotation editor (right-click there for its tool ring).
+          // "captureHotkey" in settings.json (default Alt+3) starts a region screenshot directly.
+          "title": "Screenshot",
+          "icon": "\uE722",
+          "description": "Capture, mark up, share",
+          "items": [
+            { "title": "Region", "actionId": "capture.region" },
+            { "title": "Window", "actionId": "capture.window" },
+            { "title": "Screen", "actionId": "capture.screen" },
+            // "scope": "monitor" (default) captures the monitor under the cursor; "all" captures every monitor.
+            { "title": "All screens", "icon": "\uE7F4", "actionId": "capture.screen", "args": { "scope": "all" } },
+            // Click any pixel to copy its color; "format": "hex" (default), "rgb" or "hsl".
+            { "title": "Pick color", "subtitle": "#hex", "actionId": "capture.color" }
+          ]
+        },
+        {
+          // Acts on the window you were in when you opened the ring.
+          "title": "Windows",
           "icon": "\uE737",
+          "description": "Arrange the window you are in",
           "items": [
             { "title": "Left half", "icon": "\uE76B", "actionId": "window.snap", "args": { "position": "left" } },
             { "title": "Right half", "icon": "\uE76C", "actionId": "window.snap", "args": { "position": "right" } },
-            { "title": "Center 70%", "icon": "\uE740", "actionId": "window.snap", "args": { "position": "center" } },
-            { "title": "Next monitor", "icon": "\uE7F4", "actionId": "window.nextMonitor" },
-            { "title": "On top", "actionId": "window.topmost" },
             { "title": "Maximize", "actionId": "window.maximize" },
+            { "title": "On top", "actionId": "window.topmost" },
+            { "title": "Next monitor", "icon": "\uE7F4", "actionId": "window.nextMonitor" },
             { "title": "Minimize others", "actionId": "window.minimizeOthers" },
-            {
-              "title": "Top / bottom",
-              "icon": "\uE74A",
-              "items": [
-                { "title": "Top half", "icon": "\uE70E", "actionId": "window.snap", "args": { "position": "top" } },
-                { "title": "Bottom half", "icon": "\uE70D", "actionId": "window.snap", "args": { "position": "bottom" } }
-              ]
-            }
+            { "title": "Top half", "icon": "\uE70E", "actionId": "window.snap", "args": { "position": "top" } },
+            { "title": "Bottom half", "icon": "\uE70D", "actionId": "window.snap", "args": { "position": "bottom" } }
           ]
         },
-        { "title": "Paste greeting", "icon": "\uE77F", "actionId": "snippet.paste", "args": { "text": "Hello from HaloDesk!" } },
         {
-          // Focus Dial: while a session runs, the ring's center shows the time left. Lengths: "focusMinutes"/"breakMinutes"
+          // While a session runs, the ring's center shows the time left. Lengths: "focusMinutes"/"breakMinutes"
           // in settings.json, or "minutes" on a slice. Pause and Stop are greyed out when nothing is running.
           "title": "Focus",
           "icon": "\uE916",
+          "description": "Work without distraction, then take a break",
           "items": [
             { "actionId": "focus.start" },
             // No title or icon: the slice shows "Pause" or "Resume" as appropriate.
@@ -58,33 +68,41 @@
           ]
         },
         {
-          // A nested ring: pick it, then pick one of its slices. Backspace goes back.
-          "title": "Snippets",
-          "icon": "\uE8A4",
+          // Texts pasted where the cursor is. Change them to your own words in Settings, Rings.
+          "title": "Replies",
+          "icon": "\uE8BD",
+          "description": "Texts you type every day",
           "items": [
-            { "title": "Thanks!", "icon": "\uE8E1", "actionId": "snippet.paste", "args": { "text": "Thanks!" } },
-            { "title": "On it", "icon": "\uE916", "actionId": "snippet.paste", "args": { "text": "On it, I will update you shortly." } },
-            { "title": "LGTM", "icon": "\uE73E", "actionId": "snippet.paste", "args": { "text": "LGTM, approved." } },
-            { "title": "Copy signature", "icon": "\uE8C8", "actionId": "snippet.copy", "args": { "text": "Best regards,\r\n" } }
+            { "title": "On it", "icon": "\uE73E", "actionId": "snippet.paste", "args": { "text": "Thanks, I am on it. You will have an update by end of day." } },
+            { "title": "Follow up", "icon": "\uE8AB", "actionId": "snippet.paste", "args": { "text": "Hi, just following up on my last message. Is there anything you need from me?" } },
+            { "title": "Thank you", "icon": "\uE8E1", "actionId": "snippet.paste", "args": { "text": "Thank you, that helps a lot." } },
+            { "title": "Meeting notes", "icon": "\uE70F", "actionId": "snippet.paste", "args": { "text": "Meeting notes\r\n\r\nDecisions:\r\n\r\nActions:\r\n\r\nNext meeting:" } },
+            { "title": "Sign off", "icon": "\uE715", "actionId": "snippet.paste", "args": { "text": "Best regards," } }
           ]
         },
-        { "title": "Downloads", "icon": "\uE896", "actionId": "launch.path", "args": { "path": "%USERPROFILE%\\Downloads" } },
+        { "title": "Clean paste", "subtitle": "no formatting", "description": "Paste without fonts and colors", "actionId": "clipboard.plainText" },
         {
-          // Screenshots open in the annotation editor (right-click there for its tool ring).
-          // "captureHotkey" in settings.json (default Alt+3) starts a region screenshot directly.
-          "title": "Snap",
-          "icon": "\uE722",
+          // A nested ring: pick it, then pick one of its slices. Backspace goes back.
+          "title": "Folders",
+          "icon": "\uE8B7",
           "items": [
-            { "title": "Region", "actionId": "capture.region" },
-            { "title": "Window", "actionId": "capture.window" },
-            { "title": "Screen", "actionId": "capture.screen" },
-            // "scope": "monitor" (default) captures the monitor under the cursor; "all" captures every monitor.
-            { "title": "All screens", "icon": "\uE7F4", "actionId": "capture.screen", "args": { "scope": "all" } },
-            // Drag over text (an image, a video, an error dialog) and it is copied, read by the OCR built into Windows.
-            // "language": "ar" or "en-US" picks the OCR language (it must be installed in Windows); "output": "view" also shows it.
-            { "title": "Text", "subtitle": "copy text", "actionId": "capture.text" },
-            // Click any pixel to copy its color; "format": "hex" (default), "rgb" or "hsl".
-            { "title": "Color", "subtitle": "#hex", "actionId": "capture.color" }
+            { "title": "Downloads", "icon": "\uE896", "actionId": "launch.path", "args": { "path": "%USERPROFILE%\\Downloads" } },
+            { "title": "Documents", "icon": "\uE8A5", "actionId": "launch.path", "args": { "path": "%USERPROFILE%\\Documents" } },
+            { "title": "Pictures", "icon": "\uEB9F", "actionId": "launch.path", "args": { "path": "%USERPROFILE%\\Pictures" } }
+          ]
+        },
+        {
+          // Each reads what you copied last and pastes the result.
+          "title": "Data tools",
+          "icon": "\uE943",
+          "description": "JSON, SQL and tokens",
+          "items": [
+            { "title": "Format JSON", "actionId": "clipboard.formatJson" },
+            { "title": "Format SQL", "actionId": "clipboard.formatSql" },
+            { "title": "IN list", "actionId": "clipboard.sqlInList" },
+            { "title": "Decode JWT", "actionId": "clipboard.jwtDecode", "args": { "output": "view" } },
+            { "title": "New GUID", "actionId": "clipboard.newGuid" },
+            { "title": "Unix time", "actionId": "clipboard.unixTime" }
           ]
         }
       ]
@@ -362,10 +380,13 @@
       "priority": 5,
       "match": { "processes": [ "chrome", "msedge", "firefox", "brave", "opera", "vivaldi" ] },
       "items": [
-        { "title": "Paste email", "icon": "\uE715", "actionId": "snippet.paste", "args": { "text": "you@example.com" } },
-        { "title": "GitHub", "icon": "\uE943", "actionId": "launch.url", "args": { "url": "https://github.com" } },
-        { "title": "Microsoft Learn", "icon": "\uE774", "actionId": "launch.url", "args": { "url": "https://learn.microsoft.com" } },
-        { "title": "Paste greeting", "icon": "\uE77F", "actionId": "snippet.paste", "args": { "text": "Hello from HaloDesk!" } },
+        { "title": "Copy text", "subtitle": "from screen", "description": "Read text from any picture or video", "actionId": "capture.text" },
+        { "title": "Screenshot", "subtitle": "region", "actionId": "capture.region" },
+        { "title": "Clean paste", "subtitle": "no formatting", "description": "Paste without fonts and colors", "actionId": "clipboard.plainText" },
+        { "title": "Pick color", "subtitle": "#hex", "actionId": "capture.color" },
+        { "title": "Left half", "icon": "\uE76B", "actionId": "window.snap", "args": { "position": "left" } },
+        { "title": "Right half", "icon": "\uE76C", "actionId": "window.snap", "args": { "position": "right" } },
+        { "title": "Downloads", "icon": "\uE896", "actionId": "launch.path", "args": { "path": "%USERPROFILE%\\Downloads" } },
         // Shows the selected part of the page (as rendered HTML) or selected JSON/XML in the viewer.
         { "title": "View selection", "actionId": "view.content", "args": { "source": "selection" } }
       ]

@@ -16,7 +16,7 @@ public sealed class LaunchUrlAction : IRadialAction
     public string Id => "launch.url";
 
     /// <inheritdoc />
-    public string Title => "Open URL";
+    public string Title => "Open website";
 
     /// <inheritdoc />
     public string Icon => "\uE774";

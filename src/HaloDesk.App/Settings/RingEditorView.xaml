@@ -7,6 +7,9 @@
   <UserControl.Resources>
     <local:SliceTitleConverter x:Key="SliceTitle" />
     <local:SliceIconConverter x:Key="SliceIcon" />
+    <local:RingWordConverter x:Key="RingName" Kind="Ring" />
+    <local:RingWordConverter x:Key="AppName" Kind="App" />
+    <local:HasTextConverter x:Key="HasText" />
     <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
     <FontFamily x:Key="Glyphs">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
     <Style x:Key="Header" TargetType="TextBlock">
@@ -29,7 +32,7 @@
     <DataTemplate x:Key="Chip">
       <Border Background="{DynamicResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="12" Padding="10,2,4,2" Margin="0,0,6,6">
         <StackPanel Orientation="Horizontal">
-          <TextBlock Text="{Binding}" VerticalAlignment="Center" />
+          <TextBlock Text="{Binding Converter={StaticResource AppName}}" ToolTip="{Binding}" VerticalAlignment="Center" />
           <Button Content="&#xE711;" FontFamily="{StaticResource Glyphs}" FontSize="9" Padding="4,2" MinHeight="0" Margin="4,0,0,0"
                   Background="Transparent" BorderThickness="0" Cursor="Hand" ToolTip="Remove"
                   Command="{Binding Tag, RelativeSource={RelativeSource AncestorType=ItemsControl}}" CommandParameter="{Binding}" />
@@ -61,16 +64,56 @@
             </MultiBinding>
           </TextBlock.Text>
         </TextBlock>
-        <TextBlock Margin="8,0,0,0" Foreground="{DynamicResource TextFillColorSecondaryBrush}" VerticalAlignment="Center" Text="{Binding ActionId}" />
+        <TextBlock Margin="8,0,0,0" FontFamily="{StaticResource Glyphs}" FontSize="13" VerticalAlignment="Center" Text="&#xE7BA;" ToolTip="{Binding Problem}"
+                   Foreground="{DynamicResource SystemFillColorCautionBrush}" Visibility="{Binding Problem, Converter={StaticResource HasText}}" AutomationProperties.Name="{Binding Problem}" />
       </StackPanel>
     </DataTemplate>
+    <Style x:Key="Quiet" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+      <Style.Triggers>
+        <Trigger Property="Text" Value="">
+          <Setter Property="Visibility" Value="Collapsed" />
+        </Trigger>
+      </Style.Triggers>
+    </Style>
+    <!-- One template per kind of setting. -->
+    <DataTemplate x:Key="LeaveField" DataType="{x:Type editing:FieldDraft}">
+      <TextBox Text="{Binding Value, UpdateSourceTrigger=LostFocus}" AutomationProperties.Name="{Binding Field.Label}" />
+    </DataTemplate>
+    <DataTemplate x:Key="LongTextField" DataType="{x:Type editing:FieldDraft}">
+      <TextBox AcceptsReturn="True" TextWrapping="Wrap" MinHeight="64" MaxHeight="150" VerticalContentAlignment="Top" VerticalScrollBarVisibility="Auto"
+               Text="{Binding Value, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="{Binding Field.Label}" />
+    </DataTemplate>
+    <DataTemplate x:Key="LinesField" DataType="{x:Type editing:FieldDraft}">
+      <TextBox AcceptsReturn="True" MinHeight="48" MaxHeight="110" VerticalContentAlignment="Top" VerticalScrollBarVisibility="Auto"
+               Text="{Binding Value, UpdateSourceTrigger=LostFocus}" AutomationProperties.Name="{Binding Field.Label}" />
+    </DataTemplate>
+    <DataTemplate x:Key="ChoiceField" DataType="{x:Type editing:FieldDraft}">
+      <ComboBox DisplayMemberPath="Label" MaxDropDownHeight="360" MinWidth="280" HorizontalAlignment="Left" ItemsSource="{Binding Choices}" SelectedValuePath="Value" SelectedValue="{Binding Value}" AutomationProperties.Name="{Binding Field.Label}" />
+    </DataTemplate>
+    <DataTemplate x:Key="AppField" DataType="{x:Type editing:FieldDraft}">
+      <DockPanel>
+        <Button DockPanel.Dock="Right" Margin="6,0,0,0" Content="Not in the list…" Click="OnBrowseApp" />
+        <ComboBox DisplayMemberPath="Label" MaxDropDownHeight="360" ItemsSource="{Binding Choices}" SelectedValuePath="Value" SelectedValue="{Binding Value}" ToolTip="{Binding Value}" AutomationProperties.Name="{Binding Field.Label}" />
+      </DockPanel>
+    </DataTemplate>
+    <DataTemplate x:Key="PathField" DataType="{x:Type editing:FieldDraft}">
+      <DockPanel>
+        <Button DockPanel.Dock="Right" Margin="6,0,0,0" Content="Folder…" Click="OnBrowseFolder" />
+        <Button DockPanel.Dock="Right" Margin="6,0,0,0" Content="File…" Click="OnBrowseFile" />
+        <ComboBox DisplayMemberPath="Label" MaxDropDownHeight="360" ItemsSource="{Binding Choices}" SelectedValuePath="Value" SelectedValue="{Binding Value}" ToolTip="{Binding Value}" AutomationProperties.Name="{Binding Field.Label}" />
+      </DockPanel>
+    </DataTemplate>
+    <local:FieldTemplateSelector x:Key="FieldTemplates" Leave="{StaticResource LeaveField}" LongText="{StaticResource LongTextField}"
+                                 Lines="{StaticResource LinesField}" Choice="{StaticResource ChoiceField}" App="{StaticResource AppField}" Path="{StaticResource PathField}" />
   </UserControl.Resources>
 
   <Grid Margin="12">
     <Grid.ColumnDefinitions>
-      <ColumnDefinition Width="210" />
+      <ColumnDefinition Width="200" />
       <ColumnDefinition Width="*" />
-      <ColumnDefinition Width="250" />
+      <ColumnDefinition Width="280" />
     </Grid.ColumnDefinitions>
     <Grid.RowDefinitions>
       <RowDefinition Height="Auto" />
@@ -98,153 +141,175 @@
         <Button Margin="0,0,4,0" Content="Export ring…" Click="OnExportRing" />
         <Button Content="Export all…" Click="OnExportAll" />
       </UniformGrid>
-      <ListBox ItemsSource="{Binding Draft.Rings}" SelectedItem="{Binding SelectedRing}">
+      <ListBox AutomationProperties.Name="Rings" ScrollViewer.HorizontalScrollBarVisibility="Disabled" ItemsSource="{Binding Draft.Rings}" SelectedItem="{Binding SelectedRing}">
         <ListBox.ItemTemplate>
           <DataTemplate DataType="{x:Type editing:RingDraft}">
             <StackPanel Margin="2,3">
-              <TextBlock Text="{Binding Name}" FontWeight="SemiBold" />
-              <TextBlock Foreground="{DynamicResource TextFillColorSecondaryBrush}" FontSize="11" TextTrimming="CharacterEllipsis">
-                <Run Text="{Binding Slices.Count, Mode=OneWay}" /><Run Text=" slices" />
-              </TextBlock>
+              <TextBlock Text="{Binding Name, Converter={StaticResource RingName}}" FontWeight="SemiBold" />
+              <TextBlock Foreground="{DynamicResource TextFillColorSecondaryBrush}" FontSize="11" TextTrimming="CharacterEllipsis" Text="{Binding Opens}" />
             </StackPanel>
           </DataTemplate>
         </ListBox.ItemTemplate>
       </ListBox>
     </DockPanel>
 
-    <!-- Editor -->
+    <!-- Editor: the ring first, then what the chosen slice does. When the ring opens is folded away. -->
     <ScrollViewer Grid.Row="1" Grid.Column="1" VerticalScrollBarVisibility="Auto" IsEnabled="{Binding HasRing}">
-      <StackPanel Margin="4,0,12,0" DataContext="{Binding}">
-        <Grid>
-          <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="Auto" />
-            <ColumnDefinition Width="*" />
-            <ColumnDefinition Width="Auto" />
-            <ColumnDefinition Width="70" />
-          </Grid.ColumnDefinitions>
-          <TextBlock VerticalAlignment="Center" Margin="0,0,8,0" Text="Name" />
-          <TextBox Grid.Column="1" Text="{Binding SelectedRing.Name, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding CanRenameOrDelete}" />
-          <TextBlock Grid.Column="2" VerticalAlignment="Center" Margin="12,0,8,0" Text="Priority" />
-          <TextBox Grid.Column="3" Text="{Binding SelectedRing.Priority, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding CanEditMatch}" ToolTip="When several rings match, the highest priority wins." />
-        </Grid>
-        <TextBlock Style="{StaticResource Error}" Margin="0,4,0,0" Text="{Binding SelectedRing.NameError}" />
-
-        <StackPanel IsEnabled="{Binding CanEditMatch}">
-          <TextBlock Style="{StaticResource Header}" Text="Show in these apps (process names)" />
-          <ItemsControl ItemsSource="{Binding SelectedRing.Processes}" ItemTemplate="{StaticResource Chip}" ItemsPanel="{StaticResource Wrap}" Tag="{Binding RemoveProcessCommand}" />
-          <StackPanel Orientation="Horizontal">
-            <TextBox Width="180" Text="{Binding NewProcess, UpdateSourceTrigger=PropertyChanged}" ToolTip="For example chrome, Code, devenv (without .exe)">
-              <TextBox.InputBindings>
-                <KeyBinding Key="Enter" Command="{Binding AddProcessCommand}" />
-              </TextBox.InputBindings>
-            </TextBox>
-            <Button Margin="6,0,0,0" Content="Add" Command="{Binding AddProcessCommand}" />
+      <StackPanel Margin="4,0,12,0">
+        <TextBlock FontSize="16" FontWeight="SemiBold" Text="{Binding SelectedRing.Name, Converter={StaticResource RingName}}" />
+        <TextBlock Style="{StaticResource Quiet}" Margin="0,2,0,0" Text="{Binding BuiltInNote, TargetNullValue=''}" />
+        <Expander Margin="0,8,0,0" Header="Name, and when this ring opens" IsExpanded="{Binding IsMatchOpen}" Visibility="{Binding CanEditMatch, Converter={StaticResource BoolToVisibility}}">
+          <StackPanel Margin="0,4,0,0">
+            <DockPanel>
+              <TextBlock Width="60" VerticalAlignment="Center" Text="Name" />
+              <TextBox Text="{Binding SelectedRing.Name, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Ring name" />
+            </DockPanel>
+            <TextBlock Style="{StaticResource Error}" Margin="0,4,0,0" Text="{Binding SelectedRing.NameError}" />
+            <TextBlock Style="{StaticResource Header}" Text="Open it when I am in one of these apps" />
+            <ItemsControl ItemsSource="{Binding SelectedRing.Processes}" ItemTemplate="{StaticResource Chip}" ItemsPanel="{StaticResource Wrap}" Tag="{Binding RemoveProcessCommand}" />
+            <Grid Width="320" HorizontalAlignment="Left">
+              <ComboBox DisplayMemberPath="Label" MaxDropDownHeight="360" ItemsSource="{Binding RingApps}" DropDownOpened="OnRingAppsOpened" DropDownClosed="OnRingAppChosen" AutomationProperties.Name="Add an app" />
+              <TextBlock Margin="12,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False" Text="Add an app" />
+            </Grid>
+            <TextBlock Style="{StaticResource Header}" Text="Or when I selected only these files" />
+            <ItemsControl ItemsSource="{Binding SelectedRing.Extensions}" ItemTemplate="{StaticResource Chip}" ItemsPanel="{StaticResource Wrap}" Tag="{Binding RemoveExtensionCommand}" />
+            <Grid Width="320" HorizontalAlignment="Left">
+              <ComboBox DisplayMemberPath="Label" MaxDropDownHeight="360" ItemsSource="{Binding FileChoices}" DropDownClosed="OnFileKindChosen" AutomationProperties.Name="Add files" />
+              <TextBlock Margin="12,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False" Text="Add files" />
+            </Grid>
+            <CheckBox Margin="0,8,0,0" Content="One such file is enough, even when I selected other files too" IsChecked="{Binding SelectedRing.AllowMixedSelection}" />
+            <TextBlock Style="{StaticResource Header}" Text="If another ring fits too, open" />
+            <ComboBox Width="320" HorizontalAlignment="Left" ItemsSource="{Binding Priorities}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding SelectedRing.Priority}" AutomationProperties.Name="If another ring fits too, open" />
           </StackPanel>
-          <TextBlock Style="{StaticResource Header}" Text="Show for these selected files (extensions)" />
-          <ItemsControl ItemsSource="{Binding SelectedRing.Extensions}" ItemTemplate="{StaticResource Chip}" ItemsPanel="{StaticResource Wrap}" Tag="{Binding RemoveExtensionCommand}" />
-          <StackPanel Orientation="Horizontal">
-            <TextBox Width="180" Text="{Binding NewExtension, UpdateSourceTrigger=PropertyChanged}" ToolTip="For example .png">
-              <TextBox.InputBindings>
-                <KeyBinding Key="Enter" Command="{Binding AddExtensionCommand}" />
-              </TextBox.InputBindings>
-            </TextBox>
-            <Button Margin="6,0,0,0" Content="Add" Command="{Binding AddExtensionCommand}" />
-          </StackPanel>
-          <CheckBox Margin="0,8,0,0" Content="Use for mixed selections (one matching file is enough)" IsChecked="{Binding SelectedRing.AllowMixedSelection}" />
-        </StackPanel>
-        <TextBlock Margin="0,6,0,0" Foreground="{DynamicResource TextFillColorSecondaryBrush}" TextWrapping="Wrap"
-                   Text="HaloDesk finds this ring by its name, so it cannot be renamed or deleted and needs no match rule."
-                   Visibility="{Binding SelectedRing.IsBuiltIn, Converter={StaticResource BoolToVisibility}, FallbackValue=Collapsed}" />
+        </Expander>
 
         <!-- Level -->
-        <DockPanel Margin="0,14,0,4">
-          <Button DockPanel.Dock="Left" Margin="0,0,8,0" Content="&#xE72B; Up" Command="{Binding GoUpCommand}" Visibility="{Binding IsNested, Converter={StaticResource BoolToVisibility}}" />
+        <DockPanel Margin="0,8,0,4" Visibility="{Binding IsNested, Converter={StaticResource BoolToVisibility}}">
+          <Button DockPanel.Dock="Left" Margin="0,0,8,0" Content="Back" Command="{Binding GoUpCommand}" />
           <TextBlock VerticalAlignment="Center" FontWeight="SemiBold" Text="{Binding Breadcrumb}" />
         </DockPanel>
-        <Grid>
+        <Grid Margin="0,4,0,0">
           <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="320" />
+            <ColumnDefinition Width="290" />
             <ColumnDefinition Width="*" />
           </Grid.ColumnDefinitions>
-          <local:RingPreview x:Name="Preview" Width="310" Height="310" HorizontalAlignment="Left"
+          <local:RingPreview x:Name="Preview" Width="280" Height="280" HorizontalAlignment="Left"
                              Slices="{Binding Level}" SelectedSlice="{Binding SelectedSlice}"
                              ActionDropped="OnPreviewActionDropped" SliceMoved="OnPreviewSliceMoved" />
           <DockPanel Grid.Column="1">
-            <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,6,0,0">
-              <Button Content="&#xE70E;" FontFamily="{StaticResource Glyphs}" ToolTip="Move up (counter-clockwise)" Command="{Binding MoveSliceUpCommand}" />
-              <Button Margin="4,0,0,0" Content="&#xE70D;" FontFamily="{StaticResource Glyphs}" ToolTip="Move down (clockwise)" Command="{Binding MoveSliceDownCommand}" />
+            <WrapPanel DockPanel.Dock="Bottom" Margin="0,6,0,0">
+              <Button Content="&#xE70E;" FontFamily="{StaticResource Glyphs}" ToolTip="Move up" AutomationProperties.Name="Move up" Command="{Binding MoveSliceUpCommand}" />
+              <Button Margin="4,0,0,0" Content="&#xE70D;" FontFamily="{StaticResource Glyphs}" ToolTip="Move down" AutomationProperties.Name="Move down" Command="{Binding MoveSliceDownCommand}" />
               <Button Margin="4,0,0,0" Content="Remove" Command="{Binding RemoveSliceCommand}" />
-              <Button Margin="4,0,0,0" Content="Add submenu" Command="{Binding AddSubmenuCommand}" />
-            </StackPanel>
-            <ListBox x:Name="SliceList" ItemsSource="{Binding Level}" SelectedItem="{Binding SelectedSlice}" ItemTemplate="{StaticResource SliceRow}"
+              <Button Margin="4,0,0,0" Content="Add submenu" ToolTip="A slice that opens a smaller ring" Command="{Binding AddSubmenuCommand}" />
+            </WrapPanel>
+            <ListBox x:Name="SliceList" MinHeight="150" ItemsSource="{Binding Level}" SelectedItem="{Binding SelectedSlice}" ItemTemplate="{StaticResource SliceRow}" AutomationProperties.Name="Slices"
                      AllowDrop="True" Drop="OnSliceListDrop" DragOver="OnSliceListDragOver" />
           </DockPanel>
         </Grid>
         <TextBlock Style="{StaticResource Error}" Margin="0,6,0,0" Text="{Binding LevelMessage}" />
 
-        <!-- Slice details -->
-        <Border Margin="0,10,0,0" BorderBrush="{DynamicResource DividerStrokeColorDefaultBrush}" BorderThickness="1" Padding="10" Visibility="{Binding HasSlice, Converter={StaticResource BoolToVisibility}}">
-          <StackPanel DataContext="{Binding SelectedSlice}">
-            <Grid>
-              <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="90" />
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="Auto" />
-              </Grid.ColumnDefinitions>
-              <Grid.RowDefinitions>
-                <RowDefinition Height="32" />
-                <RowDefinition Height="32" />
-                <RowDefinition Height="32" />
-                <RowDefinition Height="32" />
-                <RowDefinition Height="32" />
-              </Grid.RowDefinitions>
-              <TextBlock VerticalAlignment="Center" Text="Kind" />
-              <TextBlock Grid.Column="1" VerticalAlignment="Center" Text="{Binding Kind}" FontWeight="SemiBold" />
-              <TextBlock Grid.Row="1" VerticalAlignment="Center" Text="Title" />
-              <TextBox Grid.Row="1" Grid.Column="1" Margin="0,2" Text="{Binding Title, UpdateSourceTrigger=PropertyChanged}" ToolTip="Empty: the action's own title." />
-              <TextBlock Grid.Row="2" VerticalAlignment="Center" Text="Icon" />
-              <TextBox Grid.Row="2" Grid.Column="1" Margin="0,2" FontFamily="{StaticResource Glyphs}" Text="{Binding Icon, UpdateSourceTrigger=PropertyChanged}"
-                       ToolTip="A Segoe Fluent Icons glyph (paste it, or leave empty for the action's own icon)." />
-              <TextBlock Grid.Row="2" Grid.Column="2" Margin="8,0,0,0" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorSecondaryBrush}" FontFamily="Consolas" Text="{Binding Icon, Converter={x:Static local:GlyphCodeConverter.Instance}}" />
-              <TextBlock Grid.Row="3" VerticalAlignment="Center" Text="Subtitle" />
-              <TextBox Grid.Row="3" Grid.Column="1" Margin="0,2" Text="{Binding Subtitle, UpdateSourceTrigger=PropertyChanged}" ToolTip="A small second line under the title, e.g. 70% or 720p." />
-              <TextBlock Grid.Row="4" VerticalAlignment="Center" Text="Hint" />
-              <TextBox Grid.Row="4" Grid.Column="1" Margin="0,2" Text="{Binding Description, UpdateSourceTrigger=PropertyChanged}" ToolTip="Shown in the ring's center while the slice is aimed at." />
-            </Grid>
-            <StackPanel Visibility="{Binding Kind, Converter={x:Static local:KindVisibilityConverter.Action}}">
-              <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
-                <TextBlock Width="90" VerticalAlignment="Center" Text="Action" />
-                <TextBlock VerticalAlignment="Center" FontFamily="Consolas" Text="{Binding ActionId}" />
-                <TextBlock Margin="10,0,0,0" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="(drop another action from the palette to change it)" />
+        <TextBlock Style="{StaticResource Quiet}" Margin="0,8,0,0" Text="{Binding NextStep}" />
+
+        <!-- What the chosen slice does -->
+        <Border x:Name="SliceDetails" SizeChanged="OnSliceDetailsSizeChanged" Margin="0,10,0,8" BorderBrush="{DynamicResource DividerStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="6" Padding="12,10" Visibility="{Binding HasSlice, Converter={StaticResource BoolToVisibility}}">
+          <StackPanel>
+            <TextBlock FontSize="14" FontWeight="SemiBold" TextWrapping="Wrap" Text="{Binding SliceDescription}" />
+            <TextBlock Style="{StaticResource Quiet}" Margin="0,4,0,0" Text="{Binding Guide.When}" />
+            <Border Margin="0,10,0,0" Padding="12,8" CornerRadius="6" Background="{DynamicResource CardBackgroundFillColorDefaultBrush}">
+              <StackPanel>
+                <TextBlock FontWeight="SemiBold" Text="How to use it" />
+                <ItemsControl Margin="0,4,0,0" Focusable="False" ItemsSource="{Binding GuideSteps}">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate DataType="{x:Type local:GuideStep}">
+                      <DockPanel Margin="0,2">
+                        <TextBlock Width="22" Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" FontWeight="SemiBold" Text="{Binding Number, StringFormat={}{0}.}" />
+                        <TextBlock TextWrapping="Wrap" Text="{Binding Text}" />
+                      </DockPanel>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <Grid Margin="0,8,0,2" Visibility="{Binding HasExample, Converter={StaticResource BoolToVisibility}}">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <StackPanel>
+                    <TextBlock FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="Before" />
+                    <TextBlock TextWrapping="Wrap" Text="{Binding Guide.Before, TargetNullValue=''}" />
+                  </StackPanel>
+                  <TextBlock Grid.Column="1" Margin="14,0" VerticalAlignment="Center" FontFamily="{StaticResource Glyphs}" Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" Text="&#xE72A;" />
+                  <StackPanel Grid.Column="2">
+                    <TextBlock FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="After" />
+                    <TextBlock TextWrapping="Wrap" Text="{Binding Guide.After}" />
+                  </StackPanel>
+                </Grid>
               </StackPanel>
-              <TextBlock Style="{StaticResource Header}" Text="Arguments" />
-              <ItemsControl ItemsSource="{Binding Args}">
+            </Border>
+            <TextBlock Style="{StaticResource Quiet}" Margin="0,12,0,0" FontWeight="SemiBold" Text="{Binding FieldsNote}" />
+            <ItemsControl Margin="0,4,0,0" ItemsSource="{Binding Fields}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate DataType="{x:Type editing:FieldDraft}">
+                  <Grid Margin="0,6,0,0">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="150" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Margin="0,7,10,0" VerticalAlignment="Top" TextWrapping="Wrap" Text="{Binding Field.Label}" />
+                    <StackPanel Grid.Column="1">
+                      <ContentControl Content="{Binding}" ContentTemplateSelector="{StaticResource FieldTemplates}" Focusable="False" />
+                      <TextBlock Margin="0,3,0,0" TextWrapping="Wrap" Foreground="{DynamicResource SystemFillColorCautionBrush}" Text="{Binding Problem}" Visibility="{Binding Problem, Converter={StaticResource HasText}}" />
+                      <TextBlock Margin="0,3,0,0" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding Field.Hint}" Visibility="{Binding Field.Hint, Converter={StaticResource HasText}}" />
+                    </StackPanel>
+                  </Grid>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <Button Margin="0,8,0,0" HorizontalAlignment="Left" Content="Open this submenu" Command="{Binding OpenSubmenuCommand}" Visibility="{Binding SelectedSlice.Kind, Converter={x:Static local:KindVisibilityConverter.Submenu}, FallbackValue=Collapsed}" />
+            <Border Height="1" Margin="0,12,0,2" Background="{DynamicResource DividerStrokeColorDefaultBrush}" />
+            <StackPanel DataContext="{Binding SelectedSlice}">
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="150" />
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock VerticalAlignment="Center" Text="Name on the ring" />
+                <TextBox Grid.Column="1" Margin="0,4" Text="{Binding Title, UpdateSourceTrigger=PropertyChanged}" ToolTip="Leave it empty to use the usual name" AutomationProperties.Name="Name on the ring" />
+                <Button Grid.Column="2" Margin="6,4,0,4" Click="OnPickIcon" ToolTip="Choose an icon" AutomationProperties.Name="Choose an icon">
+                  <StackPanel Orientation="Horizontal">
+                    <TextBlock FontFamily="{StaticResource Glyphs}" FontSize="16" VerticalAlignment="Center">
+                      <TextBlock.Text>
+                        <MultiBinding Converter="{StaticResource SliceIcon}">
+                          <Binding Path="Icon" />
+                          <Binding Path="ActionId" />
+                          <Binding Path="Kind" />
+                        </MultiBinding>
+                      </TextBlock.Text>
+                    </TextBlock>
+                    <TextBlock Margin="8,0,0,0" VerticalAlignment="Center" Text="Icon ▾" />
+                  </StackPanel>
+                </Button>
+              </Grid>
+              <DockPanel Margin="0,2,0,0">
+                <TextBlock Width="150" VerticalAlignment="Center" Text="Help text" />
+                <TextBox Text="{Binding Description, UpdateSourceTrigger=PropertyChanged}" ToolTip="Shown in the middle of the ring while you point at the slice" AutomationProperties.Name="Help text" />
+              </DockPanel>
+              <TextBlock Margin="150,3,0,0" FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="Shown in the middle of the ring while you point at the slice." TextWrapping="Wrap" />
+              <!-- Only for files edited by hand: what the editor has no question for is kept, and can be removed. -->
+              <ItemsControl Focusable="False" ItemsSource="{Binding DataContext.OtherArgs, RelativeSource={RelativeSource AncestorType=UserControl}}">
                 <ItemsControl.ItemTemplate>
                   <DataTemplate DataType="{x:Type editing:ArgDraft}">
-                    <Grid Margin="0,0,0,4">
-                      <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="150" />
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="Auto" />
-                      </Grid.ColumnDefinitions>
-                      <TextBox FontFamily="Consolas" Text="{Binding Key, UpdateSourceTrigger=PropertyChanged}" ToolTip="Argument name, e.g. path, arg1, url" />
-                      <TextBox Grid.Column="1" Margin="6,0,0,0" FontFamily="Consolas" Text="{Binding Value, UpdateSourceTrigger=PropertyChanged}" />
-                      <Button Grid.Column="2" Margin="6,0,0,0" Content="&#xE711;" FontFamily="{StaticResource Glyphs}" FontSize="10" ToolTip="Remove"
-                              Command="{Binding DataContext.RemoveArgCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}" />
-                    </Grid>
+                    <DockPanel Margin="0,6,0,0">
+                      <TextBlock Width="150" VerticalAlignment="Center" Text="{Binding Key, StringFormat={}{0} (from rings.json)}" TextWrapping="Wrap" />
+                      <Button DockPanel.Dock="Right" Margin="6,0,0,0" Content="Remove" Command="{Binding DataContext.RemoveArgCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}" />
+                      <TextBox Text="{Binding Value, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="{Binding Key}" />
+                    </DockPanel>
                   </DataTemplate>
                 </ItemsControl.ItemTemplate>
               </ItemsControl>
-              <Button HorizontalAlignment="Left" Content="Add argument" Command="{Binding DataContext.AddArgCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" />
             </StackPanel>
-            <StackPanel Visibility="{Binding Kind, Converter={x:Static local:KindVisibilityConverter.Submenu}}" Margin="0,8,0,0">
-              <TextBlock Foreground="{DynamicResource TextFillColorSecondaryBrush}" TextWrapping="Wrap">
-                <Run Text="A nested ring with " /><Run Text="{Binding Children.Count, Mode=OneWay}" /><Run Text=" slices." />
-              </TextBlock>
-              <Button Margin="0,6,0,0" HorizontalAlignment="Left" Content="Open submenu" Command="{Binding DataContext.OpenSubmenuCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" />
-            </StackPanel>
-            <TextBlock Visibility="{Binding Kind, Converter={x:Static local:KindVisibilityConverter.Provider}}" Margin="0,8,0,0" Foreground="{DynamicResource TextFillColorSecondaryBrush}" TextWrapping="Wrap"
-                       Text="Filled with your recent clipboard items when the ring opens. Its count argument sets how many slots it takes." />
           </StackPanel>
         </Border>
       </StackPanel>
@@ -252,12 +317,26 @@
 
     <!-- Palette -->
     <DockPanel Grid.Row="1" Grid.Column="2">
-      <TextBlock DockPanel.Dock="Top" Style="{StaticResource Header}" Margin="0,0,0,4" Text="Actions" />
-      <TextBlock DockPanel.Dock="Top" Foreground="{DynamicResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" Margin="0,0,0,6" Text="Every action HaloDesk has. Drag one onto a slice to replace it, or into the middle to add it. Double-click adds it." />
-      <TextBox DockPanel.Dock="Top" Margin="0,0,0,6" Text="{Binding PaletteFilter, UpdateSourceTrigger=PropertyChanged}" ToolTip="Search actions" />
+      <TextBlock DockPanel.Dock="Top" Style="{StaticResource Header}" Margin="0,0,0,4" Text="What a slice can do" />
+      <TextBlock DockPanel.Dock="Top" Foreground="{DynamicResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" Margin="0,0,0,6" Text="Press + to add one to the ring, or drag it onto a slice to replace that slice." />
+      <Grid DockPanel.Dock="Top" Margin="0,0,0,6">
+        <TextBox Text="{Binding PaletteFilter, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Search" />
+        <TextBlock Margin="12,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="Search, for example PDF">
+          <TextBlock.Style>
+            <Style TargetType="TextBlock">
+              <Setter Property="Visibility" Value="Collapsed" />
+              <Style.Triggers>
+                <DataTrigger Binding="{Binding PaletteFilter}" Value="">
+                  <Setter Property="Visibility" Value="Visible" />
+                </DataTrigger>
+              </Style.Triggers>
+            </Style>
+          </TextBlock.Style>
+        </TextBlock>
+      </Grid>
       <TextBlock DockPanel.Dock="Top" Margin="0,0,0,4" FontWeight="SemiBold" TextWrapping="Wrap" Text="{Binding PaletteSummary}" />
-      <CheckBox DockPanel.Dock="Top" Margin="0,0,0,6" Content="Hide actions already in this ring" IsChecked="{Binding HideActionsInRing}" />
-      <ListBox x:Name="Palette" ItemsSource="{Binding PaletteEntries}"
+      <CheckBox DockPanel.Dock="Top" Margin="0,0,0,6" Content="Hide what the ring already has" IsChecked="{Binding HideActionsInRing}" />
+      <ListBox x:Name="Palette" ItemsSource="{Binding PaletteEntries}" ScrollViewer.HorizontalScrollBarVisibility="Disabled" HorizontalContentAlignment="Stretch" VirtualizingPanel.ScrollUnit="Pixel" AutomationProperties.Name="What a slice can do"
                PreviewMouseLeftButtonDown="OnPaletteMouseDown" PreviewMouseMove="OnPaletteMouseMove" MouseDoubleClick="OnPaletteDoubleClick">
         <ListBox.GroupStyle>
           <GroupStyle>
@@ -265,7 +344,7 @@
               <DataTemplate>
                 <Border BorderBrush="{DynamicResource DividerStrokeColorDefaultBrush}" BorderThickness="0,0,0,1" Margin="0,8,0,2" Padding="2,0,0,2">
                   <TextBlock FontWeight="SemiBold" Foreground="{DynamicResource TextFillColorSecondaryBrush}">
-                    <Run Text="{Binding Name, Mode=OneWay}" /><Run Text=" (" /><Run Text="{Binding ItemCount, Mode=OneWay}" /><Run Text=")" />
+                    <Run Text="{Binding Name, Mode=OneWay}" />
                   </TextBlock>
                 </Border>
               </DataTemplate>
@@ -274,17 +353,18 @@
         </ListBox.GroupStyle>
         <ListBox.ItemTemplate>
           <DataTemplate DataType="{x:Type local:PaletteEntry}">
-            <StackPanel Orientation="Horizontal" Margin="0,2">
-              <TextBlock Width="24" FontFamily="{StaticResource Glyphs}" FontSize="14" VerticalAlignment="Center" Text="{Binding Icon}" />
+            <DockPanel Margin="0,2">
+              <Button DockPanel.Dock="Right" Margin="4,0,0,0" Padding="7,2" MinHeight="0" VerticalAlignment="Top" Content="&#xE710;" FontFamily="{StaticResource Glyphs}" FontSize="11" ToolTip="Add to the ring"
+                      AutomationProperties.Name="{Binding Title, StringFormat=Add {0}}"
+                      Command="{Binding DataContext.AddPaletteActionCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}" />
+              <TextBlock DockPanel.Dock="Left" Width="24" Margin="0,2,0,0" FontFamily="{StaticResource Glyphs}" FontSize="14" VerticalAlignment="Top" Text="{Binding Icon}" />
               <StackPanel>
-                <TextBlock Text="{Binding Title}" />
-                <TextBlock FontFamily="Consolas" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding Id}" />
-                <!-- Where the selected ring already has it, so adding it again is a deliberate choice. -->
-                <TextBlock FontSize="11" Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" TextWrapping="Wrap" MaxWidth="190"
-                           Text="{Binding UsedIn, StringFormat=✓ {0}}"
+                <TextBlock Text="{Binding Title}" TextWrapping="Wrap" />
+                <TextBlock FontSize="11" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding Description}" />
+                <TextBlock FontSize="11" Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" TextWrapping="Wrap" Text="{Binding UsedIn, StringFormat=✓ {0}}"
                            Visibility="{Binding IsInRing, Converter={StaticResource BoolToVisibility}}" />
               </StackPanel>
-            </StackPanel>
+            </DockPanel>
           </DataTemplate>
         </ListBox.ItemTemplate>
       </ListBox>
@@ -302,6 +382,13 @@
           <ItemsControl.ItemTemplate>
             <DataTemplate>
               <TextBlock Foreground="{DynamicResource SystemFillColorCriticalBrush}" TextWrapping="Wrap" Text="{Binding StringFormat=⚠ {0}}" />
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <ItemsControl ItemsSource="{Binding Unfinished}" MaxHeight="54">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate>
+              <TextBlock Foreground="{DynamicResource SystemFillColorCautionBrush}" TextWrapping="Wrap" Text="{Binding StringFormat=Not finished: {0}}" />
             </DataTemplate>
           </ItemsControl.ItemTemplate>
         </ItemsControl>

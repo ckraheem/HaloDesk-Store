@@ -25,7 +25,7 @@ public partial class App : Application
         ArgumentNullException.ThrowIfNull(e);
         base.OnStartup(e);
 
-        _guard = new SingleInstanceGuard(AppId);
+        _guard = new SingleInstanceGuard(AppId + StorePackage.TestSuffix);
         if (!_guard.TryAcquire())
         {
             // Another instance owns the session: ask it to open settings, then leave quietly.

@@ -34,6 +34,7 @@
   <ItemGroup>
     <!-- Drawn by build/make-icon.ps1. The exe icon (windows use it too) and the tray icon. -->
     <Resource Include="Assets\HaloDesk.ico" />
+    <EmbeddedResource Include="Settings\Icons.txt" LogicalName="HaloDesk.App.Settings.Icons.txt" />
   </ItemGroup>
   <ItemGroup>
     <!-- The guide opened from Settings â†’ About. -->

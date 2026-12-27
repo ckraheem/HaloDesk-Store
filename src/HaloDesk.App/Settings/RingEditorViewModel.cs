@@ -9,25 +9,26 @@ using HaloDesk.Core.Rings.Editing;
 
 namespace HaloDesk.App.Settings;
 
-/// <summary>An action in the editor's palette.</summary>
+/// <summary>An action in the editor's list.</summary>
 /// <param name="Id">Action id.</param>
 /// <param name="Title">Title.</param>
 /// <param name="Icon">Glyph.</param>
+/// <param name="Group">Heading it is listed under.</param>
+/// <param name="Description">What it does, in one sentence.</param>
 /// <param name="UsedIn">Where the selected ring already uses it (e.g. "Top level, Encode"), or <see langword="null"/> when it doesn't.</param>
-internal sealed record PaletteEntry(string Id, string Title, string Icon, string? UsedIn = null)
+internal sealed record PaletteEntry(string Id, string Title, string Icon, string Group, string Description, string? UsedIn = null)
 {
-    /// <summary>Group header shown above "not yet in the ring" actions.</summary>
-    public const string NotInRing = "Not in this ring yet";
-
-    /// <summary>Group header shown above actions the ring already has.</summary>
-    public const string InRing = "Already in this ring";
-
     /// <summary>Gets a value indicating whether the selected ring already uses the action.</summary>
     public bool IsInRing => UsedIn is not null;
 
-    /// <summary>Gets the palette group.</summary>
-    public string Group => IsInRing ? InRing : NotInRing;
+    /// <inheritdoc />
+    public override string ToString() => Title; // screen readers read list rows this way
 }
+
+/// <summary>One numbered step of a guide.</summary>
+/// <param name="Number">Number.</param>
+/// <param name="Text">What to do.</param>
+internal sealed record GuideStep(int Number, string Text);
 
 /// <summary>
 /// The Rings page: a <see cref="RingsDraft"/> of <c>rings.json</c> that is edited in memory and saved on demand (with a backup
@@ -44,15 +45,35 @@ internal sealed partial class RingEditorViewModel : ObservableObject
     private RingsDraft _draft;
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(HasRing), nameof(CanEditMatch), nameof(CanRenameOrDelete))]
+    [NotifyPropertyChangedFor(nameof(HasRing), nameof(CanEditMatch), nameof(CanRenameOrDelete), nameof(BuiltInNote), nameof(NextStep))]
     private RingDraft? _selectedRing;
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(NextStep))]
     private ObservableCollection<SliceDraft> _level = [];
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(HasSlice))]
+    [NotifyPropertyChangedFor(nameof(HasSlice), nameof(NextStep))]
     private SliceDraft? _selectedSlice;
+
+    [ObservableProperty]
+    private IReadOnlyList<FieldDraft> _fields = [];
+
+    [ObservableProperty]
+    private string _sliceDescription = string.Empty;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasExample), nameof(GuideSteps))]
+    private ActionGuide _guide = ActionGuide.None;
+
+    [ObservableProperty]
+    private string _fieldsNote = string.Empty;
+
+    [ObservableProperty]
+    private IReadOnlyList<string> _unfinished = [];
+
+    [ObservableProperty]
+    private bool _isMatchOpen;
 
     [ObservableProperty]
     private string _breadcrumb = string.Empty;
@@ -85,17 +106,28 @@ internal sealed partial class RingEditorViewModel : ObservableObject
     private string _status = string.Empty;
 
     [ObservableProperty]
-    private string _newProcess = string.Empty;
+    private IReadOnlyList<ArgDraft> _otherArgs = [];
 
     [ObservableProperty]
-    private string _newExtension = string.Empty;
+    private IReadOnlyList<FieldChoice> _ringApps = [];
+
+    [ObservableProperty]
+    private IReadOnlyList<RingPriority> _priorities = RingWords.Priorities(0);
+
+    private IReadOnlyList<Platform.Windows.Shell.InstalledApp> _apps = [];
+    private Task? _loadingApps;
 
     public RingEditorViewModel(IConfigStore config, IActionRegistry registry)
     {
         _config = config;
         _registry = registry;
         SliceLabels.Registry = registry;
-        AllActions = [.. registry.All.OrderBy(a => a.Id, StringComparer.OrdinalIgnoreCase).Select(a => new PaletteEntry(a.Id, a.Title, a.Icon))];
+        // An entry of the clipboard history is only ever put into a ring by the history itself.
+        var groups = ActionCatalog.Groups.ToList();
+        AllActions = [.. registry.All.Where(a => a.Id != "clipboard.pasteHistory")
+            .Select(a => (Action: a, Info: ActionCatalog.Find(a.Id)))
+            .OrderBy(x => groups.IndexOf(x.Info.Group)).ThenBy(x => x.Info.Name ?? x.Action.Title, StringComparer.CurrentCultureIgnoreCase)
+            .Select(x => new PaletteEntry(x.Action.Id, x.Info.Name ?? x.Action.Title, x.Action.Icon, x.Info.Group, x.Info.Description))];
         _draft = RingsDraft.From(config.Rings);
         Attach(_draft);
         FilterPalette();
@@ -109,11 +141,27 @@ internal sealed partial class RingEditorViewModel : ObservableObject
 
     public bool HasSlice => SelectedSlice is not null;
 
+    public bool HasExample => Guide.Before.Length + Guide.After.Length > 0;
+
+    /// <summary>Gets the guide's steps with their numbers.</summary>
+    public IReadOnlyList<GuideStep> GuideSteps => [.. Guide.Steps.Select((text, i) => new GuideStep(i + 1, text))];
+
+    /// <summary>Gets what to do next while no slice is chosen.</summary>
+    public string NextStep => SelectedRing is null || SelectedSlice is not null ? string.Empty
+        : Level.Count == 0 ? "This ring is empty. Press + next to something on the right to add it."
+        : "Click a slice to change what it does.";
+
     /// <summary>Gets a value indicating whether the match rule applies (the default and Clipboard rings need none).</summary>
     public bool CanEditMatch => SelectedRing is { IsBuiltIn: false };
 
     /// <summary>Gets a value indicating whether the ring may be renamed or deleted (HaloDesk finds default and Clipboard by name).</summary>
     public bool CanRenameOrDelete => SelectedRing is { IsBuiltIn: false };
+
+    /// <summary>Gets when a built-in ring opens; its name and rule cannot be changed.</summary>
+    public string? BuiltInNote => SelectedRing is not { IsBuiltIn: true } ring ? null
+        : string.Equals(ring.Name, RingDefinition.DefaultName, StringComparison.OrdinalIgnoreCase)
+            ? "This ring opens when no other ring fits the app you are in or the files you selected."
+            : "This ring opens with the clipboard hotkey (see General).";
 
     /// <summary>Gets a value indicating whether the editor shows a nested ring.</summary>
     public bool IsNested => _path.Count > 0;
@@ -121,6 +169,7 @@ internal sealed partial class RingEditorViewModel : ObservableObject
     /// <summary>Loads the saved rings again unless there are unsaved edits. Call when the window opens.</summary>
     public void Refresh()
     {
+        _loadingApps ??= LoadAppsAsync();
         if (!IsDirty)
         {
             Load(_config.Rings);
@@ -148,13 +197,9 @@ internal sealed partial class RingEditorViewModel : ObservableObject
             }
 
             // Turning a submenu into an action drops its children; keep them recoverable with Revert.
-            target.Kind = SliceKind.Action;
-            target.ActionId = actionId;
-            target.Children.Clear();
-            target.Args.Clear();
-            target.Title = string.Empty;
-            target.Icon = string.Empty;
+            target.UseAction(actionId);
             SelectedSlice = target;
+            UpdateFields();
             return true;
         }
 
@@ -166,6 +211,7 @@ internal sealed partial class RingEditorViewModel : ObservableObject
 
         var slice = SliceDraft.ForAction(actionId);
         Level.Add(slice);
+        IsMatchOpen = false; // make room for the new slice's settings
         SelectedSlice = slice;
         return true;
     }
@@ -218,9 +264,104 @@ internal sealed partial class RingEditorViewModel : ObservableObject
         _path.Clear();
         Level = value?.Slices ?? [];
         SelectedSlice = null;
+        Priorities = RingWords.Priorities(value?.Priority ?? 0);
+        IsMatchOpen = value is { IsBuiltIn: false, Processes.Count: 0, Extensions.Count: 0 };
         UpdateLevelInfo();
         FilterPalette();
     }
+
+    partial void OnSelectedSliceChanged(SliceDraft? value) => UpdateFields();
+
+    /// <summary>Lists the settings of the selected slice's action.</summary>
+    private void UpdateFields()
+    {
+        if (SelectedSlice is not { } slice)
+        {
+            Fields = [];
+            SliceDescription = string.Empty;
+            FieldsNote = string.Empty;
+            Guide = ActionGuide.None;
+            OtherArgs = [];
+            return;
+        }
+
+        var info = ActionCatalog.Find(slice.ActionId);
+        SliceDescription = slice.Kind switch
+        {
+            SliceKind.Submenu => "Opens a smaller ring with more slices.",
+            SliceKind.Provider => slice.Provider == "image.presets" ? "Shows your picture presets when the ring opens." : "Shows what you copied last when the ring opens.",
+            _ => info.Description,
+        };
+        var fields = slice.Kind switch
+        {
+            SliceKind.Submenu => [],
+            SliceKind.Provider => ActionCatalog.ProviderFields,
+            _ => info.Fields,
+        };
+        Fields = [.. fields.Select(f => new FieldDraft(slice, f, MoreChoices(f.ChoiceSource)))];
+        FieldsNote = fields.Count == 0 ? string.Empty
+            : fields.Any(f => f.Missing is not null) ? "Settings" : "Settings (fine as they are)";
+        OtherArgs = slice.OtherArgs();
+        UpdateGuide();
+    }
+
+    /// <summary>Explains the chosen slice with the user's own hotkey and names.</summary>
+    private void UpdateGuide()
+    {
+        if (SelectedSlice is not { } slice || SelectedRing is not { } ring)
+        {
+            return;
+        }
+
+        var clipboard = string.Equals(ring.Name, RingDefinition.ClipboardName, StringComparison.OrdinalIgnoreCase);
+        var hotkey = clipboard ? _config.Settings.ClipboardHotkey : _config.Settings.Hotkey;
+        var open = (hotkey.Length > 0 ? $"Press {hotkey}" : "Open the ring")
+            + string.Concat(_path.Reverse().Select(p => $", point at \"{p.Title}\""));
+        var name = SliceLabels.Title(slice.Title, slice.ActionId, slice.Kind, slice.Provider);
+        Guide = slice.Kind switch
+        {
+            SliceKind.Submenu => new ActionGuide("One ring has room for eight slices. A submenu holds eight more.", [$"{open}, then point at \"{name}\" until the smaller ring opens.", "Click a slice in it. The middle of the ring goes back."]),
+            SliceKind.Provider when slice.Provider == "image.presets" => new ActionGuide("You prepare pictures the same way again and again.", ["Select pictures in File Explorer.", $"{open}, then click a preset. You make presets on the Presets page."]),
+            SliceKind.Provider => new ActionGuide("You copied something else in between and need the earlier text again.", ["Click where you want the text.", $"{open}, then click one of the texts you copied before.", "It is typed there."]),
+            _ => ActionGuide.For(slice.ActionId, slice.ArgMap(), $"{open}, then click \"{name}\"."),
+        };
+    }
+
+    /// <summary>Lists the saved queries; the two samples are written on first use, so they count too.</summary>
+    private static IEnumerable<string> Queries()
+    {
+        var folder = Hosting.AppPaths.QueriesDirectory;
+        var files = Directory.Exists(folder) ? Directory.EnumerateFiles(folder, "*.sql").Select(f => Path.GetFileName(f)!) : [];
+        return files.Concat(["customer.sql", "customers.sql"]).Distinct(StringComparer.OrdinalIgnoreCase).Order(StringComparer.OrdinalIgnoreCase);
+    }
+
+    private async Task LoadAppsAsync()
+    {
+        _apps = await Platform.Windows.Shell.InstalledApps.ListAsync();
+        ListRingApps();
+        UpdateFields(); // a program may be on screen already, still without its list
+    }
+
+    /// <summary>Gets the kinds of files a ring can open for, in the order of <see cref="RingWords.FileChoices"/>.</summary>
+    public IReadOnlyList<FieldChoice> FileChoices { get; } = [.. RingWords.FileChoices.Select(k => new FieldChoice(k.Label, k.Label))];
+
+    /// <summary>Lists the apps a ring can open for: the ones open now first, then every installed one.</summary>
+    public void ListRingApps()
+    {
+        var open = OpenApp.List();
+        RingApps = [.. open.Select(a => new FieldChoice(a.Process, a.Name + " (open now)")),
+            .. _apps.Where(a => a.Process is not null && !open.Any(o => string.Equals(o.Process, a.Process, StringComparison.OrdinalIgnoreCase)))
+                .DistinctBy(a => a.Process, StringComparer.OrdinalIgnoreCase).Select(a => new FieldChoice(a.Process!, a.Name))];
+    }
+
+    private IEnumerable<FieldChoice> MoreChoices(string? source) => source switch
+    {
+        "presets" => _config.Presets?.Presets.Select(p => new FieldChoice(p.Name, p.Name)) ?? [],
+        "apps" => _apps.Select(a => new FieldChoice(a.Path, a.Name)),
+        "queries" => Queries().Select(f => new FieldChoice(f, f)),
+        "languages" => Windows.Media.Ocr.OcrEngine.AvailableRecognizerLanguages.Select(l => new FieldChoice(l.LanguageTag, l.DisplayName)),
+        _ => [],
+    };
 
     partial void OnPaletteFilterChanged(string value) => FilterPalette();
 
@@ -255,7 +396,18 @@ internal sealed partial class RingEditorViewModel : ObservableObject
     {
         var document = Draft.ToDocument();
         IsDirty = ConfigParser.SerializeRings(document) != _savedJson;
-        Errors = [.. ConfigParser.Validate(document).Select(err => err.Message)];
+        // The file's own checks have the last word; their technical wording shows only if the plain check misses something.
+        var blocking = ConfigParser.Validate(document);
+        var plain = RingWords.Problems(Draft);
+        Errors = blocking.Count == 0 ? [] : plain.Count > 0 ? plain : [.. blocking.Select(err => err.Message)];
+        var unfinished = RingWords.Unfinished(Draft);
+        Unfinished = unfinished.Count <= 2 ? unfinished : [unfinished[0], $"{unfinished.Count - 1} more slices, marked with a yellow sign"];
+        foreach (var field in Fields)
+        {
+            field.Refresh();
+        }
+
+        UpdateGuide();
         Status = IsDirty ? "Unsaved changes" : "All changes saved";
         UpdateLevelInfo();
         FilterPalette();
@@ -286,9 +438,10 @@ internal sealed partial class RingEditorViewModel : ObservableObject
         // The stack holds each opened submenu's title; oldest first reads ring › submenu › nested submenu.
         Breadcrumb = SelectedRing is null
             ? string.Empty
-            : string.Join("  ›  ", _path.Reverse().Select(p => p.Title).Prepend(SelectedRing.Name));
-        LevelMessage = SelectedRing is null ? null : RingDraft.SlicesError(Level);
+            : string.Join("  ›  ", _path.Reverse().Select(p => p.Title).Prepend(RingWords.Ring(SelectedRing.Name)));
+        LevelMessage = SelectedRing is null || Level.Count == 0 ? null : RingDraft.SlicesError(Level); // empty: NextStep says it
         OnPropertyChanged(nameof(IsNested));
+        OnPropertyChanged(nameof(NextStep));
         AddSubmenuCommand.NotifyCanExecuteChanged();
     }
 
@@ -306,7 +459,8 @@ internal sealed partial class RingEditorViewModel : ObservableObject
         {
             var entry = usage is not null && usage.TryGetValue(action.Id, out var places) ? action with { UsedIn = Describe(places) } : action;
             inRing += entry.IsInRing ? 1 : 0;
-            if ((filter.Length == 0 || action.Id.Contains(filter, StringComparison.OrdinalIgnoreCase) || action.Title.Contains(filter, StringComparison.OrdinalIgnoreCase))
+            if ((filter.Length == 0 || action.Id.Contains(filter, StringComparison.OrdinalIgnoreCase) || action.Title.Contains(filter, StringComparison.OrdinalIgnoreCase)
+                    || action.Description.Contains(filter, StringComparison.CurrentCultureIgnoreCase) || action.Group.Contains(filter, StringComparison.CurrentCultureIgnoreCase))
                 && !(HideActionsInRing && entry.IsInRing))
             {
                 entries.Add(entry);
@@ -321,10 +475,8 @@ internal sealed partial class RingEditorViewModel : ObservableObject
 
         var view = new System.Windows.Data.ListCollectionView(entries);
         view.GroupDescriptions.Add(new System.Windows.Data.PropertyGroupDescription(nameof(PaletteEntry.Group)));
-        view.SortDescriptions.Add(new System.ComponentModel.SortDescription(nameof(PaletteEntry.IsInRing), System.ComponentModel.ListSortDirection.Ascending));
-        view.SortDescriptions.Add(new System.ComponentModel.SortDescription(nameof(PaletteEntry.Id), System.ComponentModel.ListSortDirection.Ascending));
         PaletteEntries = view;
-        PaletteSummary = SelectedRing is null ? string.Empty : $"{SelectedRing.Name} uses {inRing} of {AllActions.Count} actions.";
+        PaletteSummary = SelectedRing is null ? string.Empty : $"{RingWords.Ring(SelectedRing.Name)} uses {inRing} of {AllActions.Count}.";
     }
 
     private static string Describe(IReadOnlyList<string> places)
@@ -362,8 +514,6 @@ internal sealed partial class RingEditorViewModel : ObservableObject
     private void NewRing()
     {
         var ring = new RingDraft(Draft.FreeName("New ring"));
-        ring.Slices.Add(SliceDraft.ForAction("launch.app"));
-        ring.Slices[0].Args.Add(new ArgDraft("path", "notepad"));
         Draft.Rings.Add(ring);
         SelectedRing = ring;
     }
@@ -376,12 +526,7 @@ internal sealed partial class RingEditorViewModel : ObservableObject
             return;
         }
 
-        var copy = SelectedRing.Clone(Draft.FreeName(SelectedRing.Name + " copy"));
-        if (SelectedRing.IsBuiltIn && !copy.Processes.Any() && !copy.Extensions.Any())
-        {
-            copy.Processes.Add("notepad"); // A copy of default needs a match rule of its own; give it an example to edit.
-        }
-
+        var copy = SelectedRing.Clone(Draft.FreeName(RingWords.Ring(SelectedRing.Name) + " copy"));
         Draft.Rings.Insert(Draft.Rings.IndexOf(SelectedRing) + 1, copy);
         SelectedRing = copy;
     }
@@ -478,27 +623,23 @@ internal sealed partial class RingEditorViewModel : ObservableObject
     }
 
     [RelayCommand]
-    private void AddArg() => SelectedSlice?.Args.Add(new ArgDraft());
-
-    [RelayCommand]
     private void RemoveArg(ArgDraft? arg)
     {
-        if (arg is not null)
+        if (arg is not null && SelectedSlice is { } slice)
         {
-            SelectedSlice?.Args.Remove(arg);
+            slice.Args.Remove(arg);
+            OtherArgs = slice.OtherArgs();
         }
     }
 
-    [RelayCommand]
-    private void AddProcess()
+    /// <summary>Lets the ring open for an app.</summary>
+    /// <param name="process">Process name.</param>
+    public void AddProcess(string process)
     {
-        var name = Path.GetFileNameWithoutExtension(NewProcess.Trim());
-        if (SelectedRing is not null && name.Length > 0 && !SelectedRing.Processes.Contains(name, StringComparer.OrdinalIgnoreCase))
+        if (SelectedRing is { } ring && !ring.Processes.Contains(process, StringComparer.OrdinalIgnoreCase))
         {
-            SelectedRing.Processes.Add(name);
+            ring.Processes.Add(process);
         }
-
-        NewProcess = string.Empty;
     }
 
     [RelayCommand]
@@ -510,17 +651,17 @@ internal sealed partial class RingEditorViewModel : ObservableObject
         }
     }
 
-    [RelayCommand]
-    private void AddExtension()
+    /// <summary>Lets the ring open for files, such as all picture types.</summary>
+    /// <param name="extensions">Their extensions.</param>
+    public void AddExtensions(IEnumerable<string> extensions)
     {
-        var text = NewExtension.Trim();
-        var extension = text.Length == 0 ? text : (text[0] == '.' ? text : "." + text).ToLowerInvariant();
-        if (SelectedRing is not null && extension.Length > 1 && !SelectedRing.Extensions.Contains(extension, StringComparer.OrdinalIgnoreCase))
+        foreach (var extension in extensions)
         {
-            SelectedRing.Extensions.Add(extension);
+            if (SelectedRing is { } ring && !ring.Extensions.Contains(extension, StringComparer.OrdinalIgnoreCase))
+            {
+                ring.Extensions.Add(extension);
+            }
         }
-
-        NewExtension = string.Empty;
     }
 
     [RelayCommand]

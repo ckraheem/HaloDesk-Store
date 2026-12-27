@@ -328,14 +328,18 @@ Open it from the tray icon (or by starting HaloDesk a second time). It opens cen
   the new combination; `Backspace` or `Delete` clears the clipboard and capture hotkeys (the main hotkey cannot be empty).
 - **Rings** edits a copy of `rings.json`. Nothing is written until you press **Save**; **Revert** discards the edits, and
   closing the window with unsaved edits asks first.
-  - Pick a ring on the left. Set its name, priority, the "use for mixed selections" toggle, and the process and extension
-    chips (type and press `Enter`; × removes one).
-  - Drag an action from the palette on the right onto a slice in the preview to replace it, or onto empty space to add it
-    (double-clicking an action adds it too). Drag slices in the preview, or use ↑/↓, to reorder them. **Add submenu** nests
-    a ring (two levels deep at most); **Open submenu** goes into it, and the breadcrumb or **Up** goes back.
-  - The details pane edits the selected slice's title, icon and arguments.
-  - A ring with no slices or more than 8, an empty or duplicate name, no process or extension chip (every ring except
-    `default` needs one), or a slice without an action cannot be saved; the message says what to fix.
+  - Pick a ring on the left. The **Main ring** (`default` in the file) opens when no other ring fits. For your own rings,
+    **Name, and when this ring opens** holds the name, the apps (**Add an app** lists the open ones first, then every installed one), the files
+    (**Add files**: whole kinds such as pictures, or one ending) and what happens when another ring fits too.
+  - The list on the right shows everything a slice can do, by topic. Press **+** to add it, or drag it onto a slice in the
+    preview to replace that slice. Drag slices in the preview, or use the arrows, to reorder them. **Add submenu** nests a
+    ring (two levels deep at most); **Open this submenu** goes into it and **Back** returns.
+  - Click a slice to see when it helps, how to use it step by step (with your own hotkey) and an example, and to change what it
+    does. Only a text, a website address, a command's words, the name and the help text are typed; everything else is picked from
+    a list, with a yellow note where something is missing. **Icon** offers every Windows icon with a search. A slice is named
+    after what it opens or makes until you name it yourself. Arguments the editor has no question for are kept and shown.
+  - A ring with no slices or more than 8, an empty or duplicate name, or no app and no file kind (every ring except the two
+    built-in ones needs one) cannot be saved; the message says what to fix. An unfinished slice can be saved, but does nothing yet.
   - **Import…** adds the rings from another rings file (a name that already exists becomes `Name (imported)`).
     **Export ring…** and **Export all…** write the selected ring or every ring to a file you choose.
   - If `rings.json` changes on disk while you have unsaved edits, a banner offers to reload it.

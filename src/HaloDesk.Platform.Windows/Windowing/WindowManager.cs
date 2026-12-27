@@ -192,9 +192,15 @@ public sealed partial class WindowManager : IWindowManager
     }
 
     /// <summary>The windows Alt+Tab and the taskbar show: visible, not minimized, not cloaked, unowned or app windows, not tool windows.</summary>
-    private static unsafe bool IsTaskbarWindow(HWND window)
+    private static bool IsTaskbarWindow(HWND window) => !PInvoke.IsIconic(window) && IsOnTaskbar(window);
+
+    /// <summary>Gets whether a window, minimized or not, is one the taskbar shows rather than an app's hidden helper.</summary>
+    /// <param name="hwnd">Window handle.</param>
+    /// <returns><see langword="true"/> for a window people can switch to.</returns>
+    public static unsafe bool IsOnTaskbar(nint hwnd)
     {
-        if (!IsManageable(window) || PInvoke.IsIconic(window))
+        var window = (HWND)hwnd;
+        if (!IsManageable(window))
         {
             return false;
         }

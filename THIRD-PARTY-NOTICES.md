@@ -12,6 +12,7 @@ HaloDesk includes these libraries. The license files are in the `licenses` folde
 | ExcelNumberFormat | © ExcelNumberFormat developers | MIT |
 | FFMpegCore, Instances | © Malte Rosenbjerg, Vlad Jerca, Max Bagryantsev | MIT |
 | H.NotifyIcon, H.GeneratedIcons | © havendv | MIT |
+| Icon names in the ring editor (from [Segoe Fluent Icons font](https://learn.microsoft.com/windows/apps/design/iconography/segoe-fluent-icons-font)) | © Microsoft | CC BY 4.0 |
 | PdfPig | © UglyToad and contributors | Apache-2.0 (`Apache-2.0.txt`) |
 | Magick.NET, with ImageMagick and its image libraries | © Dirk Lemstra; © ImageMagick Studio LLC | Apache-2.0 (`Apache-2.0.txt`, `Magick.NET-Notice.txt`) |
 | Serilog, Serilog.Extensions.*, Serilog.Sinks.File | © Serilog contributors | Apache-2.0 (`Apache-2.0.txt`) |

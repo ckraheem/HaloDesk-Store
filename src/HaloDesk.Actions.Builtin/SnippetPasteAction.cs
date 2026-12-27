@@ -28,7 +28,7 @@ public sealed class SnippetPasteAction : IRadialAction
     public string Id => "snippet.paste";
 
     /// <inheritdoc />
-    public string Title => "Paste snippet";
+    public string Title => "Paste my text";
 
     /// <inheritdoc />
     public string Icon => "\uE77F";
