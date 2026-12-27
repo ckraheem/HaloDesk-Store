@@ -1,4 +1,4 @@
-# AGENTS.md — HaloDesk
+# CLAUDE.md — HaloDesk
 
 Standing instructions for any coding agent working in this repository. Read this file fully before every session. The phased roadmap lives in `docs/PLAN.md`.
 
@@ -26,7 +26,7 @@ Design goals, in priority order:
 | Images | Magick.NET (Q8, AnyCPU) |
 | Office/PDF | PDFsharp 6.2.x (MIT; 6.5+ is AGPL, do not update) and PdfPig for PDF, Open XML SDK and ExcelDataReader for reading, the installed Microsoft Office or LibreOffice (`IOfficeApps`) for page layout and old formats |
 | Audio/video | FFMpegCore (ffmpeg.exe path is configurable, not bundled by default) |
-| Microsoft 365 | Dropped (Phase 9 cancelled: the Graph permissions are not available) |
+| Microsoft 365 | Not included |
 | Viewer | Microsoft.Web.WebView2 (scripts off), approved in Phase 15 |
 | OCR | Windows.Media.Ocr (built into Windows, no package) |
 | Packaging/updates | MSIX for the Microsoft Store (`build/store/build-msix.ps1`) |

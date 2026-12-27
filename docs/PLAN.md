@@ -1,5 +1,9 @@
 # HaloDesk — Build Plan
 
+> This is the original roadmap, kept to show how HaloDesk was built. The Store edition differs from it: it has no Syncfusion
+> (documents use PDFsharp, PdfPig, the Open XML SDK and ExcelDataReader), no Ask AI (Phase 14), and the Microsoft Store installs
+> and updates it instead of an installer. The [README](../README.md) describes the app as it is today.
+
 Place this file at `docs/PLAN.md` in the repo. Rules, stack and contracts are in `AGENTS.md`. Each phase ends with a summary and a stop for user review.
 
 ---
@@ -150,7 +154,7 @@ Place this file at `docs/PLAN.md` in the repo. Rules, stack and contracts are in
 ---
 
 ## Phase 9 — Microsoft 365 (cancelled)
-**Not built.** The Graph permissions it needs (To Do, calendar, presence) cannot be granted in the target tenant, so the phase and the `HaloDesk.Actions.Graph` project were dropped. The original scope is kept below for reference.
+**Not built.** The phase and the `HaloDesk.Actions.Graph` project were dropped. The original scope is kept below for reference.
 
 **Tasks**
 - MSAL with WAM broker sign-in. Minimal scopes requested per feature: `Tasks.ReadWrite`, `Calendars.Read`, `Presence.ReadWrite`.
@@ -176,7 +180,7 @@ Place this file at `docs/PLAN.md` in the repo. Rules, stack and contracts are in
 - A clean-machine install, update and uninstall leaves no orphaned Run key.
 - All performance targets are measured and reported.
 
-**Status (Phase 10):** built. Measurements are in [`performance.md`](performance.md) and the manual checks in `testing/phase-10-checklist.md`. The ring also got a pointer-following highlight, slice and submenu animations, and a themed center button; Settings and the tour use Fluent light and dark styles.
+**Status (Phase 10):** built. Measurements are in [`performance.md`](performance.md). The ring also got a pointer-following highlight, slice and submenu animations, and a themed center button; Settings and the tour use Fluent light and dark styles.
 
 ---
 
@@ -198,7 +202,7 @@ ring is drawn by HaloDesk itself so every part of it can be shaped and animated.
 - Every existing ring and action works as before: open, nest, search, gestures, pins, keyboard, reduce motion, both themes.
 - Hotkey-to-ring stays under 100 ms; hit testing is unit-tested.
 
-**Status:** built. The ring is `HaloRing` in the new `HaloDesk.UI` project, also used by the screenshot editor; Syncfusion `SfRadialMenu` is no longer referenced. Manual checks: `testing/phase-11-checklist.md`.
+**Status:** built. The ring is `HaloRing` in the new `HaloDesk.UI` project, also used by the screenshot editor; Syncfusion `SfRadialMenu` is no longer referenced.
 
 ---
 
@@ -219,7 +223,7 @@ ring is drawn by HaloDesk itself so every part of it can be shaped and animated.
 - Every document operation is tested on real files and never overwrites a source.
 - Alt+Right-click opens the matching ring over Explorer and the Desktop at 100 % and 150 %, and plain right-clicks are untouched.
 
-**Status:** built. Manual checks: `testing/phase-12-checklist.md`.
+**Status:** built.
 
 ---
 
@@ -237,7 +241,6 @@ ring is drawn by HaloDesk itself so every part of it can be shaped and animated.
 
 **Status:** built. Presets and watch folders live in `presets.json` (Settings → Presets); the Images ring's **Presets ›**
 lists them. New outputs: JPEG XL and GIF; new inputs: JPEG XL, SVG, PSD, TGA (HEIC/HEIF and GIF were already read).
-Manual checks: `testing/phase-13-checklist.md`.
 
 ---
 
@@ -255,7 +258,7 @@ in a small panel next to the pointer.
 **Status:** built (approved 2026-10-28). `ai.ask` in the new `HaloDesk.Actions.Ai` project; prompts Explain, Review, Optimize
 SQL and Add comments (or a custom `instruction`). The answer opens as Markdown in the Phase 15 viewer. Endpoint and model in
 Settings → Integrations; the key is encrypted with DPAPI in `%LocalAppData%\HaloDesk\secrets`. The confirm bubble shows once
-per endpoint (`aiAcceptedEndpoint`). Ask AI › on the Dev and SQL rings. Manual checks: `testing/phase-14-15-checklist.md`.
+per endpoint (`aiAcceptedEndpoint`). Ask AI › on the Dev and SQL rings.
 
 ---
 
@@ -280,5 +283,5 @@ Approved 2026-10-28 from the suggestion list.
   unit-tested; no page can run script or load remote content by default (tested via the page policy).
 - Text from screen reads English (and Arabic with its OCR language installed) at 100 % and 150 %.
 
-**Status:** built. Manual checks: `testing/phase-14-15-checklist.md`. The customer lookup ships with
+**Status:** built. The customer lookup ships with
 sample queries to replace with your own.
